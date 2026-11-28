@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0",
+  "base_branch": "pilot/base",
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "execution_order": [
+    "01",
+    "04",
+    "07",
+    "02",
+    "05",
+    "08",
+    "03",
+    "06"
+  ],
+  "review_window_seconds": 600,
+  "conditions": [
+    "code_only",
+    "with_snapshot"
+  ],
+  "planned_repeats": [
+    {
+      "case_id": "01",
+      "condition": "code_only"
+    },
+    {
+      "case_id": "05",
+      "condition": "with_snapshot"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "01",
+      "branch": "pilot/01",
+      "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+      "parent_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "has_snapshot": false
+    },
+    {
+      "case_id": "02",
+      "branch": "pilot/02",
+      "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+      "parent_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "has_snapshot": false
+    },
+    {
+      "case_id": "03",
+      "branch": "pilot/03",
+      "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+      "parent_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "has_snapshot": false
+    },
+    {
+      "case_id": "04",
+      "branch": "pilot/04",
+      "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+      "parent_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "has_snapshot": true
+    },
+    {
+      "case_id": "05",
+      "branch": "pilot/05",
+      "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "parent_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "has_snapshot": true
+    },
+    {
+      "case_id": "06",
+      "branch": "pilot/06",
+      "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+      "parent_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "has_snapshot": true
+    },
+    {
+      "case_id": "07",
+      "branch": "pilot/07",
+      "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+      "parent_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "has_snapshot": false
+    },
+    {
+      "case_id": "08",
+      "branch": "pilot/08",
+      "head_sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
+      "parent_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "has_snapshot": false
+    }
+  ]
+}
