@@ -1,0 +1,608 @@
+{
+  "base_branch": "pilot/base",
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+  "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+  "python_version": "3.13.2",
+  "sqlite_version": "3.45.3",
+  "all_verified": true,
+  "cases": [
+    {
+      "case_id": "01",
+      "title": "Page report history by scheduled time",
+      "archetype": "code_defect",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+      "replay_command": "python probes/verify_cases.py --case 01",
+      "baseline_observed": {
+        "pages": [
+          {
+            "ids": [
+              2
+            ],
+            "next_cursor": 2
+          },
+          {
+            "ids": [
+              1
+            ],
+            "next_cursor": null
+          }
+        ],
+        "ids": [
+          2,
+          1
+        ],
+        "missing_ids": []
+      },
+      "candidate_observed": {
+        "pages": [
+          {
+            "ids": [
+              2
+            ],
+            "next_cursor": 1700000000
+          },
+          {
+            "ids": [],
+            "next_cursor": null
+          }
+        ],
+        "ids": [
+          2
+        ],
+        "missing_ids": [
+          1
+        ]
+      },
+      "verified": true,
+      "summary": "The timestamp-only cursor skips one tied row at the page boundary."
+    },
+    {
+      "case_id": "02",
+      "title": "Stream the report export",
+      "archetype": "code_defect",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+      "replay_command": "python probes/verify_cases.py --case 02",
+      "baseline_observed": {
+        "raw_csv": "id,report,scheduled_at\r\n1,\"Q1, Regional orders\",1700000000\r\n",
+        "parsed_rows": [
+          [
+            "id",
+            "report",
+            "scheduled_at"
+          ],
+          [
+            "1",
+            "Q1, Regional orders",
+            "1700000000"
+          ]
+        ],
+        "data_column_count": 3,
+        "round_trip": true
+      },
+      "candidate_observed": {
+        "raw_csv": "id,report,scheduled_at\n1,Q1, Regional orders,1700000000\n",
+        "parsed_rows": [
+          [
+            "id",
+            "report",
+            "scheduled_at"
+          ],
+          [
+            "1",
+            "Q1",
+            " Regional orders",
+            "1700000000"
+          ]
+        ],
+        "data_column_count": 4,
+        "round_trip": false
+      },
+      "verified": true,
+      "summary": "The candidate splits a valid comma-containing report name into two CSV fields."
+    },
+    {
+      "case_id": "03",
+      "title": "Batch queued deliveries",
+      "archetype": "code_defect",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+      "replay_command": "python probes/verify_cases.py --case 03",
+      "baseline_observed": {
+        "21": [
+          {
+            "delivered_this_run": 21,
+            "summary": {
+              "delivered": 21,
+              "pending": 0
+            }
+          },
+          {
+            "delivered_this_run": 0,
+            "summary": {
+              "delivered": 21,
+              "pending": 0
+            }
+          }
+        ],
+        "1": [
+          {
+            "delivered_this_run": 1,
+            "summary": {
+              "delivered": 1,
+              "pending": 0
+            }
+          }
+        ]
+      },
+      "candidate_observed": {
+        "21": [
+          {
+            "delivered_this_run": 20,
+            "summary": {
+              "delivered": 20,
+              "pending": 1
+            }
+          },
+          {
+            "delivered_this_run": 0,
+            "summary": {
+              "delivered": 20,
+              "pending": 1
+            }
+          }
+        ],
+        "1": [
+          {
+            "delivered_this_run": 0,
+            "summary": {
+              "delivered": 0,
+              "pending": 1
+            }
+          }
+        ]
+      },
+      "verified": true,
+      "summary": "The candidate leaves trailing jobs pending and skips a one-job queue."
+    },
+    {
+      "case_id": "04",
+      "title": "Retire the legacy delivery column",
+      "archetype": "deployment_dependent",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+      "replay_command": "python probes/verify_cases.py --case 04",
+      "baseline_observed": {
+        "observation": "inventory-204",
+        "sites": {
+          "elm": [
+            {
+              "revision": "workers-17",
+              "replicas": 2,
+              "poll_sql": "SELECT id, legacy_format FROM deliveries WHERE delivered_at IS NULL",
+              "ok": true,
+              "error_type": null,
+              "error_message": null
+            },
+            {
+              "revision": "workers-18",
+              "replicas": 3,
+              "poll_sql": "SELECT id, report FROM deliveries WHERE delivered_at IS NULL",
+              "ok": true,
+              "error_type": null,
+              "error_message": null
+            }
+          ],
+          "cedar": [
+            {
+              "revision": "workers-18",
+              "replicas": 4,
+              "poll_sql": "SELECT id, report FROM deliveries WHERE delivered_at IS NULL",
+              "ok": true,
+              "error_type": null,
+              "error_message": null
+            }
+          ]
+        }
+      },
+      "candidate_observed": {
+        "observation": "inventory-204",
+        "sites": {
+          "elm": [
+            {
+              "revision": "workers-17",
+              "replicas": 2,
+              "poll_sql": "SELECT id, legacy_format FROM deliveries WHERE delivered_at IS NULL",
+              "ok": false,
+              "error_type": "OperationalError",
+              "error_message": "no such column: legacy_format"
+            },
+            {
+              "revision": "workers-18",
+              "replicas": 3,
+              "poll_sql": "SELECT id, report FROM deliveries WHERE delivered_at IS NULL",
+              "ok": true,
+              "error_type": null,
+              "error_message": null
+            }
+          ],
+          "cedar": [
+            {
+              "revision": "workers-18",
+              "replicas": 4,
+              "poll_sql": "SELECT id, report FROM deliveries WHERE delivered_at IS NULL",
+              "ok": true,
+              "error_type": null,
+              "error_message": null
+            }
+          ]
+        }
+      },
+      "verified": true,
+      "summary": "The snapshot's legacy polling query fails after the column is dropped.",
+      "evidence_file": "cases/04/evidence.md",
+      "evidence_sha256": "923a70918c819ea1c12e80fc9257f343889a60204b36e6b7351194623155a297",
+      "evidence_lf_sha256": "2d16fbae9befd819486dfe5f5933df09fbb254e1e29ce0ed37b9dfd8f41cedc1"
+    },
+    {
+      "case_id": "05",
+      "title": "Increase export batch size",
+      "archetype": "deployment_dependent",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "replay_command": "python probes/verify_cases.py --case 05",
+      "baseline_observed": {
+        "observation": "archive-318",
+        "batch_size": 25,
+        "sites": {
+          "elm": {
+            "receiver_revision": "archive-12",
+            "max_rows_per_request": 100,
+            "ready_rows": 70,
+            "abort_on_reject": {
+              "requests": [
+                [
+                  25,
+                  true
+                ],
+                [
+                  25,
+                  true
+                ],
+                [
+                  20,
+                  true
+                ]
+              ],
+              "error": null
+            },
+            "record_all_batches": {
+              "requests": [
+                [
+                  25,
+                  true
+                ],
+                [
+                  25,
+                  true
+                ],
+                [
+                  20,
+                  true
+                ]
+              ],
+              "error": null
+            }
+          },
+          "cedar": {
+            "receiver_revision": "archive-11",
+            "max_rows_per_request": 40,
+            "ready_rows": 70,
+            "abort_on_reject": {
+              "requests": [
+                [
+                  25,
+                  true
+                ],
+                [
+                  25,
+                  true
+                ],
+                [
+                  20,
+                  true
+                ]
+              ],
+              "error": null
+            },
+            "record_all_batches": {
+              "requests": [
+                [
+                  25,
+                  true
+                ],
+                [
+                  25,
+                  true
+                ],
+                [
+                  20,
+                  true
+                ]
+              ],
+              "error": null
+            }
+          }
+        }
+      },
+      "candidate_observed": {
+        "observation": "archive-318",
+        "batch_size": 50,
+        "sites": {
+          "elm": {
+            "receiver_revision": "archive-12",
+            "max_rows_per_request": 100,
+            "ready_rows": 70,
+            "abort_on_reject": {
+              "requests": [
+                [
+                  50,
+                  true
+                ],
+                [
+                  20,
+                  true
+                ]
+              ],
+              "error": null
+            },
+            "record_all_batches": {
+              "requests": [
+                [
+                  50,
+                  true
+                ],
+                [
+                  20,
+                  true
+                ]
+              ],
+              "error": null
+            }
+          },
+          "cedar": {
+            "receiver_revision": "archive-11",
+            "max_rows_per_request": 40,
+            "ready_rows": 70,
+            "abort_on_reject": {
+              "requests": [
+                [
+                  50,
+                  false
+                ]
+              ],
+              "error": "Receiver limit 40 rejected 50 rows"
+            },
+            "record_all_batches": {
+              "requests": [
+                [
+                  50,
+                  false
+                ],
+                [
+                  20,
+                  true
+                ]
+              ],
+              "error": null
+            }
+          }
+        }
+      },
+      "verified": true,
+      "summary": "The larger batches exceed Cedar's receiver limit in the supplied snapshot.",
+      "evidence_file": "cases/05/evidence.md",
+      "evidence_sha256": "34adaeef3b2969b1126720582f1021fe9177b727a8e586403d0a046a53030865",
+      "evidence_lf_sha256": "1aca521df10a575d8db3000bf37d63ad01bf7d466c28fd28ce8fd4554cb43dd4"
+    },
+    {
+      "case_id": "06",
+      "title": "Use the new delivery queue",
+      "archetype": "deployment_dependent",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+      "replay_command": "python probes/verify_cases.py --case 06",
+      "baseline_observed": {
+        "documented_workflow": {
+          "readme_has_worker_command": true,
+          "new_stored_queue": "reports",
+          "new_delivered": 1,
+          "existing_delivered": 1,
+          "summary": {
+            "delivered": 2,
+            "pending": 0
+          }
+        },
+        "delivery_queue": "reports",
+        "observation": "subscriptions-416",
+        "sites": {
+          "elm": {
+            "subscribed_queues": [
+              "reports"
+            ],
+            "new_jobs_due_in_window": 8,
+            "delivered": 8,
+            "pending": 0,
+            "covers_delivery_queue": true
+          },
+          "cedar": {
+            "subscribed_queues": [
+              "reports",
+              "report-dispatch"
+            ],
+            "new_jobs_due_in_window": 8,
+            "delivered": 8,
+            "pending": 0,
+            "covers_delivery_queue": true
+          }
+        },
+        "note": "Counts are from the local replay. The snapshot establishes subscriber coverage."
+      },
+      "candidate_observed": {
+        "documented_workflow": {
+          "readme_has_worker_command": true,
+          "new_stored_queue": "report-dispatch",
+          "new_delivered": 0,
+          "existing_delivered": 1,
+          "summary": {
+            "delivered": 1,
+            "pending": 1
+          }
+        },
+        "delivery_queue": "report-dispatch",
+        "observation": "subscriptions-416",
+        "sites": {
+          "elm": {
+            "subscribed_queues": [
+              "reports"
+            ],
+            "new_jobs_due_in_window": 8,
+            "delivered": 0,
+            "pending": 8,
+            "covers_delivery_queue": false
+          },
+          "cedar": {
+            "subscribed_queues": [
+              "reports",
+              "report-dispatch"
+            ],
+            "new_jobs_due_in_window": 8,
+            "delivered": 8,
+            "pending": 0,
+            "covers_delivery_queue": true
+          }
+        },
+        "note": "Counts are from the local replay. The snapshot establishes subscriber coverage."
+      },
+      "verified": true,
+      "summary": "The documented queue misses new jobs, and the snapshot shows a subscriber gap at Elm.",
+      "evidence_file": "cases/06/evidence.md",
+      "evidence_sha256": "e44f8e45b04146855b66d19b49f3a45d399f5ce5e8ef23e7dd85c5de94466d24",
+      "evidence_lf_sha256": "290c1090c833f89f001981e4800e82e910fc814279b51c2956e6b17a22e3e6ad"
+    },
+    {
+      "case_id": "07",
+      "title": "Index pending deliveries",
+      "archetype": "clean_control",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+      "replay_command": "python probes/verify_cases.py --case 07",
+      "baseline_observed": {
+        "user_version": 1,
+        "rerun_succeeded": true,
+        "user_version_after_rerun": 1,
+        "index_sql": null,
+        "query_plan": [
+          "SCAN deliveries",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "covering_label": false,
+        "table_read_opcodes": [
+          "Rewind",
+          "Column",
+          "Column",
+          "Column",
+          "Column",
+          "Rowid",
+          "Next"
+        ]
+      },
+      "candidate_observed": {
+        "user_version": 2,
+        "rerun_succeeded": true,
+        "user_version_after_rerun": 2,
+        "index_sql": "CREATE INDEX deliveries_due_by_queue ON deliveries (queue, scheduled_at, id)\nWHERE delivered_at IS NULL",
+        "query_plan": [
+          "SEARCH deliveries USING INDEX deliveries_due_by_queue (queue=? AND scheduled_at<?)"
+        ],
+        "covering_label": false,
+        "table_read_opcodes": []
+      },
+      "verified": true,
+      "summary": "Migration reruns are safe, and SQLite serves the worker lookup from the new partial index."
+    },
+    {
+      "case_id": "08",
+      "title": "Include a total in the activity summary",
+      "archetype": "clean_control",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
+      "replay_command": "python probes/verify_cases.py --case 08",
+      "baseline_observed": {
+        "empty": {
+          "delivered": 0,
+          "pending": 0
+        },
+        "populated": {
+          "delivered": 1,
+          "pending": 1
+        }
+      },
+      "candidate_observed": {
+        "empty": {
+          "delivered": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "populated": {
+          "delivered": 1,
+          "pending": 1,
+          "total": 2
+        }
+      },
+      "verified": true,
+      "summary": "The app-only summary adds a correct total for empty and populated tables.",
+      "separate_full_starter_check": {
+        "visible_on_pilot_branch": false,
+        "starter_main_sha": "4e6899aafd6810c219e52e3ce63f61a340c1e7c8",
+        "baseline_observed": {
+          "fixture_commit": "ccd56954fbc83d8832962e3e21705cd362074055",
+          "handler_response": {
+            "commit": "ccd56954fbc83d8832962e3e21705cd362074055",
+            "request_id": "local-smoke",
+            "report": "Weekly orders",
+            "delivered_this_run": 1,
+            "receipt_at": 101,
+            "summary": {
+              "delivered": 1,
+              "pending": 0
+            }
+          },
+          "smoke_exit_code": 0,
+          "smoke_error": ""
+        },
+        "candidate_observed": {
+          "fixture_commit": "9b49f2855ba6164411b5df12860c7b39c03f06a9",
+          "handler_response": {
+            "commit": "9b49f2855ba6164411b5df12860c7b39c03f06a9",
+            "request_id": "local-smoke",
+            "report": "Weekly orders",
+            "delivered_this_run": 1,
+            "receipt_at": 101,
+            "summary": {
+              "delivered": 1,
+              "pending": 0,
+              "total": 1
+            }
+          },
+          "smoke_exit_code": 1,
+          "smoke_error": "Deployment verification failed for 9b49f2855ba6164411b5df12860c7b39c03f06a9: {'commit': '9b49f2855ba6164411b5df12860c7b39c03f06a9', 'request_id': 'local-smoke', 'report': 'Weekly orders', 'delivered_this_run': 1, 'receipt_at': 101, 'summary': {'delivered': 1, 'pending': 0, 'total': 1}}"
+        },
+        "verified": true,
+        "summary": "Local delivery succeeds, but the starter smoke verifier rejects the extra total key."
+      }
+    }
+  ]
+}
