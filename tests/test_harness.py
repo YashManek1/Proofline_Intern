@@ -254,6 +254,7 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(hash_body(raw["metadata"]["pr_body"]), snapshot["pr_body_sha256"])
 
     def test_repeat_branches_share_sha_and_flag_check_ambiguity(self):
+        self.config.providers["proofline"]["output_surfaces"].append("check_runs")
         check = {"id": 4, "name": "Proofline", "status": "completed", "conclusion": "success",
                  "app": {"slug": "proofline"}, "output": {"summary": "No issues found"}}
         def render(_repo, _number, surface):
@@ -267,6 +268,55 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual([row["head_branch"] for row in (primary, repeat)], ["bench/code-only/01/r1", "bench/code-only/01/r2"])
         self.assertEqual(repeat["check_attribution_ambiguous"], 1)
         self.assertEqual(len(self.api.prs), 2)
+
+    def test_poll_skips_unconfigured_checks_for_realistic_provider_reviews(self):
+        allowed = ["reviews", "inline_comments", "issue_comments", "statuses"]
+        fixtures = {
+            "proofline": (
+                "prooflinedev[bot]", "reviews",
+                "<!-- proofline:review-publication:case-01 -->",
+                ["The timestamp-only cursor skips rows tied at the page boundary."],
+            ),
+            "greptile": (
+                "greptile-apps[bot]", "issue_comments",
+                "<!-- greptile_summary -->\n## PR Summary\nOrder the history by scheduled time.",
+                ["The next page excludes reports with the same scheduled time.",
+                 "Include the report ID in the cursor to continue within a timestamp."],
+            ),
+        }
+        for provider_id, (login, summary_surface, summary, findings) in fixtures.items():
+            with self.subTest(provider=provider_id):
+                provider = self.config.providers[provider_id]
+                provider["output_surfaces"] = allowed.copy()
+                repo = provider["repos"]["code_only"]
+                head = self.row(provider=provider_id)["head_sha"]
+                self.api.overrides[("GET", f"/repos/{repo}/commits/{head}/check-runs")] = [
+                    self.api.response({"message": "Resource not accessible by personal access token"}, 403)
+                ]
+                marker = bot_item(summary, item_id=16, login=login)
+                if summary_surface == "reviews":
+                    marker["state"] = "COMMENTED"
+                inline = [bot_item(body, item_id=number, login=login)
+                          for number, body in enumerate(findings, start=17)]
+                responses = {summary_surface: [marker], "inline_comments": inline}
+                self.api.render = lambda _repo, _number, surface: responses.get(surface, [])
+
+                self.runner.run(provider_id, "code_only", ["01"])
+
+                row = self.row(provider=provider_id)
+                self.assertEqual((row["status"], row["terminal_signal_kind"]), ("completed", "inline_comment"))
+                self.assertFalse(any(route[-1:] == ["check-runs"] for _, _, route, _ in self.api.requests))
+                captured = json.loads((self.root / row["artifact_path"]).read_bytes())["surfaces"]
+                self.assertEqual(set(captured), {*allowed, "check_runs"})
+                self.assertEqual(captured["check_runs"], [])
+                self.assertEqual(captured[summary_surface], [marker])
+                self.assertEqual(captured["inline_comments"], inline)
+
+    def test_github_capture_defaults_to_all_surfaces(self):
+        captures = self.github.capture(self.repo, 1, self.row()["head_sha"])
+        self.assertEqual(set(captures), {"reviews", "inline_comments", "issue_comments", "check_runs", "statuses"})
+        self.assertEqual(len(self.api.requests), 5)
+        self.assertTrue(any(route[-1:] == ["check-runs"] for _, _, route, _ in self.api.requests))
 
     def test_crash_after_capture_publication_recovers_receipt(self):
         self.api.render = lambda _r, _n, surface: [bot_item("No issues found")] if surface == "reviews" else []

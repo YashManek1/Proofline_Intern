@@ -9,13 +9,12 @@ from pathlib import Path
 
 from .capture import classify, matching_checks, write_capture
 from .config import hash_body
-from .github_client import GitHubDeadlineError, GitHubError
+from .github_client import SURFACES, GitHubDeadlineError, GitHubError
 from .ledger import TERMINAL, attempt_key
 
 
 ATTEMPTS_PATH = Path("artifacts/runs/attempts.json")
 ACTIVE = {"unattempted", "branch_pushed", "pr_opened", "polling"}
-SURFACES = ("reviews", "inline_comments", "issue_comments", "check_runs", "statuses")
 CAPTURE_PINS = (
     "provider_id", "case_id", "condition", "run_id", "repo_full_name", "base_sha",
     "head_sha", "pr_body_sha256", "rubric_commit_sha", "rubric_sha256", "started_at", "deadline_at",
@@ -360,7 +359,10 @@ class Runner:
             if row["status"] in TERMINAL:
                 return row
             try:
-                observed.update(self.github.capture(row["repo_full_name"], row["pr_number"], row["head_sha"], deadline=deadline))
+                observed.update(self.github.capture(
+                    row["repo_full_name"], row["pr_number"], row["head_sha"], deadline=deadline,
+                    surfaces=provider.get("output_surfaces", SURFACES),
+                ))
             except GitHubDeadlineError as error:
                 observed.update(error.surfaces)
                 break

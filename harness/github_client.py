@@ -243,7 +243,7 @@ class GitHubClient:
         route = f"{_repo_route(repo)}/issues/{pr_number}/comments"
         return list(self._items(route, deadline=deadline))
 
-    def capture(self, repo, pr_number, head_sha, *, deadline=None):
+    def capture(self, repo, pr_number, head_sha, *, deadline=None, surfaces=SURFACES):
         root = _repo_route(repo)
         pr = f"{root}/pulls/{pr_number}"
         commit = f"{root}/commits/{quote(head_sha, safe='')}"
@@ -254,15 +254,18 @@ class GitHubClient:
             (f"{commit}/check-runs", {"filter": "all"}, "check_runs"),
             (f"{commit}/statuses", None, None),
         )
-        surfaces = {}
+        requested = set(surfaces)
+        collected = {}
         for surface, (route, params, key) in zip(SURFACES, routes):
+            if surface not in requested:
+                continue
             items = []
             try:
                 items.extend(self._items(route, params=params, key=key, deadline=deadline))
             except GitHubError as exc:
                 if items:
-                    surfaces[surface] = items
-                exc.surfaces = surfaces
+                    collected[surface] = items
+                exc.surfaces = collected
                 raise
-            surfaces[surface] = items
-        return surfaces
+            collected[surface] = items
+        return {surface: collected.get(surface, []) for surface in SURFACES}

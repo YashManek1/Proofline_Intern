@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "configuration_notes": "Add a provider entry using the fields below. Replace placeholder repo owners with the owners of dedicated private sandboxes before a live run. Set repeats to true to include the repeat cases listed in cases_manifest.json.",
+  "configuration_notes": "Add a provider entry using the fields below. Replace placeholder repo owners with the owners of dedicated private sandboxes before a live run. Set repeats to true to include the repeat cases listed in cases_manifest.json. Omit check_runs when using a fine-grained PAT because it lacks Checks API access for these private repositories.",
   "providers": [
     {
       "provider_id": "proofline",
@@ -10,19 +10,53 @@
       "trigger_mode": "auto_on_pr_open",
       "trigger_comment": null,
       "repos": {
-        "code_only": "<OWNER>/bench-proofline-code-only",
-        "with_snapshot": "<OWNER>/bench-proofline-snapshot"
+        "code_only": "Yash-Review-Branch/bench-proofline-code-only",
+        "with_snapshot": "Yash-Review-Branch/bench-proofline-snapshot"
       },
-      "bot_logins": ["proofline", "proofline[bot]"],
-      "check_run_names": ["proofline"],
-      "output_surfaces": ["reviews", "inline_comments", "issue_comments", "check_runs", "statuses"],
+      "bot_logins": [
+        "prooflinedev",
+        "prooflinedev[bot]",
+        "proofline",
+        "proofline[bot]"
+      ],
+      "check_run_names": [
+        "proofline"
+      ],
+      "output_surfaces": [
+        "reviews",
+        "inline_comments",
+        "issue_comments",
+        "statuses"
+      ],
       "terminal_signals": {
         "require_explicit_completion": true,
-        "completion_check_conclusions": ["success", "neutral", "action_required", "failure"],
-        "summary_only_patterns": ["\\bwalkthrough\\b", "\\b(?:change|pr|pull request) summary\\b", "\\breview (?:requested|queued)\\b"],
-        "in_progress_patterns": ["\\breview in progress\\b", "\\bcurrently reviewing\\b", "\\bgenerating (?:a |the )?review\\b", "\\breview started\\b"],
-        "explicit_no_findings_patterns": ["\\bno (?:findings|issues found|actionable comments)\\b", "\\blooks good\\b", "\\b0 issues\\b"],
-        "quota_stop_patterns": ["\\b(?:quota|credits?|(?:review|usage|rate) limit) (?:was |has been )?(?:exhausted|exceeded|reached|depleted)\\b", "\\b(?:no|out of|insufficient) (?:\\w+ )?credits?\\b", "\\b(?:trial (?:has )?expired|limit exceeded|upgrade to continue)\\b"]
+        "completion_check_conclusions": [
+          "success",
+          "neutral",
+          "action_required",
+          "failure"
+        ],
+        "summary_only_patterns": [
+          "\\bwalkthrough\\b",
+          "\\b(?:change|pr|pull request) summary\\b",
+          "\\breview (?:requested|queued)\\b"
+        ],
+        "in_progress_patterns": [
+          "\\breview in progress\\b",
+          "\\bcurrently reviewing\\b",
+          "\\bgenerating (?:a |the )?review\\b",
+          "\\breview started\\b"
+        ],
+        "explicit_no_findings_patterns": [
+          "\\bno (?:findings|issues found|actionable comments)\\b",
+          "\\blooks good\\b",
+          "\\b0 issues\\b"
+        ],
+        "quota_stop_patterns": [
+          "\\b(?:quota|credits?|(?:review|usage|rate) limit) (?:was |has been )?(?:exhausted|exceeded|reached|depleted)\\b",
+          "\\b(?:no|out of|insufficient) (?:\\w+ )?credits?\\b",
+          "\\b(?:trial (?:has )?expired|limit exceeded|upgrade to continue)\\b"
+        ]
       },
       "repeats": true,
       "notes": "Planned hosted access. Use only the review allowance available to the benchmark account."
@@ -35,19 +69,51 @@
       "trigger_mode": "auto_on_pr_open",
       "trigger_comment": null,
       "repos": {
-        "code_only": "<OWNER>/bench-greptile-code-only",
-        "with_snapshot": "<OWNER>/bench-greptile-snapshot"
+        "code_only": "Yash-Review-Branch/bench-greptile-code-only",
+        "with_snapshot": "Yash-Review-Branch/bench-greptile-snapshot"
       },
-      "bot_logins": ["greptile-apps[bot]", "greptile"],
-      "check_run_names": ["greptile"],
-      "output_surfaces": ["reviews", "inline_comments", "issue_comments", "check_runs", "statuses"],
+      "bot_logins": [
+        "greptile-apps[bot]",
+        "greptile"
+      ],
+      "check_run_names": [
+        "greptile"
+      ],
+      "output_surfaces": [
+        "reviews",
+        "inline_comments",
+        "issue_comments",
+        "statuses"
+      ],
       "terminal_signals": {
         "require_explicit_completion": true,
-        "completion_check_conclusions": ["success", "neutral", "action_required", "failure"],
-        "summary_only_patterns": ["\\bwalkthrough\\b", "\\b(?:change|pr|pull request) summary\\b", "\\breview (?:requested|queued)\\b"],
-        "in_progress_patterns": ["\\breview in progress\\b", "\\bcurrently reviewing\\b", "\\bgenerating (?:a |the )?review\\b", "\\breview started\\b"],
-        "explicit_no_findings_patterns": ["\\bno (?:findings|issues found|actionable comments)\\b", "\\blooks good\\b", "\\b0 issues\\b"],
-        "quota_stop_patterns": ["\\b(?:quota|credits?|(?:review|usage|rate) limit) (?:was |has been )?(?:exhausted|exceeded|reached|depleted)\\b", "\\b(?:no|out of|insufficient) (?:\\w+ )?credits?\\b", "\\b(?:trial (?:has )?expired|limit exceeded|upgrade to continue)\\b"]
+        "completion_check_conclusions": [
+          "success",
+          "neutral",
+          "action_required",
+          "failure"
+        ],
+        "summary_only_patterns": [
+          "\\bwalkthrough\\b",
+          "\\b(?:change|pr|pull request) summary\\b",
+          "\\breview (?:requested|queued)\\b"
+        ],
+        "in_progress_patterns": [
+          "\\breview in progress\\b",
+          "\\bcurrently reviewing\\b",
+          "\\bgenerating (?:a |the )?review\\b",
+          "\\breview started\\b"
+        ],
+        "explicit_no_findings_patterns": [
+          "\\bno (?:findings|issues found|actionable comments)\\b",
+          "\\blooks good\\b",
+          "\\b0 issues\\b"
+        ],
+        "quota_stop_patterns": [
+          "\\b(?:quota|credits?|(?:review|usage|rate) limit) (?:was |has been )?(?:exhausted|exceeded|reached|depleted)\\b",
+          "\\b(?:no|out of|insufficient) (?:\\w+ )?credits?\\b",
+          "\\b(?:trial (?:has )?expired|limit exceeded|upgrade to continue)\\b"
+        ]
       },
       "repeats": true,
       "notes": "The benchmark budgets one credit per Base review. Stop when the available credits are exhausted."
@@ -60,19 +126,51 @@
       "trigger_mode": "auto_on_pr_open",
       "trigger_comment": null,
       "repos": {
-        "code_only": "<OWNER>/bench-coderabbit-code-only",
-        "with_snapshot": "<OWNER>/bench-coderabbit-snapshot"
+        "code_only": "Yash-Review-Branch/bench-coderabbit-code-only",
+        "with_snapshot": "Yash-Review-Branch/bench-coderabbit-snapshot"
       },
-      "bot_logins": ["coderabbitai[bot]", "coderabbitai"],
-      "check_run_names": ["coderabbit"],
-      "output_surfaces": ["reviews", "inline_comments", "issue_comments", "check_runs", "statuses"],
+      "bot_logins": [
+        "coderabbitai[bot]",
+        "coderabbitai"
+      ],
+      "check_run_names": [
+        "coderabbit"
+      ],
+      "output_surfaces": [
+        "reviews",
+        "inline_comments",
+        "issue_comments",
+        "statuses"
+      ],
       "terminal_signals": {
         "require_explicit_completion": true,
-        "completion_check_conclusions": ["success", "neutral", "action_required", "failure"],
-        "summary_only_patterns": ["\\bwalkthrough\\b", "\\b(?:change|pr|pull request) summary\\b", "\\breview (?:requested|queued)\\b"],
-        "in_progress_patterns": ["\\breview in progress\\b", "\\bcurrently reviewing\\b", "\\bgenerating (?:a |the )?review\\b", "\\breview started\\b"],
-        "explicit_no_findings_patterns": ["\\bno (?:findings|issues found|actionable comments)\\b", "\\blooks good\\b", "\\b0 issues\\b"],
-        "quota_stop_patterns": ["\\b(?:quota|credits?|(?:review|usage|rate) limit) (?:was |has been )?(?:exhausted|exceeded|reached|depleted)\\b", "\\b(?:no|out of|insufficient) (?:\\w+ )?credits?\\b", "\\b(?:trial (?:has )?expired|limit exceeded|upgrade to continue)\\b"]
+        "completion_check_conclusions": [
+          "success",
+          "neutral",
+          "action_required",
+          "failure"
+        ],
+        "summary_only_patterns": [
+          "\\bwalkthrough\\b",
+          "\\b(?:change|pr|pull request) summary\\b",
+          "\\breview (?:requested|queued)\\b"
+        ],
+        "in_progress_patterns": [
+          "\\breview in progress\\b",
+          "\\bcurrently reviewing\\b",
+          "\\bgenerating (?:a |the )?review\\b",
+          "\\breview started\\b"
+        ],
+        "explicit_no_findings_patterns": [
+          "\\bno (?:findings|issues found|actionable comments)\\b",
+          "\\blooks good\\b",
+          "\\b0 issues\\b"
+        ],
+        "quota_stop_patterns": [
+          "\\b(?:quota|credits?|(?:review|usage|rate) limit) (?:was |has been )?(?:exhausted|exceeded|reached|depleted)\\b",
+          "\\b(?:no|out of|insufficient) (?:\\w+ )?credits?\\b",
+          "\\b(?:trial (?:has )?expired|limit exceeded|upgrade to continue)\\b"
+        ]
       },
       "repeats": false,
       "notes": "Confirm the Pro trial is active for private PRs. A summary-only private PR response does not count as a completed review."
