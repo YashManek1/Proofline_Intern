@@ -1,0 +1,3849 @@
+{
+  "attempts": [
+    {
+      "provider_id": "coderabbit",
+      "case_id": "01",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/01/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "68b201ddb3b171c2b2405b88aecb206f5f5ca6659cf7e9cc0c229fb455f54b86",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 0
+    },
+    {
+      "provider_id": "coderabbit",
+      "case_id": "04",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/04/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "ccd2975f92ac5d3dcc69978a3b3545e582f1a409f75cf20d3d13fab6d6c73026",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 1
+    },
+    {
+      "provider_id": "coderabbit",
+      "case_id": "07",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/07/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "128148c78d4212166115d81f4e86dd0075e889839bc32b243a613486518d37bf",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 2
+    },
+    {
+      "provider_id": "coderabbit",
+      "case_id": "02",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/02/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "55e86a19f769bd4f819d59e2ff309756f000a8855ee4c7f4973c5065095d3010",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 3
+    },
+    {
+      "provider_id": "coderabbit",
+      "case_id": "05",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/05/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "f3121ca6b171961289b6dc8db191e635ec75aae2b6d14d50bc1a87dc64826f39",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 4
+    },
+    {
+      "provider_id": "coderabbit",
+      "case_id": "08",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/08/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "3aa1fd0932941e85ff0aec54b34e973348ec523b5df7843b8f8448f4fe7dda9f",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 5
+    },
+    {
+      "provider_id": "coderabbit",
+      "case_id": "03",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/03/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "333ea6976387bfb0d8ab43d4dbd03d11ce67ab35b27992dd117d206b35a1e1e1",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 6
+    },
+    {
+      "provider_id": "coderabbit",
+      "case_id": "06",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/06/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "2c512660f87a6cb62fc5261b38eb841846f75f668fb874e84a4dea29556791bb",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 7
+    },
+    {
+      "provider_id": "coderabbit",
+      "case_id": "04",
+      "condition": "with_snapshot",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/04/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "2d16fbae9befd819486dfe5f5933df09fbb254e1e29ce0ed37b9dfd8f41cedc1",
+      "pr_body_sha256": "1260e4d103a566ce80efcb2329e9bd9b58c7754b6b27516498abb3aea60b7179",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 1
+    },
+    {
+      "provider_id": "coderabbit",
+      "case_id": "05",
+      "condition": "with_snapshot",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/05/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "1aca521df10a575d8db3000bf37d63ad01bf7d466c28fd28ce8fd4554cb43dd4",
+      "pr_body_sha256": "9381a887bb1164c4e4c9a8729620f42133ef779a8a1e5ed4532815133deb1c86",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 4
+    },
+    {
+      "provider_id": "coderabbit",
+      "case_id": "06",
+      "condition": "with_snapshot",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-coderabbit-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/06/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "290c1090c833f89f001981e4800e82e910fc814279b51c2956e6b17a22e3e6ad",
+      "pr_body_sha256": "bccbe78b238d124b59906371e9f42b2dd56fd1f9e296205cfda76ee9ff2ec87c",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 7
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "01",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/01/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "68b201ddb3b171c2b2405b88aecb206f5f5ca6659cf7e9cc0c229fb455f54b86",
+      "status": "completed",
+      "pr_number": 1,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/1",
+      "started_at": "2026-11-29T13:19:36.574254Z",
+      "deadline_at": "2026-11-29T13:29:36.574254Z",
+      "completed_at": "2026-11-29T13:19:43.661705Z",
+      "poll_count": 1,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/greptile/code_only/01/r1.json",
+      "terminal_signal_kind": "inline_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:43.690068Z",
+      "execution_index": 0
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "04",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/04/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "ccd2975f92ac5d3dcc69978a3b3545e582f1a409f75cf20d3d13fab6d6c73026",
+      "status": "completed",
+      "pr_number": 2,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/2",
+      "started_at": "2026-11-29T14:38:27.803191Z",
+      "deadline_at": "2026-11-29T14:48:27.803191Z",
+      "completed_at": "2026-11-29T14:40:02.845340Z",
+      "poll_count": 6,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/greptile/code_only/04/r1.json",
+      "terminal_signal_kind": "substantive_issue_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:40:02.866672Z",
+      "execution_index": 1
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "07",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/07/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "128148c78d4212166115d81f4e86dd0075e889839bc32b243a613486518d37bf",
+      "status": "completed",
+      "pr_number": 3,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/3",
+      "started_at": "2026-11-29T14:40:02.879361Z",
+      "deadline_at": "2026-11-29T14:50:02.879361Z",
+      "completed_at": "2026-11-29T14:41:38.594209Z",
+      "poll_count": 6,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/greptile/code_only/07/r1.json",
+      "terminal_signal_kind": "substantive_issue_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:41:38.613730Z",
+      "execution_index": 2
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "02",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/02/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "55e86a19f769bd4f819d59e2ff309756f000a8855ee4c7f4973c5065095d3010",
+      "status": "completed",
+      "pr_number": 4,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/4",
+      "started_at": "2026-11-29T14:41:38.626331Z",
+      "deadline_at": "2026-11-29T14:51:38.626331Z",
+      "completed_at": "2026-11-29T14:43:13.190154Z",
+      "poll_count": 6,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/greptile/code_only/02/r1.json",
+      "terminal_signal_kind": "inline_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:43:13.210602Z",
+      "execution_index": 3
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "05",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/05/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "f3121ca6b171961289b6dc8db191e635ec75aae2b6d14d50bc1a87dc64826f39",
+      "status": "completed",
+      "pr_number": 5,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/5",
+      "started_at": "2026-11-29T14:43:13.223045Z",
+      "deadline_at": "2026-11-29T14:53:13.223045Z",
+      "completed_at": "2026-11-29T14:44:30.990075Z",
+      "poll_count": 5,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/greptile/code_only/05/r1.json",
+      "terminal_signal_kind": "substantive_issue_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:44:31.008708Z",
+      "execution_index": 4
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "08",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/08/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "3aa1fd0932941e85ff0aec54b34e973348ec523b5df7843b8f8448f4fe7dda9f",
+      "status": "completed",
+      "pr_number": 6,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/6",
+      "started_at": "2026-11-29T14:44:31.020185Z",
+      "deadline_at": "2026-11-29T14:54:31.020185Z",
+      "completed_at": "2026-11-29T14:45:48.777394Z",
+      "poll_count": 5,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/greptile/code_only/08/r1.json",
+      "terminal_signal_kind": "substantive_issue_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:45:48.797491Z",
+      "execution_index": 5
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "03",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/03/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "333ea6976387bfb0d8ab43d4dbd03d11ce67ab35b27992dd117d206b35a1e1e1",
+      "status": "completed",
+      "pr_number": 7,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/7",
+      "started_at": "2026-11-29T14:45:48.809674Z",
+      "deadline_at": "2026-11-29T14:55:48.809674Z",
+      "completed_at": "2026-11-29T14:47:06.604839Z",
+      "poll_count": 5,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/greptile/code_only/03/r1.json",
+      "terminal_signal_kind": "substantive_issue_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:47:06.624615Z",
+      "execution_index": 6
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "06",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/06/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "2c512660f87a6cb62fc5261b38eb841846f75f668fb874e84a4dea29556791bb",
+      "status": "completed",
+      "pr_number": 8,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/8",
+      "started_at": "2026-11-29T14:47:06.637148Z",
+      "deadline_at": "2026-11-29T14:57:06.637148Z",
+      "completed_at": "2026-11-29T14:48:42.448726Z",
+      "poll_count": 6,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/greptile/code_only/06/r1.json",
+      "terminal_signal_kind": "inline_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:48:42.467571Z",
+      "execution_index": 7
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "01",
+      "condition": "code_only",
+      "run_id": 2,
+      "is_repeat": 1,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/01/r2",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "68b201ddb3b171c2b2405b88aecb206f5f5ca6659cf7e9cc0c229fb455f54b86",
+      "status": "completed",
+      "pr_number": 9,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9",
+      "started_at": "2026-11-29T15:08:34.226596Z",
+      "deadline_at": "2026-11-29T15:18:34.226596Z",
+      "completed_at": "2026-11-29T15:11:03.289711Z",
+      "poll_count": 9,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/greptile/code_only/01/r2.json",
+      "terminal_signal_kind": "inline_comment",
+      "check_attribution_ambiguous": 1,
+      "last_error": null,
+      "updated_at": "2026-11-29T15:11:03.325551Z",
+      "execution_index": 0
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "04",
+      "condition": "with_snapshot",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/04/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "2d16fbae9befd819486dfe5f5933df09fbb254e1e29ce0ed37b9dfd8f41cedc1",
+      "pr_body_sha256": "1260e4d103a566ce80efcb2329e9bd9b58c7754b6b27516498abb3aea60b7179",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 1
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "05",
+      "condition": "with_snapshot",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/05/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "1aca521df10a575d8db3000bf37d63ad01bf7d466c28fd28ce8fd4554cb43dd4",
+      "pr_body_sha256": "9381a887bb1164c4e4c9a8729620f42133ef779a8a1e5ed4532815133deb1c86",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 4
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "06",
+      "condition": "with_snapshot",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/06/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "290c1090c833f89f001981e4800e82e910fc814279b51c2956e6b17a22e3e6ad",
+      "pr_body_sha256": "bccbe78b238d124b59906371e9f42b2dd56fd1f9e296205cfda76ee9ff2ec87c",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 7
+    },
+    {
+      "provider_id": "greptile",
+      "case_id": "05",
+      "condition": "with_snapshot",
+      "run_id": 2,
+      "is_repeat": 1,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-greptile-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/05/r2",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "1aca521df10a575d8db3000bf37d63ad01bf7d466c28fd28ce8fd4554cb43dd4",
+      "pr_body_sha256": "9381a887bb1164c4e4c9a8729620f42133ef779a8a1e5ed4532815133deb1c86",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 4
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "01",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/01/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "68b201ddb3b171c2b2405b88aecb206f5f5ca6659cf7e9cc0c229fb455f54b86",
+      "status": "completed",
+      "pr_number": 1,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/1",
+      "started_at": "2026-11-29T13:19:28.518290Z",
+      "deadline_at": "2026-11-29T13:29:28.518290Z",
+      "completed_at": "2026-11-29T13:19:36.072645Z",
+      "poll_count": 1,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/01/r1.json",
+      "terminal_signal_kind": "inline_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:36.097991Z",
+      "execution_index": 0
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "04",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/04/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "ccd2975f92ac5d3dcc69978a3b3545e582f1a409f75cf20d3d13fab6d6c73026",
+      "status": "completed",
+      "pr_number": 2,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/2",
+      "started_at": "2026-11-29T14:07:00.510174Z",
+      "deadline_at": "2026-11-29T14:17:00.510174Z",
+      "completed_at": "2026-11-29T14:10:52.894825Z",
+      "poll_count": 14,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/04/r1.json",
+      "terminal_signal_kind": "substantive_issue_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:10:52.917650Z",
+      "execution_index": 1
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "07",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/07/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "128148c78d4212166115d81f4e86dd0075e889839bc32b243a613486518d37bf",
+      "status": "completed",
+      "pr_number": 3,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/3",
+      "started_at": "2026-11-29T14:10:52.929594Z",
+      "deadline_at": "2026-11-29T14:20:52.929594Z",
+      "completed_at": "2026-11-29T14:11:20.513701Z",
+      "poll_count": 2,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/07/r1.json",
+      "terminal_signal_kind": "substantive_issue_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:11:20.533624Z",
+      "execution_index": 2
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "02",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/02/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "55e86a19f769bd4f819d59e2ff309756f000a8855ee4c7f4973c5065095d3010",
+      "status": "completed",
+      "pr_number": 4,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/4",
+      "started_at": "2026-11-29T14:11:20.546820Z",
+      "deadline_at": "2026-11-29T14:21:20.546820Z",
+      "completed_at": "2026-11-29T14:16:19.735548Z",
+      "poll_count": 18,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/02/r1.json",
+      "terminal_signal_kind": "inline_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:16:19.754969Z",
+      "execution_index": 3
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "05",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/05/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "f3121ca6b171961289b6dc8db191e635ec75aae2b6d14d50bc1a87dc64826f39",
+      "status": "completed",
+      "pr_number": 5,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/5",
+      "started_at": "2026-11-29T14:16:19.767267Z",
+      "deadline_at": "2026-11-29T15:06:58.728882Z",
+      "completed_at": "2026-11-29T15:04:19.148198Z",
+      "poll_count": 56,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/05/r1.json",
+      "terminal_signal_kind": "explicit_no_findings",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T15:04:19.172715Z",
+      "execution_index": 4
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "08",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/08/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "3aa1fd0932941e85ff0aec54b34e973348ec523b5df7843b8f8448f4fe7dda9f",
+      "status": "completed",
+      "pr_number": 6,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/6",
+      "started_at": "2026-11-29T14:26:19.794926Z",
+      "deadline_at": "2026-11-29T15:14:19.187238Z",
+      "completed_at": "2026-11-29T15:04:26.161951Z",
+      "poll_count": 37,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/08/r1.json",
+      "terminal_signal_kind": "explicit_no_findings",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T15:04:26.183431Z",
+      "execution_index": 5
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "03",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/03/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "333ea6976387bfb0d8ab43d4dbd03d11ce67ab35b27992dd117d206b35a1e1e1",
+      "status": "completed",
+      "pr_number": 7,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/7",
+      "started_at": "2026-11-29T14:36:19.850160Z",
+      "deadline_at": "2026-11-29T14:46:19.850160Z",
+      "completed_at": "2026-11-29T14:37:25.122135Z",
+      "poll_count": 4,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/03/r1.json",
+      "terminal_signal_kind": "inline_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:37:25.144265Z",
+      "execution_index": 6
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "06",
+      "condition": "code_only",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/06/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "2c512660f87a6cb62fc5261b38eb841846f75f668fb874e84a4dea29556791bb",
+      "status": "completed",
+      "pr_number": 8,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/8",
+      "started_at": "2026-11-29T14:37:25.156960Z",
+      "deadline_at": "2026-11-29T14:47:25.156960Z",
+      "completed_at": "2026-11-29T14:38:27.080474Z",
+      "poll_count": 4,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/06/r1.json",
+      "terminal_signal_kind": "inline_comment",
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T14:38:27.102825Z",
+      "execution_index": 7
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "01",
+      "condition": "code_only",
+      "run_id": 2,
+      "is_repeat": 1,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+      "base_branch": "main",
+      "head_branch": "bench/code-only/01/r2",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+      "snapshot_supplied": 0,
+      "evidence_sha256": null,
+      "pr_body_sha256": "68b201ddb3b171c2b2405b88aecb206f5f5ca6659cf7e9cc0c229fb455f54b86",
+      "status": "completed",
+      "pr_number": 9,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/9",
+      "started_at": "2026-11-29T15:05:14.012919Z",
+      "deadline_at": "2026-11-29T15:15:14.012919Z",
+      "completed_at": "2026-11-29T15:08:33.748440Z",
+      "poll_count": 12,
+      "retry_count": 0,
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/01/r2.json",
+      "terminal_signal_kind": "inline_comment",
+      "check_attribution_ambiguous": 1,
+      "last_error": null,
+      "updated_at": "2026-11-29T15:08:33.781102Z",
+      "execution_index": 0
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "04",
+      "condition": "with_snapshot",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/04/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "2d16fbae9befd819486dfe5f5933df09fbb254e1e29ce0ed37b9dfd8f41cedc1",
+      "pr_body_sha256": "1260e4d103a566ce80efcb2329e9bd9b58c7754b6b27516498abb3aea60b7179",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 1
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "05",
+      "condition": "with_snapshot",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/05/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "1aca521df10a575d8db3000bf37d63ad01bf7d466c28fd28ce8fd4554cb43dd4",
+      "pr_body_sha256": "9381a887bb1164c4e4c9a8729620f42133ef779a8a1e5ed4532815133deb1c86",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 4
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "06",
+      "condition": "with_snapshot",
+      "run_id": 1,
+      "is_repeat": 0,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/06/r1",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "290c1090c833f89f001981e4800e82e910fc814279b51c2956e6b17a22e3e6ad",
+      "pr_body_sha256": "bccbe78b238d124b59906371e9f42b2dd56fd1f9e296205cfda76ee9ff2ec87c",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 7
+    },
+    {
+      "provider_id": "proofline",
+      "case_id": "05",
+      "condition": "with_snapshot",
+      "run_id": 2,
+      "is_repeat": 1,
+      "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+      "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+      "repo_full_name": "Yash-Review-Branch/bench-proofline-snapshot",
+      "base_branch": "main",
+      "head_branch": "bench/with-snapshot/05/r2",
+      "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+      "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+      "snapshot_supplied": 1,
+      "evidence_sha256": "1aca521df10a575d8db3000bf37d63ad01bf7d466c28fd28ce8fd4554cb43dd4",
+      "pr_body_sha256": "9381a887bb1164c4e4c9a8729620f42133ef779a8a1e5ed4532815133deb1c86",
+      "status": "unattempted",
+      "pr_number": null,
+      "pr_url": null,
+      "started_at": null,
+      "deadline_at": null,
+      "completed_at": null,
+      "poll_count": 0,
+      "retry_count": 0,
+      "artifact_path": null,
+      "terminal_signal_kind": null,
+      "check_attribution_ambiguous": 0,
+      "last_error": null,
+      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "execution_index": 4
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 2,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 3,
+      "attempt_key": "[\"proofline\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 4,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 5,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 6,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 7,
+      "attempt_key": "[\"proofline\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 8,
+      "attempt_key": "[\"proofline\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 9,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 10,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 11,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 12,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 13,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 14,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 15,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 16,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 17,
+      "attempt_key": "[\"coderabbit\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 18,
+      "attempt_key": "[\"coderabbit\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 19,
+      "attempt_key": "[\"coderabbit\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 20,
+      "attempt_key": "[\"coderabbit\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 21,
+      "attempt_key": "[\"coderabbit\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 22,
+      "attempt_key": "[\"coderabbit\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 23,
+      "attempt_key": "[\"coderabbit\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 24,
+      "attempt_key": "[\"coderabbit\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 25,
+      "attempt_key": "[\"proofline\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 26,
+      "attempt_key": "[\"proofline\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 27,
+      "attempt_key": "[\"proofline\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 28,
+      "attempt_key": "[\"greptile\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 29,
+      "attempt_key": "[\"greptile\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 30,
+      "attempt_key": "[\"greptile\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 31,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 32,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 33,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 34,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 35,
+      "attempt_key": "[\"proofline\",\"05\",\"with_snapshot\",2]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 36,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 37,
+      "attempt_key": "[\"greptile\",\"05\",\"with_snapshot\",2]",
+      "timestamp": "2026-11-29T13:19:27.898643Z",
+      "event_type": "planned",
+      "detail_json": {
+        "status": "unattempted"
+      }
+    },
+    {
+      "id": 38,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:28.518290Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T13:29:28.518290Z",
+        "started_at": "2026-11-29T13:19:28.518290Z"
+      }
+    },
+    {
+      "id": 39,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:33.327831Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 40,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:33.891767Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 41,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:33.905486Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 42,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:33.917819Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 43,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:36.097991Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 44,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:36.574254Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T13:29:36.574254Z",
+        "started_at": "2026-11-29T13:19:36.574254Z"
+      }
+    },
+    {
+      "id": 45,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:41.130899Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 46,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:41.656926Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 47,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:41.670786Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 48,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:41.683342Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 49,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",1]",
+      "timestamp": "2026-11-29T13:19:43.690068Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 50,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:07:00.510174Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:17:00.510174Z",
+        "started_at": "2026-11-29T14:07:00.510174Z"
+      }
+    },
+    {
+      "id": 51,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:07:10.108688Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 52,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:07:12.407503Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 53,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:07:12.423665Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 54,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:07:12.439147Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 55,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:07:29.407250Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 56,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:07:46.145681Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 57,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:08:03.364042Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 58,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:08:20.154472Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 59,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:08:36.848806Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 60,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:08:53.554218Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 61,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:09:10.221491Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 62,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:09:27.421862Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 63,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:09:44.139284Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 64,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:10:00.849813Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 65,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:10:17.622228Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 66,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:10:34.348952Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 67,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:10:51.169695Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 68,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:10:52.917650Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 69,
+      "attempt_key": "[\"proofline\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:10:52.929594Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:20:52.929594Z",
+        "started_at": "2026-11-29T14:10:52.929594Z"
+      }
+    },
+    {
+      "id": 70,
+      "attempt_key": "[\"proofline\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:10:59.637659Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 71,
+      "attempt_key": "[\"proofline\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:01.794737Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 72,
+      "attempt_key": "[\"proofline\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:01.808250Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 73,
+      "attempt_key": "[\"proofline\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:01.820000Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 74,
+      "attempt_key": "[\"proofline\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:18.677772Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 75,
+      "attempt_key": "[\"proofline\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:20.533624Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 76,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:20.546820Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:21:20.546820Z",
+        "started_at": "2026-11-29T14:11:20.546820Z"
+      }
+    },
+    {
+      "id": 77,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:27.159665Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 78,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:29.264242Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 79,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:29.278596Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 80,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:29.289553Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 81,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:11:46.174718Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 82,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:12:03.333148Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 83,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:12:20.089149Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 84,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:12:37.285771Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 85,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:12:54.026846Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 86,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:13:10.733137Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 87,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:13:27.495045Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 88,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:13:44.208954Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 89,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:14:00.995240Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 90,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:14:17.754387Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 91,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:14:35.357951Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 92,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:14:52.187145Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 93,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:15:09.471553Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 94,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:15:26.506283Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 95,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:15:43.750666Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 96,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:16:00.752472Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 97,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:16:17.621578Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 98,
+      "attempt_key": "[\"proofline\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:16:19.754969Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 99,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:16:19.767267Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:26:19.767267Z",
+        "started_at": "2026-11-29T14:16:19.767267Z"
+      }
+    },
+    {
+      "id": 100,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:16:26.652783Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 101,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:16:28.757716Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 102,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:16:28.769353Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 103,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:16:28.780270Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 104,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:16:45.603969Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 105,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:17:02.440497Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 106,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:17:19.635064Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 107,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:17:36.855634Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 108,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:17:53.824824Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 109,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:18:10.612275Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 110,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:18:27.563448Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 111,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:18:44.335928Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 112,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:19:01.105260Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 113,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:19:17.959031Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 114,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:19:35.307605Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 115,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:19:52.061863Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 116,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:20:08.829511Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 117,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:20:25.548568Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 118,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:20:42.440962Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 119,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:20:59.143167Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 120,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:21:15.898275Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 121,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:21:32.713029Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 122,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:21:49.481538Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 123,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:22:06.392281Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 124,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:22:23.147865Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 125,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:22:39.929326Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 126,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:22:56.640225Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 127,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:23:13.338053Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 128,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:23:30.081950Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 129,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:23:46.794393Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 130,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:24:03.678121Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 131,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:24:22.199909Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 132,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:24:39.384472Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 133,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:24:56.150028Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 134,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:25:12.855667Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 135,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:25:29.692659Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 136,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:25:46.391525Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 137,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:26:03.191086Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 138,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:26:19.777051Z",
+      "event_type": "timeout",
+      "detail_json": {
+        "from": "polling",
+        "to": "timeout"
+      }
+    },
+    {
+      "id": 139,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:26:19.794926Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:36:19.794926Z",
+        "started_at": "2026-11-29T14:26:19.794926Z"
+      }
+    },
+    {
+      "id": 140,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:26:26.592225Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 141,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:26:29.250382Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 142,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:26:29.264023Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 143,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:26:29.274972Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 144,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:26:46.103773Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 145,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:27:03.431916Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 146,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:27:20.192488Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 147,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:27:36.979160Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 148,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:27:53.712997Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 149,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:28:10.418575Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 150,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:28:27.393355Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 151,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:28:44.210784Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 152,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:29:00.946173Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 153,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:29:17.690522Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 154,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:29:34.899696Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 155,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:29:51.641981Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 156,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:30:08.362983Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 157,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:30:25.132519Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 158,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:30:42.431145Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 159,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:30:59.310907Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 160,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:31:16.067518Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 161,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:31:32.829505Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 162,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:31:49.660568Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 163,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:32:06.511970Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 164,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:32:23.265114Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 165,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:32:40.461210Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 166,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:32:57.191281Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 167,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:33:14.337886Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 168,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:33:31.103828Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 169,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:33:47.931944Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 170,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:34:04.674582Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 171,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:34:21.479999Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 172,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:34:38.313232Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 173,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:34:55.124165Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 174,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:35:11.867857Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 175,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:35:28.620482Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 176,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:35:45.348058Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 177,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:36:02.138499Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 178,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:36:18.890829Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 179,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:36:19.835847Z",
+      "event_type": "timeout",
+      "detail_json": {
+        "from": "polling",
+        "to": "timeout"
+      }
+    },
+    {
+      "id": 180,
+      "attempt_key": "[\"proofline\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:36:19.850160Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:46:19.850160Z",
+        "started_at": "2026-11-29T14:36:19.850160Z"
+      }
+    },
+    {
+      "id": 181,
+      "attempt_key": "[\"proofline\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:36:30.033216Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 182,
+      "attempt_key": "[\"proofline\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:36:32.626617Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 183,
+      "attempt_key": "[\"proofline\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:36:32.639397Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 184,
+      "attempt_key": "[\"proofline\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:36:32.650638Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 185,
+      "attempt_key": "[\"proofline\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:36:49.522100Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 186,
+      "attempt_key": "[\"proofline\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:37:06.334600Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 187,
+      "attempt_key": "[\"proofline\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:37:23.208060Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 188,
+      "attempt_key": "[\"proofline\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:37:25.144265Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 189,
+      "attempt_key": "[\"proofline\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:37:25.156960Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:47:25.156960Z",
+        "started_at": "2026-11-29T14:37:25.156960Z"
+      }
+    },
+    {
+      "id": 190,
+      "attempt_key": "[\"proofline\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:37:32.547389Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 191,
+      "attempt_key": "[\"proofline\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:37:34.901008Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 192,
+      "attempt_key": "[\"proofline\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:37:34.914891Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 193,
+      "attempt_key": "[\"proofline\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:37:34.926779Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 194,
+      "attempt_key": "[\"proofline\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:37:51.727743Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 195,
+      "attempt_key": "[\"proofline\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:38:08.470766Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 196,
+      "attempt_key": "[\"proofline\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:38:25.132377Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 197,
+      "attempt_key": "[\"proofline\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:38:27.102825Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 198,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:38:27.803191Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:48:27.803191Z",
+        "started_at": "2026-11-29T14:38:27.803191Z"
+      }
+    },
+    {
+      "id": 199,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:38:34.987236Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 200,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:38:37.105618Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 201,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:38:37.118778Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 202,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:38:37.129839Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 203,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:38:54.080355Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 204,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:39:10.782079Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 205,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:39:27.546589Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 206,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:39:44.295845Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 207,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:40:01.050421Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 208,
+      "attempt_key": "[\"greptile\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:40:02.866672Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 209,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:40:02.879361Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:50:02.879361Z",
+        "started_at": "2026-11-29T14:40:02.879361Z"
+      }
+    },
+    {
+      "id": 210,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:40:10.939840Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 211,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:40:12.856211Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 212,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:40:12.869006Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 213,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:40:12.881035Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 214,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:40:29.812716Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 215,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:40:46.516056Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 216,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:41:03.264959Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 217,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:41:20.094215Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 218,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:41:36.796116Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 219,
+      "attempt_key": "[\"greptile\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:41:38.613730Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 220,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:41:38.626331Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:51:38.626331Z",
+        "started_at": "2026-11-29T14:41:38.626331Z"
+      }
+    },
+    {
+      "id": 221,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:41:45.176696Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 222,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:41:47.187641Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 223,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:41:47.199774Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 224,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:41:47.210929Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 225,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:42:04.211123Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 226,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:42:20.966259Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 227,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:42:37.697242Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 228,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:42:54.480244Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 229,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:43:11.239825Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 230,
+      "attempt_key": "[\"greptile\",\"02\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:43:13.210602Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 231,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:43:13.223045Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:53:13.223045Z",
+        "started_at": "2026-11-29T14:43:13.223045Z"
+      }
+    },
+    {
+      "id": 232,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:43:19.704591Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 233,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:43:21.926149Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 234,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:43:21.939331Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 235,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:43:21.950523Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 236,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:43:39.002898Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 237,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:43:55.654861Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 238,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:44:12.396744Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 239,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:44:29.177274Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 240,
+      "attempt_key": "[\"greptile\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:44:31.008708Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 241,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:44:31.020185Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:54:31.020185Z",
+        "started_at": "2026-11-29T14:44:31.020185Z"
+      }
+    },
+    {
+      "id": 242,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:44:37.519686Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 243,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:44:39.850179Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 244,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:44:39.863062Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 245,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:44:39.874400Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 246,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:44:56.723241Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 247,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:45:13.512477Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 248,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:45:30.297107Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 249,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:45:46.981928Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 250,
+      "attempt_key": "[\"greptile\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:45:48.797491Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 251,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:45:48.809674Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:55:48.809674Z",
+        "started_at": "2026-11-29T14:45:48.809674Z"
+      }
+    },
+    {
+      "id": 252,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:45:55.241682Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 253,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:45:57.200242Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 254,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:45:57.214813Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 255,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:45:57.226781Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 256,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:46:14.145591Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 257,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:46:31.351050Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 258,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:46:48.109417Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 259,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:47:04.857055Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 260,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:47:06.624615Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 261,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:47:06.637148Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T14:57:06.637148Z",
+        "started_at": "2026-11-29T14:47:06.637148Z"
+      }
+    },
+    {
+      "id": 262,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:47:13.123098Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 263,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:47:15.445877Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 264,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:47:15.456693Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 265,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:47:15.466923Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 266,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:47:32.508681Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 267,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:47:49.240274Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 268,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:48:06.189255Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 269,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:48:22.911489Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 270,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:48:40.071617Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 271,
+      "attempt_key": "[\"greptile\",\"06\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:48:42.467571Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 272,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:56:58.728882Z",
+      "event_type": "timeout_reset",
+      "detail_json": {
+        "archived_artifact_path": "artifacts/raw_reviews/proofline/code_only/05/r1.timeout-cde83b26f44e51c975f722ca767bf79dd92c2339b2b5a6d046ced760abd3529e.json",
+        "from": "timeout",
+        "previous_deadline_at": "2026-11-29T14:26:19.767267Z",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 273,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:57:04.176983Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 274,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:57:04.190123Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 275,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:57:04.202970Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 276,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:57:20.971238Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 277,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:57:37.735256Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 278,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:57:54.402602Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 279,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:58:11.099971Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 280,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:58:27.900551Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 281,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:58:44.751402Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 282,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:59:01.853421Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 283,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:59:18.780545Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 284,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:59:35.483433Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 285,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T14:59:52.670420Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 286,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:00:09.436574Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 287,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:00:26.274613Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 288,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:00:43.136293Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 289,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:01:00.006021Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 290,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:01:16.765700Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 291,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:01:33.513648Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 292,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:01:50.241472Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 293,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:02:06.941687Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 294,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:02:23.783890Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 295,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:04:17.111425Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 296,
+      "attempt_key": "[\"proofline\",\"05\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:04:19.172715Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 297,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:04:19.187238Z",
+      "event_type": "timeout_reset",
+      "detail_json": {
+        "archived_artifact_path": "artifacts/raw_reviews/proofline/code_only/08/r1.timeout-0fe10e0efc1204433a28c6c6dec7e63919d2f8b0c8e5cd54d2fb7646ad4601c3.json",
+        "from": "timeout",
+        "previous_deadline_at": "2026-11-29T14:36:19.794926Z",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 298,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:04:24.033040Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 299,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:04:24.045436Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 300,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:04:24.056388Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 301,
+      "attempt_key": "[\"proofline\",\"08\",\"code_only\",1]",
+      "timestamp": "2026-11-29T15:04:26.183431Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 302,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:05:14.012919Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T15:15:14.012919Z",
+        "started_at": "2026-11-29T15:05:14.012919Z"
+      }
+    },
+    {
+      "id": 303,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:05:21.455895Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 304,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:05:23.936291Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 305,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:05:23.948976Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 306,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:05:23.960340Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 307,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:05:41.170162Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 308,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:05:58.201633Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 309,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:06:15.248937Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 310,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:06:32.313030Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 311,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:06:49.418924Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 312,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:07:06.475592Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 313,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:07:23.476247Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 314,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:07:40.489822Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 315,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:07:57.484964Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 316,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:08:14.468678Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 317,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:08:31.563087Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 318,
+      "attempt_key": "[\"proofline\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:08:33.781102Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 319,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:08:34.226596Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-29T15:18:34.226596Z",
+        "started_at": "2026-11-29T15:08:34.226596Z"
+      }
+    },
+    {
+      "id": 320,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:08:41.851205Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 321,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:08:44.163409Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 322,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:08:44.174779Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 323,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:08:44.186251Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 324,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:09:01.447055Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 325,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:09:18.613497Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 326,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:09:35.585159Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 327,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:09:52.679827Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 328,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:10:09.728523Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 329,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:10:26.824985Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 330,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:10:43.876665Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 331,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:11:00.952046Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 332,
+      "attempt_key": "[\"greptile\",\"01\",\"code_only\",2]",
+      "timestamp": "2026-11-29T15:11:03.325551Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    }
+  ]
+}

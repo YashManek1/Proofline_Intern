@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "configuration_notes": "Add a provider entry using the fields below. Replace placeholder repo owners with the owners of dedicated private sandboxes before a live run. Set repeats to true to include the repeat cases listed in cases_manifest.json. Omit check_runs when using a fine-grained PAT because it lacks Checks API access for these private repositories.",
+  "configuration_notes": "Dedicated private sandboxes under Yash-Review-Branch. All five GitHub surfaces (including check_runs) are enabled using a short-lived Classic PAT (repo scope) so zero-finding Check Run completions are captured.",
   "providers": [
     {
       "provider_id": "proofline",
@@ -26,6 +26,7 @@
         "reviews",
         "inline_comments",
         "issue_comments",
+        "check_runs",
         "statuses"
       ],
       "terminal_signals": {
@@ -50,7 +51,8 @@
         "explicit_no_findings_patterns": [
           "\\bno (?:findings|issues found|actionable comments)\\b",
           "\\blooks good\\b",
-          "\\b0 issues\\b"
+          "\\b0 issues\\b",
+          "\\bno new findings\\b"
         ],
         "quota_stop_patterns": [
           "\\b(?:quota|credits?|(?:review|usage|rate) limit) (?:was |has been )?(?:exhausted|exceeded|reached|depleted)\\b",
@@ -83,6 +85,7 @@
         "reviews",
         "inline_comments",
         "issue_comments",
+        "check_runs",
         "statuses"
       ],
       "terminal_signals": {
@@ -107,7 +110,8 @@
         "explicit_no_findings_patterns": [
           "\\bno (?:findings|issues found|actionable comments)\\b",
           "\\blooks good\\b",
-          "\\b0 issues\\b"
+          "\\b0 issues\\b",
+          "\\bno new findings\\b"
         ],
         "quota_stop_patterns": [
           "\\b(?:quota|credits?|(?:review|usage|rate) limit) (?:was |has been )?(?:exhausted|exceeded|reached|depleted)\\b",
@@ -140,6 +144,7 @@
         "reviews",
         "inline_comments",
         "issue_comments",
+        "check_runs",
         "statuses"
       ],
       "terminal_signals": {
@@ -164,7 +169,8 @@
         "explicit_no_findings_patterns": [
           "\\bno (?:findings|issues found|actionable comments)\\b",
           "\\blooks good\\b",
-          "\\b0 issues\\b"
+          "\\b0 issues\\b",
+          "\\bno new findings\\b"
         ],
         "quota_stop_patterns": [
           "\\b(?:quota|credits?|(?:review|usage|rate) limit) (?:was |has been )?(?:exhausted|exceeded|reached|depleted)\\b",

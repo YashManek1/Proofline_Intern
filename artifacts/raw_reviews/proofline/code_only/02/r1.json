@@ -1,0 +1,160 @@
+{
+  "metadata": {
+    "artifact_path": "artifacts/raw_reviews/proofline/code_only/02/r1.json",
+    "attribution_note": null,
+    "base_branch": "main",
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case_id": "02",
+    "check_attribution_ambiguous": 0,
+    "completed_at": "2026-11-29T14:16:19.735548Z",
+    "condition": "code_only",
+    "deadline_at": "2026-11-29T14:21:20.546820Z",
+    "evidence_sha256": null,
+    "execution_index": 3,
+    "head_branch": "bench/code-only/02/r1",
+    "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+    "is_repeat": 0,
+    "last_error": null,
+    "last_observed_at": "2026-11-29T14:16:19.735548Z",
+    "poll_count": 18,
+    "pr_body": "Write each delivery to the CSV output as it is read from the database so a large export can start immediately.\n",
+    "pr_body_sha256": "55e86a19f769bd4f819d59e2ff309756f000a8855ee4c7f4973c5065095d3010",
+    "pr_number": 4,
+    "pr_title": "Stream the report export",
+    "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/4",
+    "provider_id": "proofline",
+    "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+    "retry_count": 0,
+    "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+    "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+    "run_id": 1,
+    "snapshot_supplied": 0,
+    "started_at": "2026-11-29T14:11:20.546820Z",
+    "status": "completed",
+    "terminal_signal_kind": "inline_comment",
+    "updated_at": "2026-11-29T14:16:17.621578Z"
+  },
+  "surfaces": {
+    "check_runs": [],
+    "inline_comments": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/4#discussion_r4731735151"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/4"
+          },
+          "self": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/comments/4731735151"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<!-- proofline:finding-series=01a227a9-ccd5-708e-b792-ef493d69b328 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · CSV export splits report names into extra columns or rows\n\n`write_export` in [`reports.py`](https://github.com/Yash-Review-Branch/bench-proofline-code-only/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) joins fields without CSV quoting, so commas or newlines in a report name are treated as separators.\n\nCSV readers can see extra columns or rows instead of the original report name.\n\nStream each row through `csv.writer.writerow` in [`reports.py`](https://github.com/Yash-Review-Branch/bench-proofline-code-only/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56).\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a227a5-8ffc-75e7-bf07-159be667e95a/findings/01a227a9-ccda-72a4-8ed1-b02d94cb52c3)",
+        "commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": [],
+        "created_at": "2026-11-29T14:16:13Z",
+        "diff_hunk": "@@ -51,11 +50,10 @@ def history(db, limit, cursor=None):\n \n \n def write_export(db, output):",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/4#discussion_r4731735151",
+        "id": 4731735151,
+        "is_copilot_code_review": false,
+        "line": 52,
+        "node_id": "PRRC_kwDOWAJacM8AAAABGgiMbw",
+        "original_commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+        "original_line": 52,
+        "original_position": 10,
+        "original_start_line": null,
+        "path": "reports.py",
+        "position": 10,
+        "pull_request_review_id": 6103253158,
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/4",
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/comments/4731735151/reactions"
+        },
+        "side": "RIGHT",
+        "start_line": null,
+        "start_side": null,
+        "subject_type": "line",
+        "updated_at": "2026-11-29T14:16:13Z",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/comments/4731735151",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "id": 318282779,
+          "login": "prooflinedev[bot]",
+          "node_id": "BOT_kgDOEvicGw",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "issue_comments": [],
+    "reviews": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/4#pullrequestreview-6103253158"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/4"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:80f09e41-9bff-4757-8305-1644e81211ef -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a227a5-8ffc-75e7-bf07-159be667e95a)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a227a9-ccd5-708e-b792-ef493d69b328 -->\n<!-- proofline:published-thread-series=01a227a9-ccd5-708e-b792-ef493d69b328 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a227a9-ccda-72a4-8ed1-b02d94cb52c3 -->\n<!-- proofline:published-code-thread=01a227a9-ccda-72a4-8ed1-b02d94cb52c3 -->",
+        "commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+        "copilot_code_review_effort": null,
+        "html_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/4#pullrequestreview-6103253158",
+        "id": 6103253158,
+        "is_copilot_code_review": false,
+        "node_id": "PRR_kwDOWAJacM8AAAABa8hApg",
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/4",
+        "state": "COMMENTED",
+        "submitted_at": "2026-11-29T14:16:13Z",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "id": 318282779,
+          "login": "prooflinedev[bot]",
+          "node_id": "BOT_kgDOEvicGw",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "statuses": []
+  }
+}
