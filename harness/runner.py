@@ -15,6 +15,7 @@ from .ledger import TERMINAL, attempt_key
 
 
 ATTEMPTS_PATH = Path("artifacts/runs/attempts.json")
+CHECK_ATTRIBUTION_NOTE = "Commit-scoped check runs may also belong to another PR sharing this head SHA."
 ACTIVE = {"unattempted", "branch_pushed", "pr_opened", "polling"}
 CAPTURE_PINS = (
     "provider_id", "case_id", "condition", "run_id", "repo_full_name", "base_sha",
@@ -96,12 +97,10 @@ class Runner:
         return self._batch(rows, poll_interval, stop_on_quota, allow_partial_code_only, reset_timeout)
 
     def recapture(self, provider_id, condition, case_id, run_id, pr_number):
-        """Take a retrospective, GET-only receipt for a known early CodeRabbit capture."""
-        if provider_id != "coderabbit":
-            raise ValueError("Recapture is only implemented for premature CodeRabbit captures.")
+        """Take a retrospective, GET-only receipt for a known early capture."""
+        repo = self.config.validate_live_repo(provider_id, condition)
         key = (provider_id, case_id, condition, run_id)
         row = self.ledger.get(key)
-        repo = self.config.validate_live_repo(provider_id, condition)
         if (row["status"] != "completed" or row["pr_number"] != pr_number
                 or repo.casefold() != row["repo_full_name"].casefold()):
             raise ValueError("Recapture requires the recorded, completed attempt and its exact PR number.")
@@ -138,12 +137,15 @@ class Runner:
                 surfaces=provider.get("output_surfaces", SURFACES),
             )
             status, signal = self._signal(row, provider, observed)
-            if status != "completed":
-                raise ValueError("No terminal CodeRabbit review is visible yet. The early receipt is still active.")
+            if status != "completed" or signal == "substantive_issue_comment":
+                raise ValueError("No terminal review beyond the issue-comment signal is visible. The early receipt is still active.")
+            ambiguous = bool(matching_checks(provider, observed)) and self._shared_head(row)
             at = self.now()
             metadata = {
                 **row, **archive, "artifact_path": replacement.as_posix(), "terminal_signal_kind": signal,
                 "pr_title": title, "pr_body": body, "completed_at": at, "last_observed_at": at,
+                "check_attribution_ambiguous": int(ambiguous),
+                "attribution_note": CHECK_ATTRIBUTION_NOTE if ambiguous else None,
             }
             try:
                 write_capture(destination, {"metadata": metadata, "surfaces": observed})
@@ -152,18 +154,22 @@ class Runner:
 
         capture = json.loads(destination.read_bytes())
         metadata = capture["metadata"]
-        status, signal = self._signal(row, provider, capture["surfaces"])
+        observed = capture["surfaces"]
+        status, signal = self._signal(row, provider, observed)
+        ambiguous = int(bool(matching_checks(provider, observed)) and self._shared_head(row))
         if (any(metadata.get(pin) != row[pin] for pin in (*CAPTURE_PINS, "pr_number", "pr_url"))
                 or any(metadata.get(field) != value for field, value in archive.items())
                 or metadata.get("artifact_path") != replacement.as_posix()
-                or status != "completed" or metadata.get("terminal_signal_kind") != signal):
+                or status != "completed" or signal == "substantive_issue_comment"
+                or metadata.get("terminal_signal_kind") != signal
+                or metadata.get("check_attribution_ambiguous") != ambiguous):
             raise ValueError("Existing recapture does not match the pinned attempt and early receipt.")
         repaired = self.ledger.update(
             key, self.now(), "recaptured", expected={"completed"}, expected_artifact_path=original.as_posix(),
             detail={**archive, "original_terminal_signal_kind": row["terminal_signal_kind"],
                     "artifact_path": replacement.as_posix()},
             artifact_path=replacement.as_posix(), terminal_signal_kind=signal,
-            completed_at=metadata["completed_at"],
+            completed_at=metadata["completed_at"], check_attribution_ambiguous=ambiguous,
         )
         self.ledger.export(self.attempts_path)
         return repaired
@@ -510,8 +516,7 @@ class Runner:
             "last_observed_at": observed_at,
             "pr_title": title,
             "pr_body": body if hash_body(body) == row["pr_body_sha256"] else None,
-            "attribution_note": "Commit-scoped check runs may also belong to another PR sharing this head SHA."
-            if ambiguous else None,
+            "attribution_note": CHECK_ATTRIBUTION_NOTE if ambiguous else None,
         }
         try:
             write_capture(self.root / path, {"metadata": metadata,

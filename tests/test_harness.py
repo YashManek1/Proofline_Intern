@@ -9,6 +9,7 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from harness.capture import classify
+from harness.cli import build_parser
 from harness.config import Config, hash_body
 from harness.github_client import GitHubClient
 from harness.grade import blind_export, unblind_grades
@@ -110,6 +111,12 @@ def bot_item(text, item_id=17, login="proofline[bot]"):
 
 
 CODERABBIT = "coderabbitai[bot]"
+PROOFLINE_PROGRESS = (
+    "<!-- proofline:deep-review-announcement -->\r\n"
+    "Proofline is running a Deep Review of [`420baea`](https://example.invalid/commit) "
+    "because it changes a database migration. It takes longer than a usual review, "
+    "and Proofline posts its findings once, when it ends."
+)
 CODERABBIT_PROGRESS = (
     "<!-- coderabbit-ai-generated:v1 -->\n"
     "<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n"
@@ -466,6 +473,84 @@ class HarnessTests(unittest.TestCase):
         requests = len(self.api.requests)
         self.assertEqual(self.runner.recapture(provider_id, "code_only", "01", 1, 1), repaired)
         self.assertEqual(len(self.api.requests), requests)
+
+    def test_proofline_deep_review_announcement_keeps_polling(self):
+        provider = self.config.providers["proofline"]
+        notice = bot_item(PROOFLINE_PROGRESS, login="prooflinedev[bot]")
+        self.assertEqual(classify(provider, {"issue_comments": [notice]}), (None, None))
+        started = self.clock.time()
+
+        def render(_repo, _number, surface):
+            if surface == "issue_comments":
+                return [notice]
+            if surface == "inline_comments" and self.clock.time() > started:
+                return [bot_item("Older workers still query the dropped column.", item_id=18, login="prooflinedev[bot]")]
+            return []
+
+        self.api.render = render
+        self.runner.run("proofline", "code_only", ["04"])
+        row = self.row("04")
+        self.assertEqual((row["status"], row["terminal_signal_kind"], row["poll_count"]),
+                         ("completed", "inline_comment", 2))
+
+    def test_recapture_reads_existing_proofline_and_greptile_reviews(self):
+        fixtures = (
+            ("proofline", "code_only", "04", "prooflinedev[bot]", PROOFLINE_PROGRESS, 3, 0),
+            ("greptile", "with_snapshot", "05", "greptile-apps[bot]",
+             "<!-- greptile_summary -->\nReview summary with findings.", 1, 1),
+        )
+        for provider_id, condition, case_id, login, issue_text, inline_count, ambiguous in fixtures:
+            with self.subTest(provider=provider_id):
+                args = build_parser().parse_args([
+                    "recapture", "--provider", provider_id, "--condition", condition,
+                    "--case", case_id, "--run-id", "1", "--pr", "1",
+                ])
+                notice = bot_item(issue_text, login=login)
+                self.api.render = lambda _repo, _number, surface: [notice] if surface == "issue_comments" else []
+                with patch("harness.runner.classify", return_value=("completed", "substantive_issue_comment")):
+                    self.runner.run(provider_id, condition, [case_id], allow_partial_code_only=True)
+                original = self.row(case_id, condition, provider=provider_id)
+                old_path = self.root / original["artifact_path"]
+                old_bytes = old_path.read_bytes()
+                self.clock.sleep(700)
+                self.api.requests.clear()
+                pr_count = len(self.api.prs)
+
+                def recapture():
+                    return self.runner.recapture(args.provider, args.condition, args.case, args.run_id, args.pr)
+
+                with self.assertRaisesRegex(ValueError, "terminal"):
+                    recapture()
+                self.assertEqual(self.row(case_id, condition, provider=provider_id), original)
+
+                stage_two = {
+                    "reviews": [{**bot_item("Review submitted.", login=login), "state": "COMMENTED"}],
+                    "inline_comments": [bot_item(f"Finding {n}.", item_id=n, login=login)
+                                        for n in range(1, inline_count + 1)],
+                    "issue_comments": [notice],
+                    "check_runs": [{"id": 1, "name": self.config.providers[provider_id]["display_name"],
+                                    "status": "completed", "conclusion": "success", "pull_requests": [{"number": 1}]}],
+                }
+                self.api.render = lambda _repo, _number, surface: stage_two.get(surface, [])
+                self.assertEqual(classify(self.config.providers[provider_id], stage_two),
+                                 ("completed", "inline_comment"))
+                updated = recapture()
+                capture = json.loads((self.root / updated["artifact_path"]).read_bytes())
+                self.assertEqual(updated["artifact_path"], old_path.relative_to(self.root).with_suffix(".recapture.json").as_posix())
+                self.assertEqual(updated["pr_number"], 1)
+                self.assertEqual(updated["terminal_signal_kind"], "inline_comment")
+                self.assertEqual(updated["deadline_at"], original["deadline_at"])
+                self.assertEqual(updated["check_attribution_ambiguous"], ambiguous)
+                self.assertEqual(capture["metadata"]["check_attribution_ambiguous"], ambiguous)
+                self.assertEqual(capture["metadata"]["archived_artifact_sha256"], hashlib.sha256(old_bytes).hexdigest())
+                self.assertEqual(capture["surfaces"], {**stage_two, "statuses": []})
+                self.assertEqual(old_path.read_bytes(), old_bytes)
+                self.assertEqual(len(self.api.prs), pr_count)
+                self.assertTrue(self.api.requests)
+                self.assertTrue(all(method == "GET" for method, *_ in self.api.requests))
+                exported = json.loads((self.root / "artifacts/runs/attempts.json").read_bytes())
+                self.assertIn(updated, exported["attempts"])
+                self.assertEqual(exported["events"][-1]["event_type"], "recaptured")
 
     def test_crash_after_capture_publication_recovers_receipt(self):
         self.api.render = lambda _r, _n, surface: [bot_item("No issues found")] if surface == "reviews" else []

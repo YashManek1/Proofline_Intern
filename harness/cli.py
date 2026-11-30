@@ -55,9 +55,9 @@ def build_parser():
     run.add_argument("--include-repeats", action="store_true")
     resume.add_argument("--reset-timeout", action="store_true")
 
-    recapture = command("recapture", "Read a finished review from a CodeRabbit PR with an early receipt.",
+    recapture = command("recapture", "Read a finished review from an existing PR with an early receipt.",
                         ledger=True, attempts=True)
-    recapture.add_argument("--provider", choices=("coderabbit",), required=True)
+    recapture.add_argument("--provider", required=True)
     recapture.add_argument("--condition", choices=CONDITIONS, required=True)
     recapture.add_argument("--case", required=True)
     recapture.add_argument("--run-id", type=int, default=1)

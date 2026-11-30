@@ -548,14 +548,14 @@
       "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/7",
       "started_at": "2026-11-29T14:45:48.809674Z",
       "deadline_at": "2026-11-29T14:55:48.809674Z",
-      "completed_at": "2026-11-29T14:47:06.604839Z",
+      "completed_at": "2026-11-30T09:25:47.132131Z",
       "poll_count": 5,
       "retry_count": 0,
-      "artifact_path": "artifacts/raw_reviews/greptile/code_only/03/r1.json",
-      "terminal_signal_kind": "substantive_issue_comment",
+      "artifact_path": "artifacts/raw_reviews/greptile/code_only/03/r1.recapture.json",
+      "terminal_signal_kind": "inline_comment",
       "check_attribution_ambiguous": 0,
       "last_error": null,
-      "updated_at": "2026-11-29T14:47:06.624615Z",
+      "updated_at": "2026-11-30T09:25:47.160175Z",
       "execution_index": 6
     },
     {
@@ -672,14 +672,14 @@
       "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-snapshot/pull/2",
       "started_at": "2026-11-29T16:10:46.787975Z",
       "deadline_at": "2026-11-29T16:20:46.787975Z",
-      "completed_at": "2026-11-29T16:12:24.535789Z",
+      "completed_at": "2026-11-30T09:25:51.566120Z",
       "poll_count": 6,
       "retry_count": 0,
-      "artifact_path": "artifacts/raw_reviews/greptile/with_snapshot/05/r1.json",
-      "terminal_signal_kind": "substantive_issue_comment",
+      "artifact_path": "artifacts/raw_reviews/greptile/with_snapshot/05/r1.recapture.json",
+      "terminal_signal_kind": "inline_comment",
       "check_attribution_ambiguous": 1,
       "last_error": null,
-      "updated_at": "2026-11-29T16:12:24.554565Z",
+      "updated_at": "2026-11-30T09:25:51.590938Z",
       "execution_index": 4
     },
     {
@@ -796,14 +796,14 @@
       "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/2",
       "started_at": "2026-11-29T14:07:00.510174Z",
       "deadline_at": "2026-11-29T14:17:00.510174Z",
-      "completed_at": "2026-11-29T14:10:52.894825Z",
+      "completed_at": "2026-11-30T09:25:31.448665Z",
       "poll_count": 14,
       "retry_count": 0,
-      "artifact_path": "artifacts/raw_reviews/proofline/code_only/04/r1.json",
-      "terminal_signal_kind": "substantive_issue_comment",
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/04/r1.recapture.json",
+      "terminal_signal_kind": "inline_comment",
       "check_attribution_ambiguous": 0,
       "last_error": null,
-      "updated_at": "2026-11-29T14:10:52.917650Z",
+      "updated_at": "2026-11-30T09:25:31.467342Z",
       "execution_index": 1
     },
     {
@@ -827,14 +827,14 @@
       "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/3",
       "started_at": "2026-11-29T14:10:52.929594Z",
       "deadline_at": "2026-11-29T14:20:52.929594Z",
-      "completed_at": "2026-11-29T14:11:20.513701Z",
+      "completed_at": "2026-11-30T09:25:35.969045Z",
       "poll_count": 2,
       "retry_count": 0,
-      "artifact_path": "artifacts/raw_reviews/proofline/code_only/07/r1.json",
-      "terminal_signal_kind": "substantive_issue_comment",
+      "artifact_path": "artifacts/raw_reviews/proofline/code_only/07/r1.recapture.json",
+      "terminal_signal_kind": "inline_comment",
       "check_attribution_ambiguous": 0,
       "last_error": null,
-      "updated_at": "2026-11-29T14:11:20.533624Z",
+      "updated_at": "2026-11-30T09:25:35.985175Z",
       "execution_index": 2
     },
     {
@@ -1044,14 +1044,14 @@
       "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-snapshot/pull/1",
       "started_at": "2026-11-29T15:47:58.789535Z",
       "deadline_at": "2026-11-29T15:57:58.789535Z",
-      "completed_at": "2026-11-29T15:50:44.424709Z",
+      "completed_at": "2026-11-30T09:25:40.282819Z",
       "poll_count": 10,
       "retry_count": 0,
-      "artifact_path": "artifacts/raw_reviews/proofline/with_snapshot/04/r1.json",
-      "terminal_signal_kind": "substantive_issue_comment",
+      "artifact_path": "artifacts/raw_reviews/proofline/with_snapshot/04/r1.recapture.json",
+      "terminal_signal_kind": "inline_comment",
       "check_attribution_ambiguous": 0,
       "last_error": null,
-      "updated_at": "2026-11-29T15:50:44.452014Z",
+      "updated_at": "2026-11-30T09:25:40.300091Z",
       "execution_index": 1
     },
     {
@@ -6082,6 +6082,86 @@
       "event_type": "completed",
       "detail_json": {
         "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 611,
+      "attempt_key": "[\"proofline\",\"04\",\"code_only\",1]",
+      "timestamp": "2026-11-30T09:25:31.467342Z",
+      "event_type": "recaptured",
+      "detail_json": {
+        "archived_artifact_path": "artifacts/raw_reviews/proofline/code_only/04/r1.json",
+        "archived_artifact_sha256": "b50ea7cd88cfad1bce4beb3f8ca9c7f313bfbc847ad869b4fd03760e391040fa",
+        "artifact_path": "artifacts/raw_reviews/proofline/code_only/04/r1.recapture.json",
+        "from": "completed",
+        "original_completed_at": "2026-11-29T14:10:52.894825Z",
+        "original_terminal_signal_kind": "substantive_issue_comment",
+        "receipt_kind": "retrospective_recapture",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 612,
+      "attempt_key": "[\"proofline\",\"07\",\"code_only\",1]",
+      "timestamp": "2026-11-30T09:25:35.985175Z",
+      "event_type": "recaptured",
+      "detail_json": {
+        "archived_artifact_path": "artifacts/raw_reviews/proofline/code_only/07/r1.json",
+        "archived_artifact_sha256": "5a0a39d09081800e6e44014a447bb109126179edf3309ecce449632892c96b24",
+        "artifact_path": "artifacts/raw_reviews/proofline/code_only/07/r1.recapture.json",
+        "from": "completed",
+        "original_completed_at": "2026-11-29T14:11:20.513701Z",
+        "original_terminal_signal_kind": "substantive_issue_comment",
+        "receipt_kind": "retrospective_recapture",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 613,
+      "attempt_key": "[\"proofline\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T09:25:40.300091Z",
+      "event_type": "recaptured",
+      "detail_json": {
+        "archived_artifact_path": "artifacts/raw_reviews/proofline/with_snapshot/04/r1.json",
+        "archived_artifact_sha256": "c6c60f0be2b3d192b0f06cb5607db1b4a4f70de15aebe57d392ddf41f02564c6",
+        "artifact_path": "artifacts/raw_reviews/proofline/with_snapshot/04/r1.recapture.json",
+        "from": "completed",
+        "original_completed_at": "2026-11-29T15:50:44.424709Z",
+        "original_terminal_signal_kind": "substantive_issue_comment",
+        "receipt_kind": "retrospective_recapture",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 614,
+      "attempt_key": "[\"greptile\",\"03\",\"code_only\",1]",
+      "timestamp": "2026-11-30T09:25:47.160175Z",
+      "event_type": "recaptured",
+      "detail_json": {
+        "archived_artifact_path": "artifacts/raw_reviews/greptile/code_only/03/r1.json",
+        "archived_artifact_sha256": "616c10875379c78c762dc593580e7c1d148e90fe0b9475491c693714d745cb69",
+        "artifact_path": "artifacts/raw_reviews/greptile/code_only/03/r1.recapture.json",
+        "from": "completed",
+        "original_completed_at": "2026-11-29T14:47:06.604839Z",
+        "original_terminal_signal_kind": "substantive_issue_comment",
+        "receipt_kind": "retrospective_recapture",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 615,
+      "attempt_key": "[\"greptile\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T09:25:51.590938Z",
+      "event_type": "recaptured",
+      "detail_json": {
+        "archived_artifact_path": "artifacts/raw_reviews/greptile/with_snapshot/05/r1.json",
+        "archived_artifact_sha256": "9bd65c2719ed6327ec7723dff34542f2f37c5d43310154e0a03ef44c0a8925b7",
+        "artifact_path": "artifacts/raw_reviews/greptile/with_snapshot/05/r1.recapture.json",
+        "from": "completed",
+        "original_completed_at": "2026-11-29T16:12:24.535789Z",
+        "original_terminal_signal_kind": "substantive_issue_comment",
+        "receipt_kind": "retrospective_recapture",
         "to": "completed"
       }
     }
