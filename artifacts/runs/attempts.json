@@ -264,19 +264,19 @@
       "snapshot_supplied": 1,
       "evidence_sha256": "2d16fbae9befd819486dfe5f5933df09fbb254e1e29ce0ed37b9dfd8f41cedc1",
       "pr_body_sha256": "1260e4d103a566ce80efcb2329e9bd9b58c7754b6b27516498abb3aea60b7179",
-      "status": "unattempted",
-      "pr_number": null,
-      "pr_url": null,
-      "started_at": null,
-      "deadline_at": null,
-      "completed_at": null,
-      "poll_count": 0,
+      "status": "completed",
+      "pr_number": 1,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-coderabbit-snapshot/pull/1",
+      "started_at": "2026-11-30T07:40:41.212489Z",
+      "deadline_at": "2026-11-30T07:50:41.212489Z",
+      "completed_at": "2026-11-30T07:42:40.671920Z",
+      "poll_count": 7,
       "retry_count": 0,
-      "artifact_path": null,
-      "terminal_signal_kind": null,
+      "artifact_path": "artifacts/raw_reviews/coderabbit/with_snapshot/04/r1.json",
+      "terminal_signal_kind": "substantive_review",
       "check_attribution_ambiguous": 0,
       "last_error": null,
-      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "updated_at": "2026-11-30T07:42:40.702024Z",
       "execution_index": 1
     },
     {
@@ -295,19 +295,19 @@
       "snapshot_supplied": 1,
       "evidence_sha256": "1aca521df10a575d8db3000bf37d63ad01bf7d466c28fd28ce8fd4554cb43dd4",
       "pr_body_sha256": "9381a887bb1164c4e4c9a8729620f42133ef779a8a1e5ed4532815133deb1c86",
-      "status": "unattempted",
-      "pr_number": null,
-      "pr_url": null,
-      "started_at": null,
-      "deadline_at": null,
-      "completed_at": null,
-      "poll_count": 0,
+      "status": "completed",
+      "pr_number": 2,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-coderabbit-snapshot/pull/2",
+      "started_at": "2026-11-30T07:42:40.714436Z",
+      "deadline_at": "2026-11-30T07:52:40.714436Z",
+      "completed_at": "2026-11-30T07:45:22.016333Z",
+      "poll_count": 9,
       "retry_count": 0,
-      "artifact_path": null,
-      "terminal_signal_kind": null,
+      "artifact_path": "artifacts/raw_reviews/coderabbit/with_snapshot/05/r1.json",
+      "terminal_signal_kind": "substantive_review",
       "check_attribution_ambiguous": 0,
       "last_error": null,
-      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "updated_at": "2026-11-30T07:45:22.038876Z",
       "execution_index": 4
     },
     {
@@ -326,19 +326,19 @@
       "snapshot_supplied": 1,
       "evidence_sha256": "290c1090c833f89f001981e4800e82e910fc814279b51c2956e6b17a22e3e6ad",
       "pr_body_sha256": "bccbe78b238d124b59906371e9f42b2dd56fd1f9e296205cfda76ee9ff2ec87c",
-      "status": "unattempted",
-      "pr_number": null,
-      "pr_url": null,
-      "started_at": null,
-      "deadline_at": null,
-      "completed_at": null,
-      "poll_count": 0,
+      "status": "completed",
+      "pr_number": 3,
+      "pr_url": "https://github.com/Yash-Review-Branch/bench-coderabbit-snapshot/pull/3",
+      "started_at": "2026-11-30T07:45:22.050131Z",
+      "deadline_at": "2026-11-30T07:55:22.050131Z",
+      "completed_at": "2026-11-30T07:47:58.225683Z",
+      "poll_count": 9,
       "retry_count": 0,
-      "artifact_path": null,
-      "terminal_signal_kind": null,
+      "artifact_path": "artifacts/raw_reviews/coderabbit/with_snapshot/06/r1.json",
+      "terminal_signal_kind": "substantive_review",
       "check_attribution_ambiguous": 0,
       "last_error": null,
-      "updated_at": "2026-11-29T13:19:27.898643Z",
+      "updated_at": "2026-11-30T07:47:58.250464Z",
       "execution_index": 7
     },
     {
@@ -5754,6 +5754,331 @@
       "id": 570,
       "attempt_key": "[\"coderabbit\",\"06\",\"code_only\",1]",
       "timestamp": "2026-11-30T07:35:50.912674Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 571,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:40:41.212489Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-30T07:50:41.212489Z",
+        "started_at": "2026-11-30T07:40:41.212489Z"
+      }
+    },
+    {
+      "id": 572,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:40:50.312923Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 573,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:40:53.568592Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 574,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:40:53.579104Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 575,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:40:53.588687Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 576,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:41:11.354903Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 577,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:41:28.867790Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 578,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:41:46.315188Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 579,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:42:03.594559Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 580,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:42:20.924789Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 581,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:42:38.145740Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 582,
+      "attempt_key": "[\"coderabbit\",\"04\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:42:40.702024Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 583,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:42:40.714436Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-30T07:52:40.714436Z",
+        "started_at": "2026-11-30T07:42:40.714436Z"
+      }
+    },
+    {
+      "id": 584,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:42:50.504013Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 585,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:42:52.900792Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 586,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:42:52.911337Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 587,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:42:52.922760Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 588,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:43:13.066740Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 589,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:43:30.334542Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 590,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:43:48.312283Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 591,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:44:10.329928Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 592,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:44:27.644608Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 593,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:44:44.888897Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 594,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:45:02.015643Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 595,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:45:19.497571Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 596,
+      "attempt_key": "[\"coderabbit\",\"05\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:45:22.038876Z",
+      "event_type": "completed",
+      "detail_json": {
+        "from": "polling",
+        "to": "completed"
+      }
+    },
+    {
+      "id": 597,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:45:22.050131Z",
+      "event_type": "started",
+      "detail_json": {
+        "deadline_at": "2026-11-30T07:55:22.050131Z",
+        "started_at": "2026-11-30T07:45:22.050131Z"
+      }
+    },
+    {
+      "id": 598,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:45:31.922785Z",
+      "event_type": "branch_pushed",
+      "detail_json": {
+        "from": "unattempted",
+        "to": "branch_pushed"
+      }
+    },
+    {
+      "id": 599,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:45:34.655318Z",
+      "event_type": "pr_opened",
+      "detail_json": {
+        "from": "branch_pushed",
+        "to": "pr_opened"
+      }
+    },
+    {
+      "id": 600,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:45:34.665896Z",
+      "event_type": "polling",
+      "detail_json": {
+        "from": "pr_opened",
+        "to": "polling"
+      }
+    },
+    {
+      "id": 601,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:45:34.675268Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 602,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:45:52.050768Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 603,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:46:09.413903Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 604,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:46:27.011122Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 605,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:46:44.391020Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 606,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:47:02.195086Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 607,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:47:19.369104Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 608,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:47:36.639577Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 609,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:47:53.761177Z",
+      "event_type": "poll",
+      "detail_json": {}
+    },
+    {
+      "id": 610,
+      "attempt_key": "[\"coderabbit\",\"06\",\"with_snapshot\",1]",
+      "timestamp": "2026-11-30T07:47:58.250464Z",
       "event_type": "completed",
       "detail_json": {
         "from": "polling",

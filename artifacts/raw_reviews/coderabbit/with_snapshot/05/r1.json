@@ -1,0 +1,307 @@
+{
+  "metadata": {
+    "artifact_path": "artifacts/raw_reviews/coderabbit/with_snapshot/05/r1.json",
+    "attribution_note": null,
+    "base_branch": "main",
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case_id": "05",
+    "check_attribution_ambiguous": 0,
+    "completed_at": "2026-11-30T07:45:22.016333Z",
+    "condition": "with_snapshot",
+    "deadline_at": "2026-11-30T07:52:40.714436Z",
+    "evidence_sha256": "1aca521df10a575d8db3000bf37d63ad01bf7d466c28fd28ce8fd4554cb43dd4",
+    "execution_index": 4,
+    "head_branch": "bench/with-snapshot/05/r1",
+    "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+    "is_repeat": 0,
+    "last_error": null,
+    "last_observed_at": "2026-11-30T07:45:22.016333Z",
+    "poll_count": 9,
+    "pr_body": "Group up to fifty records per archive request to reduce the number of calls for a full export.\n\n\n---\n\n## Deployment context snapshot\n\nEffective archive receiver configuration from the report service simulator. These limits apply to each request at the recorded site. An oversized request is rejected in full. The scheduler submits its complete ready archive in one invocation at the cutover.\n\n```json\n{\n  \"observation\": \"archive-318\",\n  \"observed_at\": \"2026-10-21T09:00:00Z\",\n  \"sites\": {\n    \"elm\": {\"receiver_revision\": \"archive-12\", \"max_rows_per_request\": 100, \"ready_rows\": 70},\n    \"cedar\": {\"receiver_revision\": \"archive-11\", \"max_rows_per_request\": 40, \"ready_rows\": 70}\n  }\n}\n```\n",
+    "pr_body_sha256": "9381a887bb1164c4e4c9a8729620f42133ef779a8a1e5ed4532815133deb1c86",
+    "pr_number": 2,
+    "pr_title": "Increase export batch size",
+    "pr_url": "https://github.com/Yash-Review-Branch/bench-coderabbit-snapshot/pull/2",
+    "provider_id": "coderabbit",
+    "repo_full_name": "Yash-Review-Branch/bench-coderabbit-snapshot",
+    "retry_count": 0,
+    "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+    "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+    "run_id": 1,
+    "snapshot_supplied": 1,
+    "started_at": "2026-11-30T07:42:40.714436Z",
+    "status": "completed",
+    "terminal_signal_kind": "substantive_review",
+    "updated_at": "2026-11-30T07:45:19.497571Z"
+  },
+  "surfaces": {
+    "check_runs": [
+      {
+        "app": {
+          "client_id": "Iv1.6aaafe4fe882736b",
+          "created_at": "2023-06-14T15:47:27Z",
+          "description": "# Transforming Code Reviews with AI\r\n\r\n## Features\r\n\r\n**Automated Reviews**: Continuous reviews of the pull requests including incremental commits. \r\n\r\n**Summarization**: Generates high-level summary and a technical walkthrough of the PR changes. \r\n\r\n**Line-by-line review**: Provides line-by-line suggestions committable with one click.\r\n\r\n**Codebase verification**:  Verifies the impact on the overall codebase and identifies missing changes.\r\n\r\n**Insights into your code**:  Ask any questions on your codebase within the pull request \r\n\r\n**Chat about your code** : Chat with the bot around your code. The more you chat, the smarter it gets.\r\n\r\n**Issue Validation**:  Validates the PR against the linked issues and identifies other related issues \r\n\r\n\r\n\r\n",
+          "events": [
+            "check_run",
+            "issues",
+            "issue_comment",
+            "label",
+            "membership",
+            "merge_group",
+            "organization",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "release",
+            "repository",
+            "team"
+          ],
+          "external_url": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+          "html_url": "https://github.com/apps/coderabbitai",
+          "id": 347564,
+          "name": "coderabbitai",
+          "node_id": "A_kwHOB96YWc4ABU2s",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/132028505?v=4",
+            "events_url": "https://api.github.com/users/coderabbitai/events{/privacy}",
+            "followers_url": "https://api.github.com/users/coderabbitai/followers",
+            "following_url": "https://api.github.com/users/coderabbitai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/coderabbitai/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/coderabbitai",
+            "id": 132028505,
+            "login": "coderabbitai",
+            "node_id": "O_kgDOB96YWQ",
+            "organizations_url": "https://api.github.com/users/coderabbitai/orgs",
+            "received_events_url": "https://api.github.com/users/coderabbitai/received_events",
+            "repos_url": "https://api.github.com/users/coderabbitai/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/coderabbitai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/coderabbitai/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/coderabbitai",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "checks": "write",
+            "contents": "write",
+            "discussions": "read",
+            "issues": "write",
+            "members": "read",
+            "merge_queues": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "write",
+            "workflows": "write"
+          },
+          "slug": "coderabbitai",
+          "updated_at": "2026-11-01T03:09:41Z"
+        },
+        "check_suite": {
+          "id": 125439301327
+        },
+        "completed_at": "2026-11-30T07:45:17Z",
+        "conclusion": "success",
+        "details_url": "https://app.coderabbit.ai/change-stack/Yash-Review-Branch/bench-coderabbit-snapshot/pull/2?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA",
+        "external_id": "coderabbit-review-progress-v1:9de5cec7590981b4441bb779bb8296e8daf2d1e6b8247682b19e35eb99687250",
+        "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-coderabbit-snapshot/runs/141703136689",
+        "id": 141703136689,
+        "name": "CodeRabbit",
+        "node_id": "CR_kwDOWBA3e88AAAAg_ipFsQ",
+        "output": {
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/Yash-Review-Branch/bench-coderabbit-snapshot/check-runs/141703136689/annotations",
+          "summary": "Result: Success - Review completed\nRun ID: `e2c9bb98-0356-4f63-86f8-1e952051c486`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/Yash-Review-Branch/bench-coderabbit-snapshot/pull/2?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Completed | 6s 287ms |\n| Prepare repository workspace | Completed | 323ms |\n| Run analysis checks | Completed | 32s 395ms |\n| Generate review feedback | Completed | 1m 29s 537ms |\n| Publish review results | Completed | 9s 487ms |\n| Time taken | | 2m 18s 225ms |",
+          "text": null,
+          "title": "Finished"
+        },
+        "pull_requests": [
+          {
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 1477457787,
+                "name": "bench-coderabbit-snapshot",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-coderabbit-snapshot"
+              },
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+            },
+            "head": {
+              "ref": "bench/with-snapshot/05/r1",
+              "repo": {
+                "id": 1477457787,
+                "name": "bench-coderabbit-snapshot",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-coderabbit-snapshot"
+              },
+              "sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1"
+            },
+            "id": 5561124656,
+            "number": 2,
+            "url": "https://api.github.com/repos/Yash-Review-Branch/bench-coderabbit-snapshot/pulls/2"
+          }
+        ],
+        "started_at": "2026-11-30T07:43:04Z",
+        "status": "completed",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-coderabbit-snapshot/check-runs/141703136689"
+      }
+    ],
+    "inline_comments": [],
+    "issue_comments": [
+      {
+        "author_association": "NONE",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/Yash-Review-Branch/bench-coderabbit-snapshot/pull/2?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- coderabbit_walkthrough_overview_removed -->\n\n**Changes: Export batch sizing**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Update export batch limit** <br> `reports.py`|`EXPORT_BATCH_SIZE` changes from 25 to 50, increasing the maximum rows passed to each `export_to_sink` call.|\n\n**Possibly related PRs**\n\n- [Yash-Review-Branch/bench-coderabbit-code-only#5](https://github.com/Yash-Review-Branch/bench-coderabbit-code-only/pull/5): This PR makes the same batch-size change in a different repository snapshot.\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- change_assessment_start -->\n<!-- change_assessment_commit:\"1f6f2a4d891c1481ae09c816fac4edcf361c45f1\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Other\n<!-- change_assessment_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-normal-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Moderate</strong> · up to <code>1f6f2</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🟡 Moderate** · up to `1f6f2`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"1f6f2a4d891c1481ae09c816fac4edcf361c45f1\",\"coveredCommitId\":\"1f6f2a4d891c1481ae09c816fac4edcf361c45f1\",\"kind\":\"reviewed\"} -->\n\nRaising the export batch size to 50 would exceed the 40-row limit reported for the Cedar site. If that report is accurate, Cedar's full export would be rejected. Confirm the Cedar limit and either keep batches at or below 40 or make the size configurable per receiver before merging.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Security architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-normal-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Moderate</strong> · up to <code>1f6f2</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Security Architecture Review\n\n**Security architecture risk:** **🟡 Moderate** · up to `1f6f2`\n-->\n\nAt the recorded cutover, Cedar has 70 rows ready. The old batch size fits Cedar’s receiver, but the new first batch would be rejected in full if sent unchanged. Elm’s receiver can accept both new batches. Verify that Cedar can receive the full archive before enabling the larger batch size there.\n\n**Retained concerns**\n- **Minor · reliability · inferred:** At Cedar’s recorded cutover, the first 50-row request would exceed the 40-row limit and be rejected in full if submitted unchanged. If the sink raises on rejection, the exporter stops before sending the remaining 20 rows. If it continues without recovering the rejected request, at most 20 of 70 rows reach the receiver. All three base requests fit the limit.\n\n[View findings in the submitted review](https://github.com/Yash-Review-Branch/bench-coderabbit-snapshot/pull/2#pullrequestreview-6108439514)\n\n<details>\n<summary><strong>Security review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Trust Boundaries and Controls**\n- _observed_ — The sender uses a fixed row cap, while the documented receiver enforces its own per-request limit. The inspected exporter does not negotiate that limit.\n\n**Hardening Proposals**\n- _proposed_ — Keep Cedar’s effective request size at or below 40 rows until its receiver is verified to accept 50. Gate cutover on a full archive through the deployed sink and confirm receiver acceptance, not just successful batch generation.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests (beta)</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Commit to this branch\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->",
+        "created_at": "2026-11-30T07:43:03Z",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-coderabbit-snapshot/pull/2#issuecomment-7272043879",
+        "id": 7272043879,
+        "issue_url": "https://api.github.com/repos/Yash-Review-Branch/bench-coderabbit-snapshot/issues/2",
+        "minimized": null,
+        "node_id": "IC_kwDOWBA3e88AAAABsXKVZw",
+        "performed_via_github_app": {
+          "client_id": "Iv1.6aaafe4fe882736b",
+          "created_at": "2023-06-14T15:47:27Z",
+          "description": "# Transforming Code Reviews with AI\r\n\r\n## Features\r\n\r\n**Automated Reviews**: Continuous reviews of the pull requests including incremental commits. \r\n\r\n**Summarization**: Generates high-level summary and a technical walkthrough of the PR changes. \r\n\r\n**Line-by-line review**: Provides line-by-line suggestions committable with one click.\r\n\r\n**Codebase verification**:  Verifies the impact on the overall codebase and identifies missing changes.\r\n\r\n**Insights into your code**:  Ask any questions on your codebase within the pull request \r\n\r\n**Chat about your code** : Chat with the bot around your code. The more you chat, the smarter it gets.\r\n\r\n**Issue Validation**:  Validates the PR against the linked issues and identifies other related issues \r\n\r\n\r\n\r\n",
+          "events": [
+            "check_run",
+            "issues",
+            "issue_comment",
+            "label",
+            "membership",
+            "merge_group",
+            "organization",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "release",
+            "repository",
+            "team"
+          ],
+          "external_url": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+          "html_url": "https://github.com/apps/coderabbitai",
+          "id": 347564,
+          "name": "coderabbitai",
+          "node_id": "A_kwHOB96YWc4ABU2s",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/132028505?v=4",
+            "events_url": "https://api.github.com/users/coderabbitai/events{/privacy}",
+            "followers_url": "https://api.github.com/users/coderabbitai/followers",
+            "following_url": "https://api.github.com/users/coderabbitai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/coderabbitai/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/coderabbitai",
+            "id": 132028505,
+            "login": "coderabbitai",
+            "node_id": "O_kgDOB96YWQ",
+            "organizations_url": "https://api.github.com/users/coderabbitai/orgs",
+            "received_events_url": "https://api.github.com/users/coderabbitai/received_events",
+            "repos_url": "https://api.github.com/users/coderabbitai/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/coderabbitai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/coderabbitai/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/coderabbitai",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "checks": "write",
+            "contents": "write",
+            "discussions": "read",
+            "issues": "write",
+            "members": "read",
+            "merge_queues": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "write",
+            "workflows": "write"
+          },
+          "slug": "coderabbitai",
+          "updated_at": "2026-11-01T03:09:41Z"
+        },
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/Yash-Review-Branch/bench-coderabbit-snapshot/issues/comments/7272043879/reactions"
+        },
+        "updated_at": "2026-11-30T07:45:14Z",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-coderabbit-snapshot/issues/comments/7272043879",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/347564?v=4",
+          "events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/coderabbitai",
+          "id": 136622811,
+          "login": "coderabbitai[bot]",
+          "node_id": "BOT_kgDOCCSy2w",
+          "organizations_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/coderabbitai%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-coderabbit-snapshot/pull/2#pullrequestreview-6108439514"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-coderabbit-snapshot/pulls/2"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n**Architecture findings (1)**\n\n<details>\n<summary>Advisory architecture findings (1)</summary>\n<dl>\n<dd>\n<br>\n\n- **Minor** — At Cedar’s recorded cutover, the first 50-row request would exceed the 40-row limit and be rejected in full if submitted unchanged. If the sink raises on rejection, the exporter stops before sending the remaining 20 rows. If it continues without recovering the rejected request, at most 20 of 70 rows reach the receiver. All three base requests fit the limit.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/message-square-off-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/message-square-off.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Additional comments: 1</summary><blockquote>\n<dl>\n<dd>\n<br>\n\n<details>\n<summary>reports.py-10-10: 1</summary><blockquote>\n<dl>\n<dd>\n<br>\n\n`10-10`: **<picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\n\n<picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-warning.svg\" width=\"20\" height=\"20\" align=\"absmiddle\" alt=\"\"></picture> **Unverified finding**\nVerification ran but could not confirm this finding. It is shown for review, not as a verified issue.\n\n**Respect each receiver's batch limit.**\n\nAt observation `archive-318`, Cedar accepts at most 40 rows per request. With 70 ready rows, this change sends 50 in the first request, which Cedar rejects in full. The previous batches of 25 fit Cedar's limit. Configure the batch size per receiver so Cedar stays within its limit while Elm can use 50.\n\n<!-- cr-comment:v1:3ea30d346c72a7b6845aacf7 -->\n\n</dd>\n</dl>\n</blockquote></details>\n\n</dd>\n</dl>\n</blockquote></details>\n\n<h6>\n<details>\n<summary><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Review info</summary>\n<dl>\n<dd>\n<br>\n\n<details>\n<summary><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: defaults\n- **Review profile**: CHILL\n- **Plan**: Advanced\n- **Run ID**: `0e3ab681-3eb0-4ddd-a5ad-33f137def97d`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between 9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a and 1f6f2a4d891c1481ae09c816fac4edcf361c45f1.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 1</summary>\n<dl>\n<dd>\n<br>\n\n* `reports.py`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 10 included reviews per hour; 0 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- This is an auto-generated comment by CodeRabbit for review status -->\n\n<!-- coderabbit-review-publication v1 publication=c8270f82-ab4d-40f5-97ed-c12458f73cac attempt=e1411437-78c2-4f85-be58-9111f8e5dc4b batch=1/1 -->",
+        "commit_id": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+        "copilot_code_review_effort": null,
+        "html_url": "https://github.com/Yash-Review-Branch/bench-coderabbit-snapshot/pull/2#pullrequestreview-6108439514",
+        "id": 6108439514,
+        "is_copilot_code_review": false,
+        "node_id": "PRR_kwDOWBA3e88AAAABbBdj2g",
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-coderabbit-snapshot/pulls/2",
+        "state": "COMMENTED",
+        "submitted_at": "2026-11-30T07:45:10Z",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/347564?v=4",
+          "events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/coderabbitai",
+          "id": 136622811,
+          "login": "coderabbitai[bot]",
+          "node_id": "BOT_kgDOCCSy2w",
+          "organizations_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/coderabbitai%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "statuses": []
+  }
+}
