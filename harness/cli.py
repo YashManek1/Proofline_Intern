@@ -55,6 +55,14 @@ def build_parser():
     run.add_argument("--include-repeats", action="store_true")
     resume.add_argument("--reset-timeout", action="store_true")
 
+    recapture = command("recapture", "Read a finished review from a CodeRabbit PR with an early receipt.",
+                        ledger=True, attempts=True)
+    recapture.add_argument("--provider", choices=("coderabbit",), required=True)
+    recapture.add_argument("--condition", choices=CONDITIONS, required=True)
+    recapture.add_argument("--case", required=True)
+    recapture.add_argument("--run-id", type=int, default=1)
+    recapture.add_argument("--pr", type=int, required=True, help="The exact PR number already recorded in the ledger.")
+
     status = command("status", "Show the live ledger's coverage.", ledger=True)
     status.add_argument("--json", action="store_true")
     export = command("export-ledger", "Export run state from SQLite to JSON.", ledger=True)
@@ -92,7 +100,7 @@ def print_status(attempts, as_json):
 
 
 def _ledger_command(args, config):
-    if args.command in {"status", "export-ledger"} and not args.db.is_file():
+    if args.command in {"status", "export-ledger", "recapture"} and not args.db.is_file():
         raise ValueError(f"No ledger at {args.db}. Run plan first.")
     with closing(Ledger(args.db)) as ledger:
         if args.command == "status":
@@ -105,6 +113,12 @@ def _ledger_command(args, config):
         if args.command == "plan":
             rows = Runner(config, ledger, attempts_path=args.attempts).plan(args.providers)
             print(f"Planned {len(rows)} attempts in {args.db}")
+            return 0
+        if args.command == "recapture":
+            runner = Runner(config, ledger, github=GitHubClient(), attempts_path=args.attempts)
+            row = runner.recapture(args.provider, args.condition, args.case, args.run_id, args.pr)
+            print(f"PR #{row['pr_number']}: {row['status']} ({row['terminal_signal_kind']})")
+            print(f"Active receipt: {row['artifact_path']}")
             return 0
 
         runner = Runner(config, ledger, GitOps(ROOT), GitHubClient(), attempts_path=args.attempts)
@@ -159,7 +173,7 @@ def main(argv=None):
             for target in runner.init_sandboxes(args.provider, args.condition, args.dry_run):
                 print(f"{target['condition']} {target['repo']} {target['branch']} {target['sha']}")
             return 0
-        if args.command in {"plan", "run", "resume", "status", "export-ledger"}:
+        if args.command in {"plan", "run", "resume", "recapture", "status", "export-ledger"}:
             return _ledger_command(args, config)
         return _artifact_command(args, config)
     except (ValueError, OSError, sqlite3.Error, GitHubError, subprocess.SubprocessError) as error:

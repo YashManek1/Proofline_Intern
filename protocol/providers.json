@@ -149,6 +149,12 @@
       ],
       "terminal_signals": {
         "require_explicit_completion": true,
+        "completion_surfaces": ["reviews", "check_runs"],
+        "nonterminal_issue_comment_markers": [
+          "<!-- This is an auto-generated comment: summarize by coderabbit.ai -->",
+          "<!-- This is an auto-generated comment: review in progress by coderabbit.ai -->"
+        ],
+        "actionable_review_count_pattern": "^\\s*(?:>\\s*)?(?:\\*\\*)?Actionable comments posted\\s*:\\s*(\\d+)\\b",
         "completion_check_conclusions": [
           "success",
           "neutral",

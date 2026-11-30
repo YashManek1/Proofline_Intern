@@ -142,6 +142,8 @@ def _item_signal(surface: str, item: dict, signals: dict) -> tuple[str | None, s
         return "quota_notice", text
     if text and _matches(text, signals, "error_patterns"):
         return "provider_error", text
+    if surface == "issue_comments" and _contains(item.get("body"), signals.get("nonterminal_issue_comment_markers", [])):
+        return None, ""
     if surface == "statuses" or _matches(text, signals, "in_progress_patterns"):
         return None, ""
     if surface == "check_runs" and (
@@ -149,6 +151,11 @@ def _item_signal(surface: str, item: dict, signals: dict) -> tuple[str | None, s
         or (item.get("conclusion") or "").lower() not in signals.get("completion_check_conclusions", [])
     ):
         return None, ""
+    count_pattern = signals.get("actionable_review_count_pattern")
+    if surface == "reviews" and count_pattern:
+        count = re.search(count_pattern, text, re.IGNORECASE | re.MULTILINE)
+        if count:
+            return ("explicit_no_findings" if int(count[1]) == 0 else "substantive_review"), text
     if text and _matches(text, signals, "explicit_no_findings_patterns"):
         if surface == "check_runs" and _matches(check_output, signals, "explicit_no_findings_patterns"):
             text = check_output
@@ -178,12 +185,23 @@ def _signals(provider, surfaces, pr_number, since, ambiguous):
 def classify(provider: dict, surfaces: dict, *, pr_number=None, since=None,
              check_attribution_ambiguous=False) -> tuple[str | None, str | None]:
     """Return the strongest observed terminal signal, if present."""
-    signals = _signals(provider, surfaces, pr_number, since, check_attribution_ambiguous)
-    match = min(signals, key=lambda signal: _SIGNAL_PRIORITY[signal[0]], default=None)
+    policy = provider.get("terminal_signals", {})
+    signals = list(_signals(provider, surfaces, pr_number, since, check_attribution_ambiguous))
+    eligible = policy.get("completion_surfaces", SURFACES)
+    match = min((signal for signal in signals
+                 if signal[1] in eligible or signal[0] in {"quota_notice", "provider_error"}),
+                key=lambda signal: _SIGNAL_PRIORITY[signal[0]], default=None)
     if match is None:
         return None, None
     kind = match[0]
     status = {"quota_notice": "quota_stop", "provider_error": "error"}.get(kind, "completed")
+    count_pattern = policy.get("actionable_review_count_pattern")
+    if status == "completed" and count_pattern and "inline_comments" in provider.get("output_surfaces", SURFACES):
+        counts = (int(found[1]) for _, surface, _, text in signals if surface == "reviews"
+                  for found in re.finditer(count_pattern, text, re.IGNORECASE | re.MULTILINE))
+        inline_count = sum(surface == "inline_comments" for _, surface, _, _ in signals)
+        if inline_count < max(counts, default=0):
+            return None, None
     return status, kind
 
 

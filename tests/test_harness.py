@@ -109,6 +109,38 @@ def bot_item(text, item_id=17, login="proofline[bot]"):
             "html_url": "https://github.com/fixture/bench-proofline-code-only/pull/1#discussion_r17"}
 
 
+CODERABBIT = "coderabbitai[bot]"
+CODERABBIT_PROGRESS = (
+    "<!-- coderabbit-ai-generated:v1 -->\n"
+    "<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n"
+    "<!-- This is an auto-generated comment: review in progress by coderabbit.ai -->\n"
+    "<details><summary>Review info</summary>Plan: Advanced</details>\n"
+    "<!-- end of auto-generated comment: review in progress by coderabbit.ai -->"
+)
+CODERABBIT_WALKTHROUGH = (
+    "<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n"
+    "## Walkthrough\nChanges: order reports by scheduled time.\n"
+    "## Merge Risk\nLow.\n## Finishing Touches\nOptional follow-up."
+)
+CODERABBIT_BODY_SUFFIX = (
+    "\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n"
+    "## Summary by CodeRabbit\n\nChanges the ordering of report history.\n"
+    "<!-- end of auto-generated comment: summarize by coderabbit.ai -->"
+)
+
+
+def coderabbit_review(actionable):
+    return {**bot_item(f"**Actionable comments posted: {actionable}**\n\nReview info\nPlan: Advanced",
+                       login=CODERABBIT), "state": "COMMENTED"}
+
+
+def coderabbit_check(status="completed"):
+    return {
+        "id": 16, "name": "CodeRabbit", "status": status,
+        "conclusion": "success" if status == "completed" else None,
+    }
+
+
 class SimulatedCrash(BaseException):
     pass
 
@@ -317,6 +349,123 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(set(captures), {"reviews", "inline_comments", "issue_comments", "check_runs", "statuses"})
         self.assertEqual(len(self.api.requests), 5)
         self.assertTrue(any(route[-1:] == ["check-runs"] for _, _, route, _ in self.api.requests))
+
+    def test_coderabbit_waits_for_review_and_its_published_inline_comment(self):
+        started = self.clock.time()
+        stage_two = {
+            "reviews": [coderabbit_review(1)],
+            "inline_comments": [bot_item("Pagination drops tied rows.", login=CODERABBIT)],
+            "check_runs": [coderabbit_check()],
+            "issue_comments": [bot_item(CODERABBIT_WALKTHROUGH, login=CODERABBIT)],
+        }
+
+        def render(_repo, _number, surface):
+            elapsed = self.clock.time() - started
+            if elapsed < 15:
+                return [bot_item(CODERABBIT_PROGRESS, login=CODERABBIT)] if surface == "issue_comments" else []
+            if elapsed < 30 and surface == "inline_comments":
+                return []
+            return stage_two.get(surface, [])
+
+        self.api.render = render
+        self.runner.run("coderabbit", "code_only", ["01"])
+        row = self.row(provider="coderabbit")
+        self.assertEqual((row["status"], row["poll_count"]), ("completed", 3))
+        raw = json.loads((self.root / row["artifact_path"]).read_bytes())
+        for surface, items in stage_two.items():
+            self.assertEqual(raw["surfaces"][surface], items)
+
+    def test_coderabbit_zero_findings_requires_review_or_completed_check(self):
+        provider = self.config.providers["coderabbit"]
+        for issue_body in (CODERABBIT_PROGRESS, CODERABBIT_WALKTHROUGH, "Looks good."):
+            surfaces = {"issue_comments": [bot_item(issue_body, login=CODERABBIT)]}
+            self.assertEqual(classify(provider, surfaces), (None, None))
+        self.assertEqual(classify(provider, {**surfaces, "check_runs": [coderabbit_check("in_progress")]}),
+                         (None, None))
+        self.assertEqual(classify(provider, {**surfaces, "reviews": [coderabbit_review(0)]}),
+                         ("completed", "explicit_no_findings"))
+        self.assertEqual(classify(provider, {**surfaces, "check_runs": [coderabbit_check()]}),
+                         ("completed", "completed_check_run"))
+
+    def test_coderabbit_adoption_allows_one_summary_suffix_but_rejects_manual_edits(self):
+        row = self.row(provider="coderabbit")
+        title, body, _ = self.config.pr_content("01", "code_only")
+        pr = {
+            "base": {"sha": row["base_sha"]}, "head": {"sha": row["head_sha"]},
+            "title": title, "number": 1, "html_url": "https://github.com/fixture/coderabbit/pull/1",
+        }
+        augmented = body.rstrip("\n") + CODERABBIT_BODY_SUFFIX
+        self.runner._validate_pr(row, {**pr, "body": augmented.replace("\n", "\r\n")}, title)
+        self.runner._validate_pr(row, {**pr, "body": augmented.replace("summarize", "release notes")}, title)
+        for changed in (
+            body.rstrip("\n") + " manually edited" + CODERABBIT_BODY_SUFFIX,
+            augmented + "\n\nManually appended text.",
+            augmented + CODERABBIT_BODY_SUFFIX,
+            augmented.replace("<!-- end of", "<!-- unclosed", 1),
+        ):
+            with self.subTest(changed=changed), self.assertRaisesRegex(ValueError, "body"):
+                self.runner._validate_pr(row, {**pr, "body": changed}, title)
+        with self.assertRaisesRegex(ValueError, "body"):
+            self.runner._validate_pr(self.row(), {**pr, "body": augmented}, title)
+
+    def test_coderabbit_recapture_reads_existing_pr_and_preserves_early_receipt(self):
+        provider_id = "coderabbit"
+        repo = self.config.providers[provider_id]["repos"]["code_only"]
+        self.api.render = lambda _repo, _number, surface: (
+            [bot_item(CODERABBIT_PROGRESS, login=CODERABBIT)] if surface == "issue_comments" else []
+        )
+        with patch("harness.runner.classify", return_value=("completed", "substantive_issue_comment")):
+            self.runner.run(provider_id, "code_only", ["01"])
+        original = self.row(provider=provider_id)
+        old = self.root / original["artifact_path"]
+        original_bytes = old.read_bytes()
+        pr = self.api.prs[(repo, 1)]
+        pr["body"] = pr["body"].rstrip("\r\n") + CODERABBIT_BODY_SUFFIX
+        self.clock.sleep(700)
+        self.api.requests.clear()
+
+        with self.assertRaisesRegex(ValueError, "terminal"):
+            self.runner.recapture(provider_id, "code_only", "01", 1, 1)
+        self.assertEqual(self.row(provider=provider_id), original)
+
+        pr["body"] += "\n\nA manual edit."
+        with self.assertRaisesRegex(ValueError, "body"):
+            self.runner.recapture(provider_id, "code_only", "01", 1, 1)
+        pr["body"] = pr["body"].removesuffix("\n\nA manual edit.")
+        with self.assertRaisesRegex(ValueError, "PR number"):
+            self.runner.recapture(provider_id, "code_only", "01", 1, 2)
+
+        stage_two = {
+            "reviews": [coderabbit_review(1)],
+            "inline_comments": [bot_item("Found a pagination bug.", login=CODERABBIT)],
+            "check_runs": [coderabbit_check()],
+            "issue_comments": [bot_item(CODERABBIT_WALKTHROUGH, login=CODERABBIT)],
+        }
+        self.api.render = lambda _repo, _number, surface: stage_two.get(surface, [])
+        with patch.object(self.ledger, "update", side_effect=SimulatedCrash):
+            with self.assertRaises(SimulatedCrash):
+                self.runner.recapture(provider_id, "code_only", "01", 1, 1)
+        self.assertEqual(self.row(provider=provider_id), original)
+        requests = len(self.api.requests)
+        repaired = self.runner.recapture(provider_id, "code_only", "01", 1, 1)
+        self.assertEqual(len(self.api.requests), requests)
+        receipt = self.root / repaired["artifact_path"]
+        capture = json.loads(receipt.read_bytes())
+        self.assertEqual(len(self.api.prs), 1)
+        self.assertTrue(all(method == "GET" for method, *_ in self.api.requests))
+        self.assertEqual(old.read_bytes(), original_bytes)
+        self.assertNotEqual(receipt, old)
+        self.assertEqual(capture["metadata"]["receipt_kind"], "retrospective_recapture")
+        self.assertEqual(capture["metadata"]["archived_artifact_path"], original["artifact_path"])
+        self.assertEqual(repaired["pr_number"], 1)
+        self.assertEqual(repaired["deadline_at"], original["deadline_at"])
+        self.assertEqual([len(capture["surfaces"][name]) for name in stage_two], [1, 1, 1, 1])
+        exported = json.loads((self.root / "artifacts/runs/attempts.json").read_bytes())
+        self.assertIn(repaired, exported["attempts"])
+        self.assertEqual(exported["events"][-1]["event_type"], "recaptured")
+        requests = len(self.api.requests)
+        self.assertEqual(self.runner.recapture(provider_id, "code_only", "01", 1, 1), repaired)
+        self.assertEqual(len(self.api.requests), requests)
 
     def test_crash_after_capture_publication_recovers_receipt(self):
         self.api.render = lambda _r, _n, surface: [bot_item("No issues found")] if surface == "reviews" else []

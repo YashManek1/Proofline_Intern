@@ -149,13 +149,15 @@ class Ledger:
                     raise ValueError(f"Plan differs from the pinned attempt {key}: {', '.join(sorted(changed))}")
         return self.attempts()
 
-    def update(self, key, at, event_type, *, detail=None, expected=None, **changes):
+    def update(self, key, at, event_type, *, detail=None, expected=None, expected_artifact_path=None, **changes):
         if set(changes) - MUTABLE:
             raise ValueError("Attempt update contains an immutable field")
         with self.transaction():
             row = self.get(key)
             old = row["status"]
             if expected is not None and old not in expected:
+                return row
+            if expected_artifact_path is not None and row["artifact_path"] != expected_artifact_path:
                 return row
             new = changes.get("status", old)
             if new != old and new not in TRANSITIONS.get(old, ()):

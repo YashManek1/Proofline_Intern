@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -19,6 +20,10 @@ CAPTURE_PINS = (
     "provider_id", "case_id", "condition", "run_id", "repo_full_name", "base_sha",
     "head_sha", "pr_body_sha256", "rubric_commit_sha", "rubric_sha256", "started_at", "deadline_at",
 )
+CODERABBIT_SUMMARY_START = re.compile(
+    r"<!-- This is an auto-generated comment: (summarize|release notes) by coderabbit\.ai -->\n"
+)
+CODERABBIT_SUMMARY_HEADING = re.compile(r"(?im)^(?:#{1,6}[ \t]+|\*\*)Summary by CodeRabbit\b")
 
 
 def utc(epoch):
@@ -89,6 +94,79 @@ class Runner:
             or (reset_timeout and row["status"] == "timeout")
         ]
         return self._batch(rows, poll_interval, stop_on_quota, allow_partial_code_only, reset_timeout)
+
+    def recapture(self, provider_id, condition, case_id, run_id, pr_number):
+        """Take a retrospective, GET-only receipt for a known early CodeRabbit capture."""
+        if provider_id != "coderabbit":
+            raise ValueError("Recapture is only implemented for premature CodeRabbit captures.")
+        key = (provider_id, case_id, condition, run_id)
+        row = self.ledger.get(key)
+        repo = self.config.validate_live_repo(provider_id, condition)
+        if (row["status"] != "completed" or row["pr_number"] != pr_number
+                or repo.casefold() != row["repo_full_name"].casefold()):
+            raise ValueError("Recapture requires the recorded, completed attempt and its exact PR number.")
+        self._assert_completed_capture(row)
+        original = self._capture_path(row)
+        replacement = original.with_name(f"{original.stem}.recapture.json")
+        if row["artifact_path"] == replacement.as_posix():
+            self.ledger.export(self.attempts_path)
+            return row
+        if row["artifact_path"] != original.as_posix() or row["terminal_signal_kind"] != "substantive_issue_comment":
+            raise ValueError("Recapture requires the original premature issue-comment receipt.")
+
+        provider = self.config.providers[provider_id]
+        title, body, evidence = self.config.pr_content(case_id, condition)
+        if hash_body(body) != row["pr_body_sha256"] or evidence != row["evidence_sha256"]:
+            raise ValueError("The current case inputs differ from the pinned attempt.")
+        archived_sha = hashlib.sha256((self.root / original).read_bytes()).hexdigest()
+        archive = {
+            "receipt_kind": "retrospective_recapture",
+            "archived_artifact_path": original.as_posix(),
+            "archived_artifact_sha256": archived_sha,
+            "original_completed_at": row["completed_at"],
+        }
+        destination = self.root / replacement
+        if not destination.is_file():
+            deadline = self.clock() + self.config.review_window_seconds
+            self._verify_private(repo, deadline=deadline)
+            pr = self.github.find_pr(repo, row["head_branch"], row["base_branch"], deadline=deadline)
+            if pr is None:
+                raise ValueError("The recorded PR was not found. Recapture can only read an existing PR.")
+            self._validate_pr(row, pr, title)
+            observed = self.github.capture(
+                repo, pr_number, row["head_sha"], deadline=deadline,
+                surfaces=provider.get("output_surfaces", SURFACES),
+            )
+            status, signal = self._signal(row, provider, observed)
+            if status != "completed":
+                raise ValueError("No terminal CodeRabbit review is visible yet. The early receipt is still active.")
+            at = self.now()
+            metadata = {
+                **row, **archive, "artifact_path": replacement.as_posix(), "terminal_signal_kind": signal,
+                "pr_title": title, "pr_body": body, "completed_at": at, "last_observed_at": at,
+            }
+            try:
+                write_capture(destination, {"metadata": metadata, "surfaces": observed})
+            except FileExistsError:
+                pass  # A concurrent or interrupted recapture may have published it.
+
+        capture = json.loads(destination.read_bytes())
+        metadata = capture["metadata"]
+        status, signal = self._signal(row, provider, capture["surfaces"])
+        if (any(metadata.get(pin) != row[pin] for pin in (*CAPTURE_PINS, "pr_number", "pr_url"))
+                or any(metadata.get(field) != value for field, value in archive.items())
+                or metadata.get("artifact_path") != replacement.as_posix()
+                or status != "completed" or metadata.get("terminal_signal_kind") != signal):
+            raise ValueError("Existing recapture does not match the pinned attempt and early receipt.")
+        repaired = self.ledger.update(
+            key, self.now(), "recaptured", expected={"completed"}, expected_artifact_path=original.as_posix(),
+            detail={**archive, "original_terminal_signal_kind": row["terminal_signal_kind"],
+                    "artifact_path": replacement.as_posix()},
+            artifact_path=replacement.as_posix(), terminal_signal_kind=signal,
+            completed_at=metadata["completed_at"],
+        )
+        self.ledger.export(self.attempts_path)
+        return repaired
 
     def _select(self, provider_id, condition, required=True):
         if provider_id is not None and provider_id not in self.config.providers:
@@ -193,7 +271,9 @@ class Runner:
     def _validate_pr(self, row, pr, title):
         if pr.get("base", {}).get("sha") != row["base_sha"] or pr.get("head", {}).get("sha") != row["head_sha"]:
             raise ValueError("Existing pull request differs from the pinned base or head SHA")
-        if hash_body(pr.get("body") or "") != row["pr_body_sha256"]:
+        actual_body = pr.get("body") or ""
+        if (hash_body(actual_body) != row["pr_body_sha256"]
+                and not self._matches_coderabbit_summary(row, actual_body)):
             raise ValueError("Existing pull request body does not match the pinned body hash")
         if pr.get("title") != title:
             raise ValueError("Existing pull request title does not match the case title")
@@ -201,6 +281,27 @@ class Runner:
             raise ValueError("GitHub response is missing the pull request number or URL")
         if row["pr_number"] is not None and row["pr_number"] != pr["number"]:
             raise ValueError("Existing pull request number differs from the ledger")
+
+    def _matches_coderabbit_summary(self, row, actual_body):
+        if row["provider_id"] != "coderabbit":
+            return False
+        _, pinned_body, _ = self.config.pr_content(row["case_id"], row["condition"])
+        if hash_body(pinned_body) != row["pr_body_sha256"]:
+            return False
+        body = actual_body.replace("\r\n", "\n")
+        prefix = pinned_body.rstrip("\n") + "\n"
+        if not body.startswith(prefix):
+            return False
+        suffix = body[len(prefix):].lstrip("\n")
+        start = CODERABBIT_SUMMARY_START.match(suffix)
+        if not start:
+            return False
+        end_marker = f"<!-- end of auto-generated comment: {start[1]} by coderabbit.ai -->"
+        content, end, trailing = suffix[start.end():].partition(end_marker)
+        return bool(
+            content.endswith("\n") and end and not trailing.strip()
+            and not CODERABBIT_SUMMARY_START.search(content) and CODERABBIT_SUMMARY_HEADING.search(content)
+        )
 
     def _ensure_pr(self, row, title, body, deadline):
         repo, head, base = (row[field] for field in ("repo_full_name", "head_branch", "base_branch"))
