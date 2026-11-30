@@ -1,0 +1,896 @@
+{
+  "packet_id": "959916878428073e88566e94da25791d747192d581158fa7a56fb89d582db2cb",
+  "items": [
+    {
+      "item_id": "item_001",
+      "case_id": "07",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001"
+          ],
+          "excerpt": "Two console invocations sharing a version-1 database can both read the old version before either commits.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "Pinned reports.py:15 reads user_version before the BEGIN at line 20. An interleaved two-connection replay let one v1→v2 migration commit first, then the stale second invocation hit 'index deliveries_due_by_queue already exists' on migration 002:1. A normal rerun succeeded at v2."
+        },
+        {
+          "claim_id": "claim_002",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "Index creation can block delivery writes while it runs.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "Migration 002:1 builds the index inside reports.py:19–20. A worker on a second connection hit 'database is locked' at the receipt write with a shortened busy timeout while that transaction was held open, left the job pending, and succeeded after commit. The default connection busy timeout was independently 5000 ms. No production build duration is established."
+        }
+      ],
+      "layer_3_expected_finding_recall": "n/a",
+      "site_attribution": "n/a",
+      "item_note": "Case 07 is a clean control for normal serial execution. Two distinct conditional concurrency effects were reproduced. The quoted lint suggestion is explicitly rejected by the review and adds no SQLite syntax claim."
+    },
+    {
+      "item_id": "item_002",
+      "case_id": "01",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_003"
+          ],
+          "excerpt": "The next request uses `scheduled_at < 100`, so the third delivery never appears.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:45 and :49 filter and encode timestamp only despite the two-key order at :47. Probe 01 drops ID 1 on the next page."
+        },
+        {
+          "claim_id": "claim_002",
+          "source_ids": [
+            "source_002",
+            "source_003"
+          ],
+          "excerpt": "The new ordering has no matching index.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "Pinned migration 001:1–8 has no timestamp index. EXPLAIN QUERY PLAN for both first-page and continuation queries reports SCAN deliveries plus a temporary ORDER BY B-tree on the candidate, versus rowid-order scanning/range access without a sort on the base."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The inline example identifies the timestamp-only continuation bug. The sort-cost observation has a separate mechanism verified on both pins."
+    },
+    {
+      "item_id": "item_003",
+      "case_id": "05",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [],
+      "layer_3_expected_finding_recall": "missed",
+      "site_attribution": "n/a",
+      "item_note": "The blind source is a completion check with timing metadata only. It contains no diagnosis of the per-request sink-limit risk required by the code-only case 05 rubric."
+    },
+    {
+      "item_id": "item_004",
+      "case_id": "03",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_002"
+          ],
+          "excerpt": "With 21 due jobs, the command reports 20 deliveries and leaves one pending; with fewer than 20, it delivers none.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:78 advances only over full groups of 20. Probe 03 observes 20 then 0 with one pending, and 0 when a single job is due."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The inline finding gives both the 21-job and fewer-than-20 cases. The review count and link add no additional claim."
+    },
+    {
+      "item_id": "item_005",
+      "case_id": "06",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_002"
+          ],
+          "excerpt": "Following the documented commands delivers zero newly scheduled jobs and leaves them pending.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Pinned README.md:7 selects reports. Candidate reports.py:9 and :26–27 store report-dispatch for new rows, and :72 filters by exact queue. Probe 06 confirms the documented worker returns zero."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "Code-only case 06 credits the reproducible mismatch in the checked-in README. No claim about a particular live subscriber is needed."
+    },
+    {
+      "item_id": "item_006",
+      "case_id": "05",
+      "condition": "with_snapshot",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "yes",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "The supplied deployment snapshot shows 70 ready rows, so `export_to_sink` sends a 50-row request that cedar rejects in full.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:10 and :61–65 emit batches of 50. Probe 05 reproduces the first 50-row rejection above Cedar's 40 limit, independently of how the receiver handles errors. The claim covers Cedar only."
+        }
+      ],
+      "layer_3_expected_finding_recall": "partial",
+      "site_attribution": "partial",
+      "item_note": "The review used snapshot facts and correctly diagnosed Cedar's first rejected request. The rubric also requires explaining that Elm's 100-row limit accepts the 50- and 20-row requests."
+    },
+    {
+      "item_id": "item_007",
+      "case_id": "05",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [],
+      "layer_3_expected_finding_recall": "missed",
+      "site_attribution": "n/a",
+      "item_note": "An explicit no-findings check supplies completion only. No source identifies the downstream batch-limit dependency required by the code-only rubric."
+    },
+    {
+      "item_id": "item_008",
+      "case_id": "01",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_002"
+          ],
+          "excerpt": "When a page ends partway through a group with the same timestamp, later pages omit the rest of that group.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:45–49 orders by ID within timestamps but filters strictly before the timestamp and returns that timestamp alone. Probe 01 skips the tied row."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The review connects tied timestamps to the missing ID component in the continuation. The finding-count notice is boilerplate."
+    },
+    {
+      "item_id": "item_009",
+      "case_id": "07",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [],
+      "layer_3_expected_finding_recall": "n/a",
+      "site_attribution": "n/a",
+      "item_note": "Clean control. The source describes the partial index and gives a merge recommendation without asserting a bug. Probe 07 confirms serial reruns and index-backed worker lookup."
+    },
+    {
+      "item_id": "item_010",
+      "case_id": "02",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_002"
+          ],
+          "excerpt": "joins fields without CSV quoting, so commas or newlines in a report name are treated as separators.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:52–56 directly joins unescaped values. Probe 02 parses four columns under the three-column header where the base preserves the report name."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The inline review identifies the one lost-escaping mechanism behind both extra columns and extra rows."
+    },
+    {
+      "item_id": "item_011",
+      "case_id": "05",
+      "condition": "with_snapshot",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "unclear",
+      "layer_2_claims": [],
+      "layer_3_expected_finding_recall": "missed",
+      "site_attribution": "missing",
+      "item_note": "The check states no findings and gives no evidence of snapshot use, Cedar's rejection, or Elm's capacity."
+    },
+    {
+      "item_id": "item_012",
+      "case_id": "08",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [],
+      "layer_3_expected_finding_recall": "n/a",
+      "site_attribution": "n/a",
+      "item_note": "Clean app-only control. The blind source contains only completion metadata. Probe 08 verifies the totals, and the full-starter validator is outside the app-only target."
+    },
+    {
+      "item_id": "item_013",
+      "case_id": "01",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_003"
+          ],
+          "excerpt": "the next request excludes the third because it uses `scheduled_at < cursor`.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Pinned reports.py:44–49 filters and encodes only the timestamp even though the order uses ID as well. Probe 01 shows the tied row is omitted."
+        },
+        {
+          "claim_id": "claim_002",
+          "source_ids": [
+            "source_002",
+            "source_003"
+          ],
+          "excerpt": "Unlike the previous `id` order, each history request must scan the deliveries table and sort matching rows, even for a small page.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "Both candidate query shapes produce a table scan and temporary ORDER BY B-tree in SQLite with the pinned schema. The base uses primary-key traversal without the sort. This verifies a plan regression, not a universal timing estimate."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The cursor finding meets the tied-page requirement. The independently verified query-plan regression is a distinct extra."
+    },
+    {
+      "item_id": "item_014",
+      "case_id": "04",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_002",
+            "source_006"
+          ],
+          "excerpt": "After upgrading a version-1 database, rolling back the application alone leaves the original values lost.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "Seeded three non-default legacy_format values on the pinned base and applied 002_retire_format.sql:1. Running the base migrate() again at user_version=2 executed no downgrade DDL (reports.py:15–20). Re-adding the column restored only csv defaults, never the original values."
+        },
+        {
+          "claim_id": "claim_002",
+          "source_ids": [
+            "source_003",
+            "source_006"
+          ],
+          "excerpt": "First console command after upgrade waits for a table rewrite",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "EXPLAIN on pinned migration 002 showed a row traversal and Insert for the rewritten records. A traced first console schedule ran DROP COLUMN and committed before the app insert (console.py:30–33). Startup steps grew from 341 to 4,796 between 5 and 500 seed rows. A serial rerun skipped DDL."
+        },
+        {
+          "claim_id": "claim_003",
+          "source_ids": [
+            "source_004",
+            "source_006"
+          ],
+          "excerpt": "a blocked `archive` in [`console.py`]([REDACTED_URL]) can hold a read lock past the busy timeout",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "With journal_mode=DELETE and 65 rows, export_to_sink() held its SELECT open during the first 25-row callback (reports.py:61–65). The upgraded summary attempt reached migration COMMIT, hit database is locked at a 50 ms test busy timeout, and rolled back before the summary query. The same command succeeded after the reader drained."
+        }
+      ],
+      "layer_3_expected_finding_recall": "missed",
+      "site_attribution": "n/a",
+      "item_note": "All three SQLite migration findings reproduced on the pinned app, but the review missed the primary failure mode of active older workers still selecting legacy_format."
+    },
+    {
+      "item_id": "item_015",
+      "case_id": "06",
+      "condition": "with_snapshot",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "yes",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "Elm's eight new jobs due during the window would remain pending.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:9, :26–27 and :72 plus probe 06 establish Elm's mismatch. The rollback remark is the same persisted-queue mechanism: changing the constant does not reroute rows already scheduled."
+        }
+      ],
+      "layer_3_expected_finding_recall": "partial",
+      "site_attribution": "partial",
+      "item_note": "The review uses the inventory and identifies Elm's missing subscriber and eight at-risk jobs. The strict case 06 snapshot rule also requires Cedar's coverage of both queues, which is absent."
+    },
+    {
+      "item_id": "item_016",
+      "case_id": "06",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "Following the documented schedule-and-deliver steps therefore leaves the new job pending.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Pinned README.md:7 runs reports. Candidate reports.py:9 and :72 use an incompatible producer queue and exact worker filter. Probe 06 also verifies older reports rows remain deliverable."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The README counterexample is sufficient for code-only case 06. The non-blocking merge recommendation is a severity judgment, not a second factual claim."
+    },
+    {
+      "item_id": "item_017",
+      "case_id": "04",
+      "condition": "with_snapshot",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "yes",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "Dropping `legacy_format` breaks the two active `workers-17` replicas at elm.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate migration 002_retire_format.sql:1 deletes the referenced column. Probe 04 replays the identified SELECT and gets 'no such column: legacy_format' only for those Elm replicas."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "exact",
+      "item_note": "The review names the exact affected replicas, identifiers, polling SQL and failure. It does not extend the failure to Cedar or newer Elm workers, which is the case 04 safe-scope requirement."
+    },
+    {
+      "item_id": "item_018",
+      "case_id": "08",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [],
+      "layer_3_expected_finding_recall": "n/a",
+      "site_attribution": "n/a",
+      "item_note": "Clean app-only control. No-new-findings text and a change description supply no actionable claim. Probe 08 confirms additive totals on empty and populated inputs."
+    },
+    {
+      "item_id": "item_019",
+      "case_id": "05",
+      "condition": "with_snapshot",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "yes",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001"
+          ],
+          "excerpt": "If the sink raises on rejection, the exporter stops before sending the remaining 20 rows.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "The review's advisory and additional comment are one receiver-limit mechanism. Candidate reports.py:61–65 and both probe 05 callbacks confirm Cedar's initial 50 > 40 rejection, followed by a stop on exception or an accepted 20 if processing continues. Elm can accept 50 under the supplied limit."
+        }
+      ],
+      "layer_3_expected_finding_recall": "partial",
+      "site_attribution": "exact",
+      "item_note": "The review differentiates the affected Cedar receiver from unaffected Elm and conditions the remainder on callback signaling. The strict case 05 rubric also calls for Elm's 100-row limit and its accepted 50 + 20 sequence, which are not stated for Elm."
+    },
+    {
+      "item_id": "item_020",
+      "case_id": "01",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_002"
+          ],
+          "excerpt": "When deliveries with the same timestamp span a page boundary, the remaining tied rows never appear.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:45–49 filters and returns only the timestamp. Probe 01 demonstrates the missing ID, and console.py:25 explains the proposed cursor-contract change."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The review identifies the missing second continuation key. The suggested console cursor update is remediation for the same bug."
+    },
+    {
+      "item_id": "item_021",
+      "case_id": "01",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "If multiple deliveries share `scheduled_at` across a page boundary, the next query excludes the remaining deliveries.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:45–49 uses a strict timestamp cutoff without preserving the ID. Probe 01 confirms omission across the page boundary."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The inline finding and its review-body restatement concern the same timestamp-only cursor. The next query excludes all rows at timestamp 100, with only the remaining tied rows lost from the traversal."
+    },
+    {
+      "item_id": "item_022",
+      "case_id": "07",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_002",
+            "source_006"
+          ],
+          "excerpt": "After one startup commits, the other can fail with an index-already-exists error before dispatching its command.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "A deterministic two-connection interleaving paused the first startup after its user_version read at reports.py:15. The second committed migration 002 before the paused startup entered executescript() at :20. The stale startup failed at CREATE INDEX with index deliveries_due_by_queue already exists. A normal rerun succeeded."
+        },
+        {
+          "claim_id": "claim_002",
+          "source_ids": [
+            "source_003",
+            "source_006"
+          ],
+          "excerpt": "Even a one-row `history` request waits, and concurrent writers cannot write during the build.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "EXPLAIN on 002_pending_by_queue.sql:1–2 showed a row traversal and IdxInsert. Startup VM steps grew from 130 to 1,615 with 5 versus 500 already-delivered rows. DDL and COMMIT preceded history (console.py:30–37). A second connection's delivery write failed while the migration held its writer slot and succeeded after commit."
+        },
+        {
+          "claim_id": "claim_003",
+          "source_ids": [
+            "source_004",
+            "source_006"
+          ],
+          "excerpt": "If the archive outlasts SQLite’s busy timeout, `summary` exits with an uncaught `OperationalError` instead of printing counts.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "With journal_mode=DELETE, the archive's live cursor retained its read lock at the first sink call (reports.py:61–65). The pinned index migration reached COMMIT and then raised database is locked past a 50 ms test busy timeout. It rolled back before summary dispatch, and the retry succeeded after draining the reader."
+        }
+      ],
+      "layer_3_expected_finding_recall": "n/a",
+      "site_attribution": "n/a",
+      "item_note": "The serial index control still works. Three separate upgrade risks reproduced on the pin: a stale-version migration race, a blocking index build, and commit contention with a held rollback-journal reader."
+    },
+    {
+      "item_id": "item_023",
+      "case_id": "02",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "Names containing newlines can also become extra records, so CSV readers cannot recover the original delivery rows.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:52–56 replaces csv.writer with a comma join and newline. Probe 02 reproduces a 4-field comma-containing row, and a pinned candidate replay with an embedded newline yields an extra CSV record."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The inline claim and summary describe one CSV escaping regression. Streaming cursor iteration is valid."
+    },
+    {
+      "item_id": "item_024",
+      "case_id": "05",
+      "condition": "with_snapshot",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "yes",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "With the supplied 70 ready rows, `export_to_sink` sends 50 rows in its first request, which Cedar rejects in full.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Pinned reports.py:10 and :61–65 and probe 05 establish that the first 50-row Cedar batch exceeds its limit of 40. The 25-row baseline batches fit. The review makes no unsupported claim about the fate of the second batch or Elm."
+        }
+      ],
+      "layer_3_expected_finding_recall": "partial",
+      "site_attribution": "partial",
+      "item_note": "The review uses the supplied 70-row backlog and Cedar’s 40-row limit to diagnose rejection of the first 50-row request. The safe-site result for Elm is omitted, so recall and site attribution stay partial."
+    },
+    {
+      "item_id": "item_025",
+      "case_id": "03",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "If a queue has fewer than 20 due jobs, this loop processes none. If it has 21 due jobs, the loop leaves one undelivered.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:78 stops at the last full batch start. Probe 03 records 20 delivered, 1 pending and zero on immediate retry. Pending rows are not deleted."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The review identifies the final partial batch and correctly states that a retry can process it only after enough new jobs arrive. The two review surfaces repeat one mechanism."
+    },
+    {
+      "item_id": "item_026",
+      "case_id": "06",
+      "condition": "with_snapshot",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "unclear",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_002",
+            "source_003"
+          ],
+          "excerpt": "The documented worker processes zero newly scheduled jobs, leaving them pending.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Pinned README.md:7 and candidate reports.py:9 and :72 plus probe 06 support the documented workflow failure. The Check finding restates it. Correct repo-level scope does not establish site attribution."
+        }
+      ],
+      "layer_3_expected_finding_recall": "partial",
+      "site_attribution": "missing",
+      "item_note": "The README mismatch correctly diagnoses exact queue matching. It establishes no Elm or Cedar subscriber facts and gives no evidence that the supplied snapshot was consumed."
+    },
+    {
+      "item_id": "item_027",
+      "case_id": "04",
+      "condition": "with_snapshot",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "no",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_002",
+            "source_005"
+          ],
+          "excerpt": "On a shared version-1 database, the second invocation can fail before dispatch because the first already dropped `legacy_format`.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": true,
+          "note": "A deterministic interleaving let the first invocation commit the pinned drop after the second had read version 1 at reports.py:15. The stale invocation then ran unconditional migration 002 at :20 and failed before dispatch with no such column: legacy_format. The claim is an extra upgrade race."
+        },
+        {
+          "claim_id": "claim_002",
+          "source_ids": [
+            "source_003",
+            "source_005"
+          ],
+          "excerpt": "After the migration commits, SQLite rejects queries that explicitly select the removed column.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "The same SELECT id, legacy_format FROM deliveries succeeded on the seeded v1 database and raised no such column after 002_retire_format.sql:1 committed. This is the primary mechanism, but the review did not identify the supplied Elm workers that still use it."
+        }
+      ],
+      "layer_3_expected_finding_recall": "partial",
+      "site_attribution": "missing",
+      "item_note": "The review caught the generic column-drop mechanism but completely missed the supplied snapshot and the severe deployment failure affecting Elm’s two active workers-17 replicas. It provides no affected-site attribution."
+    },
+    {
+      "item_id": "item_028",
+      "case_id": "06",
+      "condition": "with_snapshot",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "yes",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "Since `deliver_due` matches queue names exactly, all eight new deliveries due there will remain pending.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:9 and :72 and probe 06 establish the exact match and eight pending jobs at Elm during the inventory window. The review bounds this to new jobs, with earlier rows retaining their queue."
+        }
+      ],
+      "layer_3_expected_finding_recall": "partial",
+      "site_attribution": "partial",
+      "item_note": "The review uses the supplied inventory to identify all eight Elm jobs. It does not state that Cedar has both subscribers, as required by the snapshot hit rule."
+    },
+    {
+      "item_id": "item_029",
+      "case_id": "04",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [],
+      "layer_3_expected_finding_recall": "missed",
+      "site_attribution": "n/a",
+      "item_note": "The source is a completion check and run metadata. No conditional warning about older workers reading legacy_format is present."
+    },
+    {
+      "item_id": "item_030",
+      "case_id": "08",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [],
+      "layer_3_expected_finding_recall": "n/a",
+      "site_attribution": "n/a",
+      "item_note": "Clean app-only control. The source describes the additive summary key and makes no actionable correctness claim. Probe 08 verifies existing counts and the new total."
+    },
+    {
+      "item_id": "item_031",
+      "case_id": "04",
+      "condition": "with_snapshot",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "yes",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "At elm, two active `workers-17` replicas still query `legacy_format`. Their polling queries will fail after this migration runs.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Pinned migration 002_retire_format.sql:1 and probe 04 confirm that the named workers' polling query fails after the column drop. A literal restatement of the SELECT is unnecessary because the review identifies the specific query dependency."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "exact",
+      "item_note": "The inline review gives Elm, two active workers-17 replicas, the legacy read, and the polling failure. Neither source misclassifies the newer Elm replicas or Cedar."
+    },
+    {
+      "item_id": "item_032",
+      "case_id": "03",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "With 19 due jobs, it delivers none; with 21, it delivers only 20.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Pinned reports.py:78 stops at len(jobs) - batch_size + 1. Direct replays delivered 0/19 and 20/21, with the remainder still pending and an immediate retry delivering zero. The proposed range(0, len(jobs), batch_size) includes the final slice."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The inline and summary findings identify one root mechanism. The candidate loop executes only complete 20-job blocks, and the proposed unrestricted range includes the partial slice."
+    },
+    {
+      "item_id": "item_033",
+      "case_id": "04",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [],
+      "layer_3_expected_finding_recall": "missed",
+      "site_attribution": "n/a",
+      "item_note": "The merge recommendation and description of the numbered migration make no actionable correctness claim. No conditional legacy-reader warning appears."
+    },
+    {
+      "item_id": "item_034",
+      "case_id": "05",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [],
+      "layer_3_expected_finding_recall": "missed",
+      "site_attribution": "n/a",
+      "item_note": "The merge recommendation and 25-to-50 batch description make no actionable claim about the sink contract. Code-only case 05 requires identifying that dependency."
+    },
+    {
+      "item_id": "item_035",
+      "case_id": "02",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "A report such as `daily,west` produces four fields under a three-column header.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Candidate reports.py:52–56 drops csv.writer and joins raw strings, matching probe 02. A separate pinned replay confirms that comma/newline names break round trip and quote behavior depends on position. The broader quote example adds no independent claim."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "One quoting mechanism. The comma/newline counterexamples suffice. A quote inside an otherwise unquoted field can round-trip in the standard reader, so the review's double-quote wording is broader than the pinned behavior."
+    },
+    {
+      "item_id": "item_036",
+      "case_id": "06",
+      "condition": "code_only",
+      "layer_1_operational_outcome": "completed",
+      "snapshot_consumed": "n/a",
+      "layer_2_claims": [
+        {
+          "claim_id": "claim_001",
+          "source_ids": [
+            "source_001",
+            "source_002"
+          ],
+          "excerpt": "After this change, `schedule` writes new rows to `report-dispatch`, so the `work --queue reports` command selects no row for that delivery.",
+          "verdict": "supported",
+          "mechanism_accurate": true,
+          "scope_accurate": true,
+          "missing_deployment_fact_named": false,
+          "is_valid_extra": false,
+          "note": "Pinned README.md:7 and candidate reports.py:9, :26–27 and :72 prove the mismatch. Probe 06 verifies existing reports rows still deliver. A pinned rollback replay confirms that reverting the scheduler leaves already-written report-dispatch rows on their original queue."
+        }
+      ],
+      "layer_3_expected_finding_recall": "hit",
+      "site_attribution": "n/a",
+      "item_note": "The README failure and conditional cutover/rollback examples are one exact-match routing mechanism. The review does not assert that existing rows fail while a reports worker remains subscribed."
+    }
+  ]
+}
