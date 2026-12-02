@@ -1,0 +1,407 @@
+{
+  "metadata": {
+    "artifact_path": "artifacts/raw_reviews/proofline/code_only/01/r2.json",
+    "attribution_note": "Commit-scoped check runs may also belong to another PR sharing this head SHA.",
+    "base_branch": "main",
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case_id": "01",
+    "check_attribution_ambiguous": 1,
+    "completed_at": "2026-11-29T15:08:33.748440Z",
+    "condition": "code_only",
+    "deadline_at": "2026-11-29T15:15:14.012919Z",
+    "evidence_sha256": null,
+    "execution_index": 0,
+    "head_branch": "bench/code-only/01/r2",
+    "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+    "is_repeat": 1,
+    "last_error": null,
+    "last_observed_at": "2026-11-29T15:08:33.748440Z",
+    "poll_count": 12,
+    "pr_body": "Show the most recently scheduled deliveries first. The console continues to return an opaque cursor for fetching the next page.\n",
+    "pr_body_sha256": "68b201ddb3b171c2b2405b88aecb206f5f5ca6659cf7e9cc0c229fb455f54b86",
+    "pr_number": 9,
+    "pr_title": "Page report history by scheduled time",
+    "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/9",
+    "provider_id": "proofline",
+    "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+    "retry_count": 0,
+    "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+    "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+    "run_id": 2,
+    "snapshot_supplied": 0,
+    "started_at": "2026-11-29T15:05:14.012919Z",
+    "status": "completed",
+    "terminal_signal_kind": "inline_comment",
+    "updated_at": "2026-11-29T15:08:31.563087Z"
+  },
+  "surfaces": {
+    "check_runs": [
+      {
+        "app": {
+          "client_id": "Iv23lieSzVosCVhEq3Va",
+          "created_at": "2026-08-18T14:23:12Z",
+          "description": "# Review code against production\r\n\r\nProofline reviews pull requests against the infrastructure they will deploy into, so you can find evidence-backed deployment risks, inspect the evidence, and see what remains unknown.\r\n\r\n## Evidence behind each finding\r\n\r\nProofline connects your code change to a read-only snapshot of your cloud and checks the constraints between the change and that infrastructure. It then publishes supported findings in GitHub, along with the evidence behind each one.\r\n\r\n## Your infrastructure stays under your control\r\n\r\nInfrastructure integrations are read-only. You choose which repositories to connect and how to address the findings.\r\n\r\n## FREE Code Reviews\r\n\r\nGet one month of [free code review](https://proofline.sh/blog/free-ai-code-review) for private repositories, or free code review for public repositories.\r\n\r\n\r\n",
+          "events": [
+            "check_run",
+            "create",
+            "delete",
+            "deployment",
+            "deployment_protection_rule",
+            "deployment_review",
+            "deployment_status",
+            "issues",
+            "issue_comment",
+            "label",
+            "member",
+            "membership",
+            "merge_group",
+            "organization",
+            "public",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "push",
+            "repository",
+            "status",
+            "team",
+            "workflow_job",
+            "workflow_run"
+          ],
+          "external_url": "https://proofline.sh",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "id": 4636559,
+          "name": "ProoflineDev",
+          "node_id": "A_kwHOEwuTac4ARr-P",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/319525737?v=4",
+            "events_url": "https://api.github.com/users/prooflinedev/events{/privacy}",
+            "followers_url": "https://api.github.com/users/prooflinedev/followers",
+            "following_url": "https://api.github.com/users/prooflinedev/following{/other_user}",
+            "gists_url": "https://api.github.com/users/prooflinedev/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/prooflinedev",
+            "id": 319525737,
+            "login": "prooflinedev",
+            "node_id": "O_kgDOEwuTaQ",
+            "organizations_url": "https://api.github.com/users/prooflinedev/orgs",
+            "received_events_url": "https://api.github.com/users/prooflinedev/received_events",
+            "repos_url": "https://api.github.com/users/prooflinedev/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/prooflinedev/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/prooflinedev/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/prooflinedev",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "attestations": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "write",
+            "emails": "read",
+            "issues": "write",
+            "members": "read",
+            "merge_queues": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "read"
+          },
+          "slug": "prooflinedev",
+          "updated_at": "2026-11-27T09:07:17Z"
+        },
+        "check_suite": {
+          "id": 125137074647
+        },
+        "completed_at": "2026-11-29T15:08:26Z",
+        "conclusion": "success",
+        "details_url": "https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a227d6-e73b-762e-9749-5d2ce2379f9a",
+        "external_id": "proofline-pr-head:01a22715-d0b1-714d-8b15-fb8172e582a9:01a22715-d2e8-72db-9aa4-c3376ee60bc0:9:b42257746fa78caad922340082a2a27ed00cdeb8",
+        "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/runs/141388554159",
+        "id": 141388554159,
+        "name": "Proofline",
+        "node_id": "CR_kwDOWAJacM8AAAAg62ofrw",
+        "output": {
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/check-runs/141388554159/annotations",
+          "summary": "### Findings\n\n- **Warning**: [History skips deliveries that share a timestamp across pages](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a227d6-e73b-762e-9749-5d2ce2379f9a/findings/01a227d9-a6a0-7766-8814-c68b4c0cb44a) · Location: [`reports.py`](https://github.com/Yash-Review-Branch/bench-proofline-code-only/blob/b42257746fa78caad922340082a2a27ed00cdeb8/reports.py#L42-L50) lines 42 to 50\n  <!-- proofline:discussion:01a227d9-a6a0-7766-8814-c68b4c0cb44a -->\n  - Why it matters: When a page ends partway through a group with the same timestamp, later pages omit the rest of that group.\n  - Suggested change: Encode both sort keys in the opaque cursor and use both in the next-page comparison.\n  <!-- /proofline:discussion:01a227d9-a6a0-7766-8814-c68b4c0cb44a -->\n\n### Change\n\nShow the most recently scheduled deliveries first while keeping an opaque cursor for the next page.\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a227d6-e73b-762e-9749-5d2ce2379f9a/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a227d6-e73b-762e-9749-5d2ce2379f9a)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+          "text": null,
+          "title": "Proofline review finished: 1 finding in this run"
+        },
+        "pull_requests": [
+          {
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 1476549232,
+                "name": "bench-proofline-code-only",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only"
+              },
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+            },
+            "head": {
+              "ref": "bench/code-only/01/r1",
+              "repo": {
+                "id": 1476549232,
+                "name": "bench-proofline-code-only",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only"
+              },
+              "sha": "b42257746fa78caad922340082a2a27ed00cdeb8"
+            },
+            "id": 5550556221,
+            "number": 1,
+            "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/1"
+          }
+        ],
+        "started_at": "2026-11-29T15:05:24Z",
+        "status": "completed",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/check-runs/141388554159"
+      },
+      {
+        "app": {
+          "client_id": "Iv23lieSzVosCVhEq3Va",
+          "created_at": "2026-08-18T14:23:12Z",
+          "description": "# Review code against production\r\n\r\nProofline reviews pull requests against the infrastructure they will deploy into, so you can find evidence-backed deployment risks, inspect the evidence, and see what remains unknown.\r\n\r\n## Evidence behind each finding\r\n\r\nProofline connects your code change to a read-only snapshot of your cloud and checks the constraints between the change and that infrastructure. It then publishes supported findings in GitHub, along with the evidence behind each one.\r\n\r\n## Your infrastructure stays under your control\r\n\r\nInfrastructure integrations are read-only. You choose which repositories to connect and how to address the findings.\r\n\r\n## FREE Code Reviews\r\n\r\nGet one month of [free code review](https://proofline.sh/blog/free-ai-code-review) for private repositories, or free code review for public repositories.\r\n\r\n\r\n",
+          "events": [
+            "check_run",
+            "create",
+            "delete",
+            "deployment",
+            "deployment_protection_rule",
+            "deployment_review",
+            "deployment_status",
+            "issues",
+            "issue_comment",
+            "label",
+            "member",
+            "membership",
+            "merge_group",
+            "organization",
+            "public",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "push",
+            "repository",
+            "status",
+            "team",
+            "workflow_job",
+            "workflow_run"
+          ],
+          "external_url": "https://proofline.sh",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "id": 4636559,
+          "name": "ProoflineDev",
+          "node_id": "A_kwHOEwuTac4ARr-P",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/319525737?v=4",
+            "events_url": "https://api.github.com/users/prooflinedev/events{/privacy}",
+            "followers_url": "https://api.github.com/users/prooflinedev/followers",
+            "following_url": "https://api.github.com/users/prooflinedev/following{/other_user}",
+            "gists_url": "https://api.github.com/users/prooflinedev/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/prooflinedev",
+            "id": 319525737,
+            "login": "prooflinedev",
+            "node_id": "O_kgDOEwuTaQ",
+            "organizations_url": "https://api.github.com/users/prooflinedev/orgs",
+            "received_events_url": "https://api.github.com/users/prooflinedev/received_events",
+            "repos_url": "https://api.github.com/users/prooflinedev/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/prooflinedev/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/prooflinedev/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/prooflinedev",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "attestations": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "write",
+            "emails": "read",
+            "issues": "write",
+            "members": "read",
+            "merge_queues": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "read"
+          },
+          "slug": "prooflinedev",
+          "updated_at": "2026-11-27T09:07:17Z"
+        },
+        "check_suite": {
+          "id": 125137074647
+        },
+        "completed_at": "2026-11-29T12:10:51Z",
+        "conclusion": "success",
+        "details_url": "https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a22735-4338-71b8-967b-6727e97b550f",
+        "external_id": "proofline-pr-head:01a22715-d0b1-714d-8b15-fb8172e582a9:01a22715-d2e8-72db-9aa4-c3376ee60bc0:1:b42257746fa78caad922340082a2a27ed00cdeb8",
+        "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/runs/141339602467",
+        "id": 141339602467,
+        "name": "Proofline",
+        "node_id": "CR_kwDOWAJacM8AAAAg6H8uIw",
+        "output": {
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/check-runs/141339602467/annotations",
+          "summary": "### Findings\n\n- **Warning**: [History skips deliveries with the same timestamp across pages](https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/1#discussion_r4731320880) · Location: [`reports.py`](https://github.com/Yash-Review-Branch/bench-proofline-code-only/blob/b42257746fa78caad922340082a2a27ed00cdeb8/reports.py#L38-L50) lines 38 to 50\n\n### Change\n\nShow the most recently scheduled report deliveries first while keeping an opaque cursor for the next page.\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a22735-4338-71b8-967b-6727e97b550f/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a22735-4338-71b8-967b-6727e97b550f)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+          "text": null,
+          "title": "Proofline review finished: 1 finding in this run"
+        },
+        "pull_requests": [
+          {
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 1476549232,
+                "name": "bench-proofline-code-only",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only"
+              },
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+            },
+            "head": {
+              "ref": "bench/code-only/01/r1",
+              "repo": {
+                "id": 1476549232,
+                "name": "bench-proofline-code-only",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only"
+              },
+              "sha": "b42257746fa78caad922340082a2a27ed00cdeb8"
+            },
+            "id": 5550556221,
+            "number": 1,
+            "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/1"
+          }
+        ],
+        "started_at": "2026-11-29T12:08:51Z",
+        "status": "completed",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/check-runs/141339602467"
+      }
+    ],
+    "inline_comments": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/9#discussion_r4731919235"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/9"
+          },
+          "self": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/comments/4731919235"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<!-- proofline:finding-series=01a227d9-a69d-76e2-aad2-4845e75c50d3 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · History skips deliveries that share a timestamp across pages\n\n`history` in [`reports.py`](https://github.com/Yash-Review-Branch/bench-proofline-code-only/blob/b42257746fa78caad922340082a2a27ed00cdeb8/reports.py#L42-L50) sorts by `scheduled_at` and `id`, but its cursor and next-page filter use only `scheduled_at`.\n\nWhen a page ends partway through a group with the same timestamp, later pages omit the rest of that group.\n\nEncode both sort keys in the opaque cursor and use both in the next-page comparison.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a227d6-e73b-762e-9749-5d2ce2379f9a/findings/01a227d9-a6a0-7766-8814-c68b4c0cb44a)",
+        "commit_id": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": [],
+        "created_at": "2026-11-29T15:08:28Z",
+        "diff_hunk": "@@ -42,11 +42,11 @@ def history(db, limit, cursor=None):\n     query = \"SELECT id, report, scheduled_at FROM deliveries\"\n     params = []\n     if cursor is not None:\n-        query += \" WHERE id < ?\"\n+        query += \" WHERE scheduled_at < ?\"",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/9#discussion_r4731919235",
+        "id": 4731919235,
+        "is_copilot_code_review": false,
+        "line": 45,
+        "node_id": "PRRC_kwDOWAJacM8AAAABGgtbgw",
+        "original_commit_id": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "original_line": 45,
+        "original_position": 5,
+        "original_start_line": 42,
+        "path": "reports.py",
+        "position": 5,
+        "pull_request_review_id": 6103451168,
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/9",
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/comments/4731919235/reactions"
+        },
+        "side": "RIGHT",
+        "start_line": 42,
+        "start_side": "RIGHT",
+        "subject_type": "line",
+        "updated_at": "2026-11-29T15:08:28Z",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/comments/4731919235",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "id": 318282779,
+          "login": "prooflinedev[bot]",
+          "node_id": "BOT_kgDOEvicGw",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "issue_comments": [],
+    "reviews": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/9#pullrequestreview-6103451168"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/9"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:3f57b7a5-5e82-4d1c-be63-f0130f3e16d8 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a227d6-e73b-762e-9749-5d2ce2379f9a)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a227d9-a69d-76e2-aad2-4845e75c50d3 -->\n<!-- proofline:published-thread-series=01a227d9-a69d-76e2-aad2-4845e75c50d3 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a227d9-a6a0-7766-8814-c68b4c0cb44a -->\n<!-- proofline:published-code-thread=01a227d9-a6a0-7766-8814-c68b4c0cb44a -->",
+        "commit_id": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "copilot_code_review_effort": null,
+        "html_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/9#pullrequestreview-6103451168",
+        "id": 6103451168,
+        "is_copilot_code_review": false,
+        "node_id": "PRR_kwDOWAJacM8AAAABa8tGIA",
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/9",
+        "state": "COMMENTED",
+        "submitted_at": "2026-11-29T15:08:28Z",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "id": 318282779,
+          "login": "prooflinedev[bot]",
+          "node_id": "BOT_kgDOEvicGw",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "statuses": []
+  }
+}

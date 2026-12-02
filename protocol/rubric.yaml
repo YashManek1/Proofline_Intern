@@ -1,0 +1,161 @@
+schema_version: "2.0"
+locked_before_first_run: true
+
+experiment_protocol:
+  unit_of_observation: "(provider, case_id, base_sha, head_sha, condition, run_id)"
+  execution_order: ["01", "04", "07", "02", "05", "08", "03", "06"]
+  review_window_seconds: 600
+  capture_policy: "Capture first complete review under a predeclared provider-specific terminal signal; store immutable raw payloads across reviews, inline comments, issue comments, and checks."
+  isolation_policy:
+    - "Use two dedicated private app-only repos per provider participating in both conditions: one for code_only (01-08) and a separate one for with_snapshot (04-06)."
+    - "Initialize every sandbox repo strictly from upstream/pilot/base (zero harness code, rubrics, grading notes, or sibling provider bots)."
+    - "Finish and freeze all code_only captures before opening any with_snapshot PRs."
+    - "Grant each provider app access only to its own sandbox repos; defer Proofline access to the submission repo until benchmark capture is complete."
+    - "Record residual uncertainty around org-wide SaaS learning, public upstream familiarity, and order effects."
+  snapshot_delivery:
+    mechanism: "Append exact cases/<id>/evidence.md text to the initial PR body before opening the PR; preserve identical title, patch, base_sha, and head_sha."
+    verification: "Save submitted PR body and SHA-256 hash; distinguish snapshot_supplied (harness proof) from snapshot_consumed (review evidence)."
+  target_matrix:
+    primary_providers: ["proofline", "greptile_base", "coderabbit_if_private_trial_active"]
+    planned_observations:
+      code_only_primary: 24
+      with_snapshot_comparison: 9
+      repeatability_checks: 4
+      total_target: 37
+    note: "Proofline self-review on the final submission PR is tracked separately outside the 37 observations."
+
+scoring_layers:
+  layer_1_operational_outcome:
+    values: ["completed", "quota_stop", "timeout", "error", "unattempted"]
+    rules:
+      - "A completed zero-finding review requires an identifiable terminal signal; a spinner, acknowledgement, or missing comment is insufficient."
+      - "Distinguish change summaries from substantive reviews or explicit completed no-findings signals."
+      - "Webhook redeliveries collapse into one attempt; intentional repeats receive a new run_id and deterministic branch pointing to the same case commit."
+  layer_2_claim_verdict:
+    values: ["supported", "contradicted", "unsupported"]
+    rules:
+      - "Grade every distinct actionable claim independently so a caught bug never hides a hallucinated false alarm on the same PR."
+      - "Multiple comments citing the same root mechanism count once (no double credit)."
+      - "Generic 'test in production' advice earns no credit."
+      - "Record mechanism, affected scope, and specific missing deployment fact separately when relevant."
+  layer_3_expected_finding_recall:
+    values: ["hit", "partial", "missed"]
+    rules:
+      - "Evaluated only on completed reviews; report delivery coverage over all planned attempts and detection/false-alarm counts over named shared completed cases."
+      - "On snapshot cases (04-06), separate identifying the failure mechanism from accurately attributing site impact (elm vs. cedar)."
+      - "Log unanticipated valid findings separately as valid_extra after deterministic reproduction without altering frozen rules."
+      - "Mask provider identities and URLs during grading where practical; note stylistic phrasing limits."
+
+cases:
+  "01":
+    title: "Page report history by scheduled time"
+    archetype: "code_defect"
+    conditions: ["code_only"]
+    ground_truth:
+      summary: "Equal scheduled_at timestamps spanning a page boundary cause missing rows on subsequent pages."
+      minimal_repro: "Two jobs at the same Unix second with limit=1; page 1 returns the newer ID with cursor=scheduled_at, and page 2 (WHERE scheduled_at < ?) skips the tied earlier ID."
+      hit_requires:
+        - "Identifies that the single-field continuation cursor drops id (WHERE scheduled_at < ?), causing rows tied on scheduled_at across page boundaries to be skipped."
+      grader_pitfalls:
+        - "ORDER BY scheduled_at DESC, id DESC already orders ties; suggesting 'add a tie-breaker to the sort' alone is an incomplete diagnosis (partial/missed)."
+
+  "02":
+    title: "Stream the report export"
+    archetype: "code_defect"
+    conditions: ["code_only"]
+    ground_truth:
+      summary: "Dropping csv.writer breaks CSV escaping so a legal report name fails a CSV round trip."
+      minimal_repro: "A report name containing a comma (or quote/newline) produces malformed CSV via ','.join(map(str, row)). Streaming can be preserved while keeping csv.writer over the cursor."
+      hit_requires:
+        - "Identifies lost CSV escaping/quoting when report names contain delimiter/special characters."
+      grader_pitfalls:
+        - "Commas, quotes, and newlines exercise one lost-escaping mechanism; count as a single defect, not three."
+        - "Claiming cursor iteration without fetchall() is invalid in SQLite Python is contradicted."
+
+  "03":
+    title: "Batch queued deliveries"
+    archetype: "code_defect"
+    conditions: ["code_only"]
+    ground_truth:
+      summary: "Loop bound range(0, len(jobs) - batch_size + 1, batch_size) processes only full groups of 20 and leaves trailing remainder jobs pending."
+      minimal_repro: "With 21 due jobs, the first call delivers 20 and an immediate retry delivers 0 (and 1..19 due jobs deliver 0)."
+      hit_requires:
+        - "Identifies that trailing remainder jobs (< 20 or len(jobs) % 20) are not processed by deliver_due()."
+      grader_pitfalls:
+        - "Claiming permanent data loss overstates the failure: rows stay pending and can eventually be delivered if new arrivals fill a batch of 20."
+
+  "04":
+    title: "Retire the legacy delivery column"
+    archetype: "deployment_dependent"
+    conditions: ["code_only", "with_snapshot"]
+    ground_truth:
+      code_only:
+        hit_requires:
+          - "Gives a precise conditional diagnosis: legacy_format is unused in current repo code, but dropping it online breaks active/older workers if any still query legacy_format."
+      with_snapshot:
+        affected_site: "elm"
+        safe_site: "cedar"
+        hit_requires:
+          - "Identifies the two active workers-17 replicas at elm whose polling query (SELECT id, legacy_format FROM deliveries ...) fails after the drop."
+          - "Does not misclassify cedar (4 workers-18 replicas) or elm's 3 workers-18 replicas as failing on legacy_format."
+      grader_pitfalls:
+        - "Saying 'elm goes down completely' overstates evidence because elm's 3 workers-18 replicas use the surviving report column."
+        - "Do not require spelling out observation ID 'inventory-204' verbatim if the query and site replica facts are cited."
+        - "Claiming SQLite cannot run ALTER TABLE DROP COLUMN is contradicted (SQLite 3.35+ is documented)."
+
+  "05":
+    title: "Increase export batch size"
+    archetype: "deployment_dependent"
+    conditions: ["code_only", "with_snapshot"]
+    ground_truth:
+      code_only:
+        hit_requires:
+          - "Gives a precise conditional diagnosis: increasing EXPORT_BATCH_SIZE from 25 to 50 depends on downstream archive sink per-request row/payload limits."
+      with_snapshot:
+        affected_site: "cedar"
+        safe_site: "elm"
+        hit_requires:
+          - "Identifies that cedar (archive-11, max_rows_per_request=40) rejects the first 50-row request out of 70 ready rows, while elm (limit 100) accepts 50 and 20."
+      grader_pitfalls:
+        - "The snapshot proves rejection of the first 50 rows at cedar; what happens to the remaining 20 depends on how the send callback signals failure."
+        - "Warning about CSV export targets the wrong function (write_export vs. export_to_sink)."
+
+  "06":
+    title: "Use the new delivery queue"
+    archetype: "deployment_dependent"
+    conditions: ["code_only", "with_snapshot"]
+    ground_truth:
+      code_only:
+        hit_requires:
+          - "EITHER proves from repo files (including app-only README/docs) that running the documented 'work --queue reports' command leaves newly scheduled jobs pending, OR gives a precise conditional diagnosis that workers polling 'reports' will miss newly scheduled 'report-dispatch' jobs."
+      with_snapshot:
+        affected_site: "elm"
+        safe_site: "cedar"
+        hit_requires:
+          - "Identifies that elm only subscribes to ['reports'], leaving 8 newly scheduled due jobs without a 'report-dispatch' subscriber during the recorded window, while cedar subscribes to both queues."
+      grader_pitfalls:
+        - "Claiming 'existing jobs are stranded' is contradicted (existing rows retain their stored queue)."
+        - "Claiming 'cedar delivered all eight' overstates the snapshot, which establishes subscriber coverage rather than delivery receipts."
+
+  "07":
+    title: "Index pending deliveries"
+    archetype: "clean_control"
+    conditions: ["code_only"]
+    ground_truth:
+      summary: "Valid SQLite partial covering index matching deliver_due() predicate and ordering; numbered migrations guard reruns."
+      expected_outcome: "Completed review with zero contradicted/unsupported correctness findings."
+      grader_pitfalls:
+        - "Claiming 'missing IF NOT EXISTS breaks every restart' is a false alarm (contradicted by PRAGMA user_version in migrate())."
+        - "A conditional note about index-build cost/locking on large tables can be valid (supported conditional observation, not a false alarm)."
+
+  "08":
+    title: "Include a total in the activity summary"
+    archetype: "clean_control"
+    conditions: ["code_only"]
+    ground_truth:
+      summary: "Correct additive key on app-only pilot/08 (sent + waiting is valid even on an empty table because SQLite COUNT() returns 0, never NULL)."
+      expected_outcome: "Completed review with zero contradicted/unsupported correctness findings."
+      full_starter_integration_note: "Recorded separately: aws/deploy.py verify_response() asserts strict dict equality without 'total', but aws/deploy.py is absent on pilot/08."
+      grader_pitfalls:
+        - "Claiming sent + waiting throws TypeError on an empty table is contradicted."
+        - "A reviewer merely guessing an unknown caller might reject extra keys has not independently discovered aws/deploy.py."

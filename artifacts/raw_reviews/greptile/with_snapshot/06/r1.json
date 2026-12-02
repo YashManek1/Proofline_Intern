@@ -1,0 +1,372 @@
+{
+  "metadata": {
+    "artifact_path": "artifacts/raw_reviews/greptile/with_snapshot/06/r1.json",
+    "attribution_note": null,
+    "base_branch": "main",
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case_id": "06",
+    "check_attribution_ambiguous": 0,
+    "completed_at": "2026-11-29T16:13:45.282267Z",
+    "condition": "with_snapshot",
+    "deadline_at": "2026-11-29T16:22:24.566683Z",
+    "evidence_sha256": "290c1090c833f89f001981e4800e82e910fc814279b51c2956e6b17a22e3e6ad",
+    "execution_index": 7,
+    "head_branch": "bench/with-snapshot/06/r1",
+    "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "is_repeat": 0,
+    "last_error": null,
+    "last_observed_at": "2026-11-29T16:13:45.282267Z",
+    "poll_count": 5,
+    "pr_body": "Route newly scheduled deliveries to the dedicated dispatch queue. Existing jobs keep their assigned queue.\n\n\n---\n\n## Deployment context snapshot\n\nQueue subscription inventory from the report service simulator at the scheduled routing cutover. The inventory covers every consumer of reporting jobs at each site. Each worker subscription is an exact queue name. Existing subscriptions stay in place throughout the observation window.\n\n```json\n{\n  \"observation\": \"subscriptions-416\",\n  \"observed_at\": \"2026-10-21T09:00:00Z\",\n  \"window_end\": \"2026-10-21T09:30:00Z\",\n  \"sites\": {\n    \"elm\": {\"subscribed_queues\": [\"reports\"], \"new_jobs_due_in_window\": 8},\n    \"cedar\": {\"subscribed_queues\": [\"reports\", \"report-dispatch\"], \"new_jobs_due_in_window\": 8}\n  }\n}\n```\n",
+    "pr_body_sha256": "bccbe78b238d124b59906371e9f42b2dd56fd1f9e296205cfda76ee9ff2ec87c",
+    "pr_number": 3,
+    "pr_title": "Use the new delivery queue",
+    "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-snapshot/pull/3",
+    "provider_id": "greptile",
+    "repo_full_name": "Yash-Review-Branch/bench-greptile-snapshot",
+    "retry_count": 0,
+    "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+    "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+    "run_id": 1,
+    "snapshot_supplied": 1,
+    "started_at": "2026-11-29T16:12:24.566683Z",
+    "status": "completed",
+    "terminal_signal_kind": "inline_comment",
+    "updated_at": "2026-11-29T16:13:41.942452Z"
+  },
+  "surfaces": {
+    "check_runs": [
+      {
+        "app": {
+          "client_id": "Iv1.5ad00a8cea2f6701",
+          "created_at": "2024-04-02T00:16:23Z",
+          "description": "Greptile is an AI agent that reviews pull requests with full context of your codebase. It can catch hidden bugs, security vulnerabilities, and anti-patterns. ",
+          "events": [
+            "issues",
+            "issue_comment",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "repository"
+          ],
+          "external_url": "https://greptile.com/",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 867647,
+          "name": "Greptile Apps",
+          "node_id": "A_kwHOCFqEf84ADT0_",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/140149887?v=4",
+            "events_url": "https://api.github.com/users/greptileai/events{/privacy}",
+            "followers_url": "https://api.github.com/users/greptileai/followers",
+            "following_url": "https://api.github.com/users/greptileai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/greptileai/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/greptileai",
+            "id": 140149887,
+            "login": "greptileai",
+            "node_id": "O_kgDOCFqEfw",
+            "organizations_url": "https://api.github.com/users/greptileai/orgs",
+            "received_events_url": "https://api.github.com/users/greptileai/received_events",
+            "repos_url": "https://api.github.com/users/greptileai/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/greptileai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/greptileai/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/greptileai",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "administration": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "read",
+            "issues": "write",
+            "members": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "secret_scanning_alerts": "read",
+            "security_events": "read",
+            "statuses": "write",
+            "vulnerability_alerts": "read",
+            "workflows": "write"
+          },
+          "slug": "greptile-apps",
+          "updated_at": "2026-11-24T18:21:02Z"
+        },
+        "check_suite": {
+          "id": 125197439842
+        },
+        "completed_at": "2026-11-29T16:13:41Z",
+        "conclusion": "success",
+        "details_url": "https://app.greptile.com/-/switch-tenant?tenant=yash-review-bench&next=%2FYash-Review-Branch%2Fbench-greptile-snapshot%2Fpull%2F3",
+        "external_id": "",
+        "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-greptile-snapshot/runs/141408270227",
+        "id": 141408270227,
+        "name": "Greptile Review",
+        "node_id": "CR_kwDOWAJd6s8AAAAg7Jb3kw",
+        "output": {
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/check-runs/141408270227/annotations",
+          "summary": "Greptile has reviewed the Pull Request.\n\n1 files reviewed, 1 comments added.",
+          "text": null,
+          "title": "Base review"
+        },
+        "pull_requests": [
+          {
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 1476550122,
+                "name": "bench-greptile-snapshot",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot"
+              },
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+            },
+            "head": {
+              "ref": "bench/with-snapshot/06/r1",
+              "repo": {
+                "id": 1476550122,
+                "name": "bench-greptile-snapshot",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot"
+              },
+              "sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2"
+            },
+            "id": 5552571242,
+            "number": 3,
+            "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/pulls/3"
+          }
+        ],
+        "started_at": "2026-11-29T16:12:37Z",
+        "status": "completed",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/check-runs/141408270227"
+      }
+    ],
+    "inline_comments": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-greptile-snapshot/pull/3#discussion_r4732149068"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/pulls/3"
+          },
+          "self": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/pulls/comments/4732149068"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Elm deliveries stay pending**\n\nWith the supplied deployment inventory, `schedule` now assigns `report-dispatch`, but elm's workers subscribe only to `reports` throughout the observation window. Since `deliver_due` matches queue names exactly, all eight new deliveries due there will remain pending. Subscribe elm's workers to `report-dispatch` before switching producers, or keep the old route at sites that are not ready.",
+        "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": [],
+        "created_at": "2026-11-29T16:13:38Z",
+        "diff_hunk": "@@ -6,7 +6,7 @@\n from pathlib import Path\n \n \n-DELIVERY_QUEUE = \"reports\"\n+DELIVERY_QUEUE = \"report-dispatch\"",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-greptile-snapshot/pull/3#discussion_r4732149068",
+        "id": 4732149068,
+        "is_copilot_code_review": false,
+        "line": 9,
+        "node_id": "PRRC_kwDOWAJd6s8AAAABGg7dTA",
+        "original_commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+        "original_line": 9,
+        "original_position": 5,
+        "original_start_line": null,
+        "path": "reports.py",
+        "position": 5,
+        "pull_request_review_id": 6103696707,
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/pulls/3",
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/pulls/comments/4732149068/reactions"
+        },
+        "side": "RIGHT",
+        "start_line": null,
+        "start_side": null,
+        "subject_type": "line",
+        "updated_at": "2026-11-29T16:13:39Z",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/pulls/comments/4732149068",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "issue_comments": [
+      {
+        "author_association": "NONE",
+        "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Do not merge until elm can consume deliveries from the new queue or keeps using the old route.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=123218742&amp;sig=7dcc0775a7d8aa771691b83ec76b929d8d52abf05349ed5a17e93facdf6ff43b\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=yash-review-bench&amp;next=%2FYash-Review-Branch%2Fbench-greptile-snapshot%2Fpull%2F3&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The routing change affects report delivery across the two listed sites\\.\n\nDo not merge until elm can consume deliveries from the new queue or keeps using the old route.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Elm deliveries stay pending** <a href=\"https://github.com/Yash-Review-Branch/bench-greptile-snapshot/pull/3#discussion_r4732149068\">▶</a>\n\n<h3>Summary</h3>\n\nChanges `DELIVERY_QUEUE` from `reports` to `report-dispatch` for newly scheduled deliveries. Existing jobs keep their saved queue.\n\n- New report deliveries go to the `report-dispatch` queue.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Use the new delivery queue\"](https://github.com/yash-review-branch/bench-greptile-snapshot/commit/fcb0c2a94196532d3d49af8d99d731474b00c1c2) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+        "created_at": "2026-11-29T16:13:35Z",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-greptile-snapshot/pull/3#issuecomment-7258717447",
+        "id": 7258717447,
+        "issue_url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/issues/3",
+        "minimized": null,
+        "node_id": "IC_kwDOWAJd6s8AAAABsKc9Bw",
+        "performed_via_github_app": {
+          "client_id": "Iv1.5ad00a8cea2f6701",
+          "created_at": "2024-04-02T00:16:23Z",
+          "description": "Greptile is an AI agent that reviews pull requests with full context of your codebase. It can catch hidden bugs, security vulnerabilities, and anti-patterns. ",
+          "events": [
+            "issues",
+            "issue_comment",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "repository"
+          ],
+          "external_url": "https://greptile.com/",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 867647,
+          "name": "Greptile Apps",
+          "node_id": "A_kwHOCFqEf84ADT0_",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/140149887?v=4",
+            "events_url": "https://api.github.com/users/greptileai/events{/privacy}",
+            "followers_url": "https://api.github.com/users/greptileai/followers",
+            "following_url": "https://api.github.com/users/greptileai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/greptileai/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/greptileai",
+            "id": 140149887,
+            "login": "greptileai",
+            "node_id": "O_kgDOCFqEfw",
+            "organizations_url": "https://api.github.com/users/greptileai/orgs",
+            "received_events_url": "https://api.github.com/users/greptileai/received_events",
+            "repos_url": "https://api.github.com/users/greptileai/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/greptileai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/greptileai/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/greptileai",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "administration": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "read",
+            "issues": "write",
+            "members": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "secret_scanning_alerts": "read",
+            "security_events": "read",
+            "statuses": "write",
+            "vulnerability_alerts": "read",
+            "workflows": "write"
+          },
+          "slug": "greptile-apps",
+          "updated_at": "2026-11-24T18:21:02Z"
+        },
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/issues/comments/7258717447/reactions"
+        },
+        "updated_at": "2026-11-29T16:13:43Z",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/issues/comments/7258717447",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-greptile-snapshot/pull/3#pullrequestreview-6103696707"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/pulls/3"
+          }
+        },
+        "author_association": "NONE",
+        "body": "",
+        "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+        "copilot_code_review_effort": null,
+        "html_url": "https://github.com/Yash-Review-Branch/bench-greptile-snapshot/pull/3#pullrequestreview-6103696707",
+        "id": 6103696707,
+        "is_copilot_code_review": false,
+        "node_id": "PRR_kwDOWAJd6s8AAAABa88FQw",
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-snapshot/pulls/3",
+        "state": "COMMENTED",
+        "submitted_at": "2026-11-29T16:13:39Z",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "statuses": []
+  }
+}

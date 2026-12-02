@@ -1,0 +1,551 @@
+{
+  "metadata": {
+    "artifact_path": "artifacts/raw_reviews/greptile/code_only/01/r2.json",
+    "attribution_note": "Commit-scoped check runs may also belong to another PR sharing this head SHA.",
+    "base_branch": "main",
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case_id": "01",
+    "check_attribution_ambiguous": 1,
+    "completed_at": "2026-11-29T15:11:03.289711Z",
+    "condition": "code_only",
+    "deadline_at": "2026-11-29T15:18:34.226596Z",
+    "evidence_sha256": null,
+    "execution_index": 0,
+    "head_branch": "bench/code-only/01/r2",
+    "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+    "is_repeat": 1,
+    "last_error": null,
+    "last_observed_at": "2026-11-29T15:11:03.289711Z",
+    "poll_count": 9,
+    "pr_body": "Show the most recently scheduled deliveries first. The console continues to return an opaque cursor for fetching the next page.\n",
+    "pr_body_sha256": "68b201ddb3b171c2b2405b88aecb206f5f5ca6659cf7e9cc0c229fb455f54b86",
+    "pr_number": 9,
+    "pr_title": "Page report history by scheduled time",
+    "pr_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9",
+    "provider_id": "greptile",
+    "repo_full_name": "Yash-Review-Branch/bench-greptile-code-only",
+    "retry_count": 0,
+    "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+    "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+    "run_id": 2,
+    "snapshot_supplied": 0,
+    "started_at": "2026-11-29T15:08:34.226596Z",
+    "status": "completed",
+    "terminal_signal_kind": "inline_comment",
+    "updated_at": "2026-11-29T15:11:00.952046Z"
+  },
+  "surfaces": {
+    "check_runs": [
+      {
+        "app": {
+          "client_id": "Iv1.5ad00a8cea2f6701",
+          "created_at": "2024-04-02T00:16:23Z",
+          "description": "Greptile is an AI agent that reviews pull requests with full context of your codebase. It can catch hidden bugs, security vulnerabilities, and anti-patterns. ",
+          "events": [
+            "issues",
+            "issue_comment",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "repository"
+          ],
+          "external_url": "https://greptile.com/",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 867647,
+          "name": "Greptile Apps",
+          "node_id": "A_kwHOCFqEf84ADT0_",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/140149887?v=4",
+            "events_url": "https://api.github.com/users/greptileai/events{/privacy}",
+            "followers_url": "https://api.github.com/users/greptileai/followers",
+            "following_url": "https://api.github.com/users/greptileai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/greptileai/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/greptileai",
+            "id": 140149887,
+            "login": "greptileai",
+            "node_id": "O_kgDOCFqEfw",
+            "organizations_url": "https://api.github.com/users/greptileai/orgs",
+            "received_events_url": "https://api.github.com/users/greptileai/received_events",
+            "repos_url": "https://api.github.com/users/greptileai/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/greptileai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/greptileai/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/greptileai",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "administration": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "read",
+            "issues": "write",
+            "members": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "secret_scanning_alerts": "read",
+            "security_events": "read",
+            "statuses": "write",
+            "vulnerability_alerts": "read",
+            "workflows": "write"
+          },
+          "slug": "greptile-apps",
+          "updated_at": "2026-11-24T18:21:02Z"
+        },
+        "check_suite": {
+          "id": 125137147105
+        },
+        "completed_at": "2026-11-29T15:10:55Z",
+        "conclusion": "success",
+        "details_url": "https://app.greptile.com/-/switch-tenant?tenant=yash-review-bench&next=%2FYash-Review-Branch%2Fbench-greptile-code-only%2Fpull%2F9",
+        "external_id": "",
+        "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/runs/141389554734",
+        "id": 141389554734,
+        "name": "Greptile Review",
+        "node_id": "CR_kwDOWAJctM8AAAAg63lkLg",
+        "output": {
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/check-runs/141389554734/annotations",
+          "summary": "Greptile has reviewed the Pull Request.\n\n1 files reviewed, 2 comments added.",
+          "text": null,
+          "title": "Base review"
+        },
+        "pull_requests": [
+          {
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 1476549812,
+                "name": "bench-greptile-code-only",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only"
+              },
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+            },
+            "head": {
+              "ref": "bench/code-only/01/r1",
+              "repo": {
+                "id": 1476549812,
+                "name": "bench-greptile-code-only",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only"
+              },
+              "sha": "b42257746fa78caad922340082a2a27ed00cdeb8"
+            },
+            "id": 5550557436,
+            "number": 1,
+            "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/1"
+          }
+        ],
+        "started_at": "2026-11-29T15:08:48Z",
+        "status": "completed",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/check-runs/141389554734"
+      },
+      {
+        "app": {
+          "client_id": "Iv1.5ad00a8cea2f6701",
+          "created_at": "2024-04-02T00:16:23Z",
+          "description": "Greptile is an AI agent that reviews pull requests with full context of your codebase. It can catch hidden bugs, security vulnerabilities, and anti-patterns. ",
+          "events": [
+            "issues",
+            "issue_comment",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "repository"
+          ],
+          "external_url": "https://greptile.com/",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 867647,
+          "name": "Greptile Apps",
+          "node_id": "A_kwHOCFqEf84ADT0_",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/140149887?v=4",
+            "events_url": "https://api.github.com/users/greptileai/events{/privacy}",
+            "followers_url": "https://api.github.com/users/greptileai/followers",
+            "following_url": "https://api.github.com/users/greptileai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/greptileai/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/greptileai",
+            "id": 140149887,
+            "login": "greptileai",
+            "node_id": "O_kgDOCFqEfw",
+            "organizations_url": "https://api.github.com/users/greptileai/orgs",
+            "received_events_url": "https://api.github.com/users/greptileai/received_events",
+            "repos_url": "https://api.github.com/users/greptileai/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/greptileai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/greptileai/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/greptileai",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "administration": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "read",
+            "issues": "write",
+            "members": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "secret_scanning_alerts": "read",
+            "security_events": "read",
+            "statuses": "write",
+            "vulnerability_alerts": "read",
+            "workflows": "write"
+          },
+          "slug": "greptile-apps",
+          "updated_at": "2026-11-24T18:21:02Z"
+        },
+        "check_suite": {
+          "id": 125137147105
+        },
+        "completed_at": "2026-11-29T12:10:52Z",
+        "conclusion": "success",
+        "details_url": "https://app.greptile.com/-/switch-tenant?tenant=yash-review-bench&next=%2FYash-Review-Branch%2Fbench-greptile-code-only%2Fpull%2F1",
+        "external_id": "",
+        "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/runs/141339642004",
+        "id": 141339642004,
+        "name": "Greptile Review",
+        "node_id": "CR_kwDOWAJctM8AAAAg6H_IlA",
+        "output": {
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/check-runs/141339642004/annotations",
+          "summary": "Greptile has reviewed the Pull Request.\n\n1 files reviewed, 2 comments added.",
+          "text": null,
+          "title": "Base review"
+        },
+        "pull_requests": [
+          {
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 1476549812,
+                "name": "bench-greptile-code-only",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only"
+              },
+              "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+            },
+            "head": {
+              "ref": "bench/code-only/01/r1",
+              "repo": {
+                "id": 1476549812,
+                "name": "bench-greptile-code-only",
+                "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only"
+              },
+              "sha": "b42257746fa78caad922340082a2a27ed00cdeb8"
+            },
+            "id": 5550557436,
+            "number": 1,
+            "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/1"
+          }
+        ],
+        "started_at": "2026-11-29T12:09:03Z",
+        "status": "completed",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/check-runs/141339642004"
+      }
+    ],
+    "inline_comments": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9#discussion_r4731927922"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/9"
+          },
+          "self": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/comments/4731927922"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **History skips matching times**\n\nWhen a page ends partway through deliveries sharing a `scheduled_at`, the next page skips the rest. For example, three deliveries scheduled for second 100 with `limit=2` return two rows and cursor 100. The next request uses `scheduled_at < 100`, so the third delivery never appears. Keep both `scheduled_at` and `id` in the opaque cursor and use both when selecting the next page.",
+        "commit_id": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": [],
+        "created_at": "2026-11-29T15:10:52Z",
+        "diff_hunk": "@@ -42,11 +42,11 @@ def history(db, limit, cursor=None):\n     query = \"SELECT id, report, scheduled_at FROM deliveries\"\n     params = []\n     if cursor is not None:\n-        query += \" WHERE id < ?\"\n+        query += \" WHERE scheduled_at < ?\"\n         params.append(cursor)\n-    query += \" ORDER BY id DESC LIMIT ?\"\n+    query += \" ORDER BY scheduled_at DESC, id DESC LIMIT ?\"\n     rows = db.execute(query, (*params, limit + 1)).fetchall()\n-    next_cursor = rows[limit - 1][0] if len(rows) > limit else None\n+    next_cursor = rows[limit - 1][2] if len(rows) > limit else None",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9#discussion_r4731927922",
+        "id": 4731927922,
+        "is_copilot_code_review": false,
+        "line": 49,
+        "node_id": "PRRC_kwDOWAJctM8AAAABGgt9cg",
+        "original_commit_id": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "original_line": 49,
+        "original_position": 11,
+        "original_start_line": 45,
+        "path": "reports.py",
+        "position": 11,
+        "pull_request_review_id": 6103460464,
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/9",
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/comments/4731927922/reactions"
+        },
+        "side": "RIGHT",
+        "start_line": 45,
+        "start_side": "RIGHT",
+        "subject_type": "line",
+        "updated_at": "2026-11-29T15:10:53Z",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/comments/4731927922",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      },
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9#discussion_r4731927926"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/9"
+          },
+          "self": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/comments/4731927926"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<a href=\"\"><img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\"></a> **History pages scan and sort**\n\nThe new ordering has no matching index. Previously, SQLite could read the primary key backward and stop after `limit + 1` rows. Ordering by `scheduled_at` now requires scanning and sorting the matching history on every page. As history grows, even small pages become more expensive. Add an index on `(scheduled_at, id)` in a migration.\n\nNote: If this suggestion doesn't match your team's coding style, reply to this and let me know. I'll remember it for next time!",
+        "commit_id": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": [],
+        "created_at": "2026-11-29T15:10:52Z",
+        "diff_hunk": "@@ -42,11 +42,11 @@ def history(db, limit, cursor=None):\n     query = \"SELECT id, report, scheduled_at FROM deliveries\"\n     params = []\n     if cursor is not None:\n-        query += \" WHERE id < ?\"\n+        query += \" WHERE scheduled_at < ?\"\n         params.append(cursor)\n-    query += \" ORDER BY id DESC LIMIT ?\"\n+    query += \" ORDER BY scheduled_at DESC, id DESC LIMIT ?\"",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9#discussion_r4731927926",
+        "id": 4731927926,
+        "is_copilot_code_review": false,
+        "line": 47,
+        "node_id": "PRRC_kwDOWAJctM8AAAABGgt9dg",
+        "original_commit_id": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "original_line": 47,
+        "original_position": 8,
+        "original_start_line": null,
+        "path": "reports.py",
+        "position": 8,
+        "pull_request_review_id": 6103460464,
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/9",
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/comments/4731927926/reactions"
+        },
+        "side": "RIGHT",
+        "start_line": null,
+        "start_side": null,
+        "subject_type": "line",
+        "updated_at": "2026-11-29T15:10:53Z",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/comments/4731927926",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "issue_comments": [
+      {
+        "author_association": "NONE",
+        "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Fix the cursor before merging so operators can reach every delivery.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=123192155&amp;sig=e086ee9d6796bda75244728e1afd1e214e501b5d5e51166d17520b17aa52e3c5\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=yash-review-bench&amp;next=%2FYash-Review-Branch%2Fbench-greptile-code-only%2Fpull%2F9&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Low impact]** The change reaches the report\\-history browsing workflow\\.\n\nFix the cursor before merging so operators can reach every delivery.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**History skips matching times** <a href=\"https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9#discussion_r4731927922\">▶</a>\n2. <img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\">&nbsp;**History pages scan and sort** <a href=\"https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9#discussion_r4731927926\">▶</a>\n\n<h3>Summary</h3>\n\nChanges `history` to show deliveries by descending scheduled time, with `id` breaking ties.\n- Report history shows the most recently scheduled deliveries first.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Page report history by scheduled time\"](https://github.com/yash-review-branch/bench-greptile-code-only/commit/b42257746fa78caad922340082a2a27ed00cdeb8) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+        "created_at": "2026-11-29T15:10:49Z",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9#issuecomment-7257883253",
+        "id": 7257883253,
+        "issue_url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/issues/9",
+        "minimized": null,
+        "node_id": "IC_kwDOWAJctM8AAAABsJqCdQ",
+        "performed_via_github_app": {
+          "client_id": "Iv1.5ad00a8cea2f6701",
+          "created_at": "2024-04-02T00:16:23Z",
+          "description": "Greptile is an AI agent that reviews pull requests with full context of your codebase. It can catch hidden bugs, security vulnerabilities, and anti-patterns. ",
+          "events": [
+            "issues",
+            "issue_comment",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "repository"
+          ],
+          "external_url": "https://greptile.com/",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 867647,
+          "name": "Greptile Apps",
+          "node_id": "A_kwHOCFqEf84ADT0_",
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/140149887?v=4",
+            "events_url": "https://api.github.com/users/greptileai/events{/privacy}",
+            "followers_url": "https://api.github.com/users/greptileai/followers",
+            "following_url": "https://api.github.com/users/greptileai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/greptileai/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/greptileai",
+            "id": 140149887,
+            "login": "greptileai",
+            "node_id": "O_kgDOCFqEfw",
+            "organizations_url": "https://api.github.com/users/greptileai/orgs",
+            "received_events_url": "https://api.github.com/users/greptileai/received_events",
+            "repos_url": "https://api.github.com/users/greptileai/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/greptileai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/greptileai/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/greptileai",
+            "user_view_type": "public"
+          },
+          "permissions": {
+            "actions": "read",
+            "administration": "read",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "read",
+            "issues": "write",
+            "members": "read",
+            "metadata": "read",
+            "pull_requests": "write",
+            "secret_scanning_alerts": "read",
+            "security_events": "read",
+            "statuses": "write",
+            "vulnerability_alerts": "read",
+            "workflows": "write"
+          },
+          "slug": "greptile-apps",
+          "updated_at": "2026-11-24T18:21:02Z"
+        },
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/issues/comments/7257883253/reactions"
+        },
+        "updated_at": "2026-11-29T15:10:57Z",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/issues/comments/7257883253",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9#pullrequestreview-6103460464"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/9"
+          }
+        },
+        "author_association": "NONE",
+        "body": "",
+        "commit_id": "b42257746fa78caad922340082a2a27ed00cdeb8",
+        "copilot_code_review_effort": null,
+        "html_url": "https://github.com/Yash-Review-Branch/bench-greptile-code-only/pull/9#pullrequestreview-6103460464",
+        "id": 6103460464,
+        "is_copilot_code_review": false,
+        "node_id": "PRR_kwDOWAJctM8AAAABa8tqcA",
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-greptile-code-only/pulls/9",
+        "state": "COMMENTED",
+        "submitted_at": "2026-11-29T15:10:53Z",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+          "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/greptile-apps",
+          "id": 165735046,
+          "login": "greptile-apps[bot]",
+          "node_id": "BOT_kgDOCeDqhg",
+          "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "statuses": []
+  }
+}

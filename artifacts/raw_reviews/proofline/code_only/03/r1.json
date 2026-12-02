@@ -1,0 +1,160 @@
+{
+  "metadata": {
+    "artifact_path": "artifacts/raw_reviews/proofline/code_only/03/r1.json",
+    "attribution_note": null,
+    "base_branch": "main",
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case_id": "03",
+    "check_attribution_ambiguous": 0,
+    "completed_at": "2026-11-29T14:37:25.122135Z",
+    "condition": "code_only",
+    "deadline_at": "2026-11-29T14:46:19.850160Z",
+    "evidence_sha256": null,
+    "execution_index": 6,
+    "head_branch": "bench/code-only/03/r1",
+    "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+    "is_repeat": 0,
+    "last_error": null,
+    "last_observed_at": "2026-11-29T14:37:25.122135Z",
+    "poll_count": 4,
+    "pr_body": "Group receipt inserts and delivery updates into batches of twenty to reduce statement setup overhead on busy queues.\n",
+    "pr_body_sha256": "333ea6976387bfb0d8ab43d4dbd03d11ce67ab35b27992dd117d206b35a1e1e1",
+    "pr_number": 7,
+    "pr_title": "Batch queued deliveries",
+    "pr_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/7",
+    "provider_id": "proofline",
+    "repo_full_name": "Yash-Review-Branch/bench-proofline-code-only",
+    "retry_count": 0,
+    "rubric_commit_sha": "b856ea00f3a439331ac6942b15c4d59d9c1823cd",
+    "rubric_sha256": "afc0c91286669f2429341b02e2256b5c4f2d03d741c63507ea6a3990684ab546",
+    "run_id": 1,
+    "snapshot_supplied": 0,
+    "started_at": "2026-11-29T14:36:19.850160Z",
+    "status": "completed",
+    "terminal_signal_kind": "inline_comment",
+    "updated_at": "2026-11-29T14:37:23.208060Z"
+  },
+  "surfaces": {
+    "check_runs": [],
+    "inline_comments": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/7#discussion_r4731807631"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/7"
+          },
+          "self": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/comments/4731807631"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<!-- proofline:finding-series=01a227bd-165f-760c-b0d0-1a26799126c6 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Delivery skips the final partial batch\n\nIn [`reports.py`](https://github.com/Yash-Review-Branch/bench-proofline-code-only/blob/6cca1e909a083c5a7f3fefc60ba637c2c84c411c/reports.py#L68-L89), `deliver_due` only processes full batches of 20, skipping any remainder.\n\nWith 21 due jobs, the command reports 20 deliveries and leaves one pending; with fewer than 20, it delivers none.\n\nUse `len(jobs)` as the range stop so the existing slice includes the final partial batch.\n\n<details>\n<summary>Details</summary>\n\nThe `work` subcommand in [`console.py`](https://github.com/Yash-Review-Branch/bench-proofline-code-only/blob/6cca1e909a083c5a7f3fefc60ba637c2c84c411c/console.py#L32-L35) prints the processed count. Skipped jobs receive no receipt and retain their pending status.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a227bc-805f-70e2-ab8b-eb5045d15996/findings/01a227bd-1663-7548-8a6f-d8679140d9a0)",
+        "commit_id": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+        "copilot_code_review_severity": null,
+        "copilot_code_review_sources": [],
+        "created_at": "2026-11-29T14:37:16Z",
+        "diff_hunk": "@@ -73,10 +73,20 @@ def deliver_due(db, queue, now):\n             \"AND scheduled_at <= ? ORDER BY scheduled_at, id\",\n             (queue, now),\n         ).fetchall()\n-        for (job_id,) in jobs:\n-            db.execute(\"INSERT INTO receipts VALUES (?, ?)\", (job_id, now))\n-            db.execute(\"UPDATE deliveries SET delivered_at = ? WHERE id = ?\", (now, job_id))\n-    return len(jobs)\n+        processed = 0",
+        "html_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/7#discussion_r4731807631",
+        "id": 4731807631,
+        "is_copilot_code_review": false,
+        "line": 76,
+        "node_id": "PRRC_kwDOWAJacM8AAAABGgmnjw",
+        "original_commit_id": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+        "original_line": 76,
+        "original_position": 8,
+        "original_start_line": 73,
+        "path": "reports.py",
+        "position": 8,
+        "pull_request_review_id": 6103330393,
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/7",
+        "reactions": {
+          "+1": 0,
+          "-1": 0,
+          "confused": 0,
+          "eyes": 0,
+          "heart": 0,
+          "hooray": 0,
+          "laugh": 0,
+          "rocket": 0,
+          "total_count": 0,
+          "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/comments/4731807631/reactions"
+        },
+        "side": "RIGHT",
+        "start_line": 73,
+        "start_side": "RIGHT",
+        "subject_type": "line",
+        "updated_at": "2026-11-29T14:37:16Z",
+        "url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/comments/4731807631",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "id": 318282779,
+          "login": "prooflinedev[bot]",
+          "node_id": "BOT_kgDOEvicGw",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "issue_comments": [],
+    "reviews": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/7#pullrequestreview-6103330393"
+          },
+          "pull_request": {
+            "href": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/7"
+          }
+        },
+        "author_association": "NONE",
+        "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:cdfc77f7-4fe4-4cfb-a54c-7ca0af986f33 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a22715-d0b1-714d-8b15-fb8172e582a9/reviews/01a227bc-805f-70e2-ab8b-eb5045d15996)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a227bd-165f-760c-b0d0-1a26799126c6 -->\n<!-- proofline:published-thread-series=01a227bd-165f-760c-b0d0-1a26799126c6 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a227bd-1663-7548-8a6f-d8679140d9a0 -->\n<!-- proofline:published-code-thread=01a227bd-1663-7548-8a6f-d8679140d9a0 -->",
+        "commit_id": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+        "copilot_code_review_effort": null,
+        "html_url": "https://github.com/Yash-Review-Branch/bench-proofline-code-only/pull/7#pullrequestreview-6103330393",
+        "id": 6103330393,
+        "is_copilot_code_review": false,
+        "node_id": "PRR_kwDOWAJacM8AAAABa8luWQ",
+        "pull_request_url": "https://api.github.com/repos/Yash-Review-Branch/bench-proofline-code-only/pulls/7",
+        "state": "COMMENTED",
+        "submitted_at": "2026-11-29T14:37:16Z",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+          "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+          "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/apps/prooflinedev",
+          "id": 318282779,
+          "login": "prooflinedev[bot]",
+          "node_id": "BOT_kgDOEvicGw",
+          "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+          "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+          "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+          "type": "Bot",
+          "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+          "user_view_type": "public"
+        }
+      }
+    ],
+    "statuses": []
+  }
+}

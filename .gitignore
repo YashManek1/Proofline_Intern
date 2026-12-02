@@ -3,3 +3,9 @@ __pycache__/
 /reports.sqlite
 /reports.sqlite-*
 .DS_Store
+.code-review-graph/
+repo_dump.txt
+.env
+*.sqlite
+*.sqlite-*
+.bench/
