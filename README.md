@@ -1,5 +1,52 @@
 # AI Review Benchmarks
 
+## Benchmark Quickstart & Architecture
+
+Start with the [benchmark report](REPORT.md) for the results and the [evidence index](artifacts/report_tables.md#replayable-evidence-index) to trace a verdict to its GitHub comment, captured receipt, pinned change, rubric rule, and probe.
+
+### Replay locally
+
+From the repository root, use Python 3.10+ and Git. The tests and probes run without AWS or reviewer credentials. To check a single case, pass `--case` to the probe command, for example `python probes/verify_cases.py --case 07`.
+
+```sh
+python -m unittest discover -s tests -v
+python probes/verify_cases.py
+```
+
+The [published tables](artifacts/report_tables.md) are ready to inspect in a fresh clone. To regenerate the graded tables, use a workspace with the original private blinding map or a resolved grades file. With the latter in a different location, pass `--grades` with its path.
+
+```sh
+python -m harness report --output artifacts/report_tables.md
+```
+
+### Run or resume live reviews
+
+For a new run, use a separate working copy with a fresh ledger. Archive that copy’s published `artifacts/raw_reviews/` directory outside the working copy before starting. The harness reserves the same receipt paths for the new run and protects existing captures from overwrite.
+
+Point [the provider configuration](protocol/providers.json) at your own private review repositories and install the reviewers there. Each provider entry defines the two condition repositories, bot identities, trigger, output surfaces, and completion signals. Authenticate Git for pushes and set `GITHUB_TOKEN` or authenticate with `gh auth login` for API access. To plan and start a single-case smoke run in your configured sandboxes, use the following commands.
+
+```sh
+python -m harness init-sandboxes --provider proofline --condition code_only --dry-run
+python -m harness init-sandboxes --provider proofline --condition code_only
+python -m harness plan
+python -m harness run --provider proofline --condition code_only --case 01
+```
+
+The existing SQLite ledger records PRs and deadlines. Use `status` to inspect it and `resume` to continue attempts that already started. To retrieve a published review from an early receipt, use `python -m harness recapture --help` for the exact provider, case, condition, run, and PR arguments.
+
+```sh
+python -m harness status
+python -m harness resume
+```
+
+### How the pieces fit
+
+- The [case manifest](protocol/cases_manifest.json) pins revisions and run order. The harness pushes app-only changes to isolated provider and condition repositories and adds the snapshot to the PR body in `with_snapshot`.
+- The harness polls the configured GitHub surfaces, saves capture receipts, and exports its ledger to [attempts.json](artifacts/runs/attempts.json). Recapture reads the same PR and writes a separate receipt.
+- Blinded review items are scored against the [locked rubric](protocol/rubric.yaml) using the [probe receipts](artifacts/probes/verification_results.json). The report joins validated grades and review provenance into the evidence index.
+
+## Starter Repository Overview
+
 **Build a system for comparing AI pull request reviewers, then use it to run as many distinct reviewers as you can on the same changes.** We give you a Python application, eight review cases, and a way to deploy the application to AWS. You own the experiment: how to add a reviewer, what each reviewer sees, how to capture its first response, and how to decide whether a finding is right.
 
 At Proofline, a useful review helps an engineer decide what to change before shipping. A reviewer might catch a real bug, warn about a problem the code already handles, or correctly say that it needs deployment information to tell. We want to see whether your benchmark can distinguish those outcomes. This challenge is especially suited to software engineering intern candidates. You can find our internship, founding engineering role, and application instructions on the [Proofline careers page](https://proofline.sh/careers/).
