@@ -29,6 +29,22 @@ URL = re.compile(
     r"[^\s<>\[\](){}\"'`]*",
     re.IGNORECASE,
 )
+UUID = r"\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b"
+METADATA_LINE = r"^[ \t]*(?:[-*+][ \t]+)?\*{{0,2}}(?:{})\*{{0,2}}[ \t]*:[^\r\n]*(?:\r?\n|$)"
+RUN_ID_LINE = re.compile(METADATA_LINE.format(r"run[ \t]+(?:id|uuid)"), re.IGNORECASE | re.MULTILINE)
+TIMING_LINE = re.compile(METADATA_LINE.format(
+    r"(?:started|completed|finished|ended)(?:[ \t]+at)?|duration|elapsed(?: time)?|"
+    r"(?:start|end|wall|execution|total) time|time taken|runtime"
+), re.IGNORECASE | re.MULTILINE)
+MARKDOWN_TABLE = re.compile(
+    r"^(?P<header>[^\r\n]*\|[^\r\n]*)\r?\n"
+    r"[ \t]*\|?[ \t]*:?-{3,}:?(?:[ \t]*\|[ \t]*:?-{3,}:?)+[ \t]*\|?[ \t]*(?:\r?\n|$)"
+    r"(?:[^\r\n]*\|[^\r\n]*(?:\r?\n|$))*",
+    re.MULTILINE,
+)
+TIMING_COLUMNS = {"time", "duration", "elapsed", "elapsed time", "time taken", "runtime",
+                  "started", "started at", "completed", "completed at", "start time", "end time"}
+WORKFLOW_COLUMNS = {"step", "stage", "phase", "task", "status", "operation", "check", "action"}
 
 
 def read_json(path: Path) -> dict:
@@ -78,6 +94,11 @@ def _canonical_text(text: str) -> str:
     return re.sub(r"[\u200b-\u200f\u202a-\u202e\ufeff]|\\(?=[][\\*_`<>~-])", "", decoded)
 
 
+def _without_timing_table(match: re.Match[str]) -> str:
+    columns = {column.strip(" \t*`").casefold() for column in match["header"].split("|")}
+    return "" if columns & TIMING_COLUMNS and columns & WORKFLOW_COLUMNS else match[0]
+
+
 def _redactor(providers: dict, attempts: list[dict]):
     provider_terms = set(providers)
     repo_names = {attempt.get("repo_full_name") or "" for attempt in attempts}
@@ -89,15 +110,19 @@ def _redactor(providers: dict, attempts: list[dict]):
     repo_pattern = _mask_pattern({_canonical_text(term) for term in repo_terms if term})
     provider_pattern = _mask_pattern({_canonical_text(term) for term in provider_terms if term})
     pattern = re.compile(
-        f"(?P<URL>{URL.pattern})|(?P<REPO>{repo_pattern})|(?P<PROVIDER>{provider_pattern})",
+        f"(?P<URL>{URL.pattern})|(?P<UUID>{UUID})|(?P<REPO>{repo_pattern})|(?P<PROVIDER>{provider_pattern})",
         re.IGNORECASE,
     )
 
-    def redact(text: str) -> str:
+    def redact(text: str, surface: str) -> str:
         text = _canonical_text(text)
         if re.search(r"%[0-9a-fA-F]{2}", text):
             text = _canonical_text(unquote(text))
-        return pattern.sub(lambda match: f"[REDACTED_{match.lastgroup}]", text)
+        text = RUN_ID_LINE.sub("", text)
+        if surface == "check_runs":
+            text = MARKDOWN_TABLE.sub(_without_timing_table, text)
+            text = TIMING_LINE.sub("", text)
+        return pattern.sub(lambda match: f"[REDACTED_{match.lastgroup}]", text).strip()
 
     return redact
 
@@ -125,14 +150,17 @@ def blind_export(root: Path, attempts: list[dict], providers: dict, output: Path
         case_id, condition = attempt["case_id"], attempt["condition"]
         item = {"item_id": item_id, "case_id": case_id, "condition": condition}
         sources, private_sources, starter_claims = [], {}, []
-        for source_number, source in enumerate(normalized_items(
+        for source in normalized_items(
             provider, receipt["surfaces"], pr_number=attempt.get("pr_number"),
             since=attempt.get("started_at"),
             check_attribution_ambiguous=bool(attempt.get("check_attribution_ambiguous")),
-        ), 1):
+        ):
+            excerpt = redact(source["text"], source["surface"])
+            if not excerpt:
+                continue
+            source_number = len(sources) + 1
             source_id = f"source_{source_number:03d}"
             private_sources[source_id] = source
-            excerpt = redact(source["text"])
             sources.append({"source_id": source_id, "surface": source["surface"], "text": excerpt})
             starter_claims.append({
                 "claim_id": f"claim_{source_number:03d}", "source_ids": [source_id], "excerpt": excerpt,

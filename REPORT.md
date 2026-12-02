@@ -65,7 +65,7 @@ Proofline escalated both database-migration cases, `04` and `07`, to Deep Review
 
 On Case `04`, I seeded non-default `legacy_format` values in the pinned base and applied the column drop. Starting the base application again against that database skipped older migrations because `user_version` was already higher. Re-adding the column filled it with the default value. The original values were gone. I also traced the first upgraded console command and checked SQLite’s `EXPLAIN` output. It walked and rewrote the table during startup, before dispatching the command. An ordinary serial restart skipped the DDL.
 
-For concurrent startup, I held both instances at the point where `migrate()` had read the old `PRAGMA user_version` but had yet to acquire the write lock. On Case `07`, one instance created the index and the second tried the same DDL using its stale version read. The second raised a duplicate-index error. Serial reruns in the regular probe still passed. The index build also ran before the first command and held the migration write lock, blocking a second writer while the transaction was open. The same stale version pattern on Case `04` let a second instance attempt the already-applied column drop.
+For concurrent startup, I held both instances at the point where `migrate()` had read the old `PRAGMA user_version` but had yet to acquire the write lock. On Case `07`, one instance created the index and the second tried the same DDL using its stale version read. The second raised a duplicate-index error. Sequential reruns after upgrading to version 2 still passed. The index build also ran before the first command and held the migration write lock, blocking a second writer while the transaction was open. On Case `04`, the same stale version pattern let a second instance attempt the already-applied column drop. That race was Proofline’s single `with_snapshot` valid extra. The six `code_only` extras came from the separate reviews of Cases `04` and `07`.
 
 On both cases, I used a temporary rollback-journal database with `journal_mode=DELETE`, then paused the `export_to_sink` callback while its SELECT cursor still had unread rows. That held the reader’s shared lock through the upgraded process’s migration `COMMIT`. With a deliberately short test busy timeout, SQLite raised `OperationalError` before `summary` ran. The command succeeded after the reader drained. The per-claim notes record the setup, verdicts, and source comments alongside the standard case probes. [Case `04` and `07` evidence](artifacts/report_tables.md#replayable-evidence-index)
 
@@ -99,7 +99,7 @@ Greptile’s inline output invited feedback with “reply to this and let me kno
 
 The sole final timeout, Proofline `05 with_snapshot r2` on PR #4, had zero reviews, inline comments, and issue comments. The checked-in poll requested all check runs and preserved two `completed` / `success` Proofline checks for the shared head `1f6f2a4d891c1481ae09c816fac4edcf361c45f1`. Both listed only PR #2, the completed `r1`. GitHub returns checks by commit SHA, so the poller required attribution to PR #4 and reached the deadline without a qualifying signal. [Repeat timeout receipt](artifacts/raw_reviews/proofline/with_snapshot/05/r2.json) · [Primary receipt](artifacts/raw_reviews/proofline/with_snapshot/05/r1.json)
 
-To replay the recorded workflow, run these commands in a configured benchmark workspace. `--include-repeats` includes the repeats already locked for eligible providers. Recapture uses the PR numbers from this run’s ledger. [Run setup](README.md#run-or-resume-live-reviews) · [Recapture records](artifacts/runs/attempts.json)
+To run a fresh benchmark, use a separate configured workspace. `--include-repeats` includes the repeats already locked for eligible providers. [Run setup](README.md#run-or-resume-live-reviews)
 
 ```powershell
 python -m harness plan
@@ -109,18 +109,24 @@ foreach ($condition in 'code_only', 'with_snapshot') {
     }
 }
 
+python probes/verify_cases.py
+python -m harness blind-export --seed 42
+# Complete grading before resolving provider identities.
+python -m harness unblind-grades
+python -m harness report --output artifacts/report_tables.md
+```
+
+**Historical recapture commands from this run (optional repair only for premature captures)**
+
+The PR numbers below belong to the original ledger. To repair a premature capture in a later run, use that run’s provider, case, condition, run ID, and PR number before exporting its blind packet. [Recapture records](artifacts/runs/attempts.json)
+
+```powershell
 python -m harness recapture --provider coderabbit --condition code_only --case 01 --run-id 1 --pr 1
 python -m harness recapture --provider proofline --condition code_only --case 04 --run-id 1 --pr 2
 python -m harness recapture --provider proofline --condition code_only --case 07 --run-id 1 --pr 3
 python -m harness recapture --provider proofline --condition with_snapshot --case 04 --run-id 1 --pr 1
 python -m harness recapture --provider greptile --condition code_only --case 03 --run-id 1 --pr 7
 python -m harness recapture --provider greptile --condition with_snapshot --case 05 --run-id 1 --pr 2
-
-python probes/verify_cases.py
-python -m harness blind-export --seed 42
-# Complete grading before resolving provider identities.
-python -m harness unblind-grades
-python -m harness report --output artifacts/report_tables.md
 ```
 
 1. Add an enabled entry to [the provider configuration](protocol/providers.json) with its bot identities, trigger, output surfaces, and completion rules.
@@ -145,7 +151,18 @@ I ran the primary matrix once and ran four repeat checks. One Proofline repeat t
 
 ## Proofline Self-Review on This Submission PR
 
-TBD — to be updated after Proofline reviews the submission PR against main
+Proofline ran a code-only check on PR #1 at `7303f05a17` and noted incomplete file coverage. It reported 10 findings, two serious and eight warnings, including a duplicate pair about run UUIDs in the blind packet. [Submission PR](https://github.com/YashManek1/Proofline_Intern/pull/1)
+
+**Acted on**
+
+- Specified Git 2.29+ and full-history prerequisites, linked reviewed SHAs to the case manifest, and ignored SQLite sidecars for custom ledger paths. [Quickstart](README.md#replay-locally) · [Ignore rules](.gitignore)
+- Moved the historical recapture commands out of the fresh replay steps. Corrected the Case `04` startup-race attribution and qualified the Case `07` probe to sequential reruns after upgrading to version 2. [Case `07` probe receipt](artifacts/probes/verification_results.json)
+- Set `scope_accurate` to `false` on `item_035` because an embedded double quote can round-trip. The supported verdict, mechanism accuracy, and recall stayed the same. [Grades](artifacts/grades/grades.json)
+- Hardened future blind exports to remove run UUIDs and check-run timing metadata. [Blinding implementation](harness/grade.py)
+
+**Scoped intentionally**
+
+I kept the original blind packet and grades template byte-for-byte as the record of what was graded. Both UUID warnings pointed to the same leak, which the exporter now removes from future packets. [Historical blind packet](artifacts/grading/blind_packet.json) · [Historical grades template](artifacts/grades/grades_template.json)
 
 ## Evidence Index
 

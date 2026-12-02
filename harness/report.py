@@ -19,6 +19,7 @@ CONDITION_CASES = {
 }
 PROBES_PATH = Path("artifacts/probes/verification_results.json")
 RUBRIC_PATH = Path("protocol/rubric.yaml")
+MANIFEST_PATH = Path("protocol/cases_manifest.json")
 EMPTY = "—"
 
 
@@ -197,6 +198,8 @@ def _evidence_index(root: Path, attempts: list[dict], grades: dict, probes_path:
     probes = {item["case_id"]: item for item in payload.get("cases", [])}
     rubric = root / RUBRIC_PATH
     rules = _rubric_rules(rubric)
+    manifest = root / MANIFEST_PATH
+    manifest_available = manifest.is_file()
     rows = []
     for attempt in attempts:
         provider, case, condition, run_id = attempt_key(attempt)
@@ -220,7 +223,9 @@ def _evidence_index(root: Path, attempts: list[dict], grades: dict, probes_path:
         else:
             receipt = "receipt unavailable"
         command = f"`python probes/verify_cases.py --case {case}`" if re.fullmatch(r"[0-9]{2}", case) else EMPTY
-        evidence = (_text(attempt.get("head_sha")), rule, command, receipt)
+        head_sha = attempt.get("head_sha")
+        revision = _local_link(head_sha, manifest, report_dir) if head_sha and manifest_available else _text(head_sha)
+        evidence = (revision, rule, command, receipt)
         grade = grades.get(attempt_key(attempt))
         for claim in (grade or {}).get("layer_2_claims", []):
             sources = ", ".join(_source_link(source["source_id"], source.get("url")) for source in claim["sources"])

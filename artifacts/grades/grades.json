@@ -856,7 +856,7 @@
           "excerpt": "A report such as `daily,west` produces four fields under a three-column header.",
           "verdict": "supported",
           "mechanism_accurate": true,
-          "scope_accurate": true,
+          "scope_accurate": false,
           "missing_deployment_fact_named": false,
           "is_valid_extra": false,
           "note": "Candidate reports.py:52–56 drops csv.writer and joins raw strings, matching probe 02. A separate pinned replay confirms that comma/newline names break round trip and quote behavior depends on position. The broader quote example adds no independent claim."

@@ -2,11 +2,11 @@
 
 ## Benchmark Quickstart & Architecture
 
-Start with the [benchmark report](REPORT.md) for the results and the [evidence index](artifacts/report_tables.md#replayable-evidence-index) to trace a verdict to its GitHub comment, captured receipt, pinned change, rubric rule, and probe.
+Start with the [benchmark report](REPORT.md) for the results and the [evidence index](artifacts/report_tables.md#replayable-evidence-index) to trace a verdict to its GitHub comment, captured receipt, rubric rule, and probe. The reviewed SHA links to the [case manifest](protocol/cases_manifest.json). Use that SHA with `git show` to inspect the exact change in a local checkout with the pilot refs.
 
 ### Replay locally
 
-From the repository root, use Python 3.10+ and Git. The tests and probes run without AWS or reviewer credentials. To check a single case, pass `--case` to the probe command, for example `python probes/verify_cases.py --case 07`.
+From the repository root, use Python 3.10+ and Git 2.29+ for the probe's `git init --initial-branch` and `--object-format=sha1` flags. Use a full-history clone with a local starter `main` ref and the pinned pilot commits and their parents. Fetch the starter repository's `pilot/*` branches if those revisions are missing. The tests and probes run without AWS or reviewer credentials. To check one case, run `python probes/verify_cases.py --case 07`.
 
 ```sh
 python -m unittest discover -s tests -v

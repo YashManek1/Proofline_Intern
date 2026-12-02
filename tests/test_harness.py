@@ -622,6 +622,45 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(len(self.api.prs), 1)
         self.assertEqual(self.row()["retry_count"], 1)
 
+    def test_blind_export_removes_run_ids_and_check_timing(self):
+        run_id = "3bd1046b-c9d5-403d-ba7c-37fb6f120052"
+        inline_id = "9DF1781A-617B-4ADC-9840-F781D280FC89"
+        check = coderabbit_check()
+        check["output"] = {"summary": (
+            f"Result: Success\n**Run ID:** `{run_id}`\n"
+            "Started at: 2026-11-29T15:50:55Z\n"
+            "- **Duration**: 167s\n\n"
+            "| Step | Status | Time |\n| --- | --- | --- |\n"
+            "| Prepare repository workspace | Completed | 394ms |\n"
+            "| Time taken | | 167s |\n\n"
+            "| Finding | Time |\n| --- | --- |\n| Tied rows | After the first page |"
+        )}
+
+        def findings(_repo, _number, surface):
+            if surface == "check_runs":
+                return [check]
+            if surface == "inline_comments":
+                return [bot_item(f"The cursor drops tied rows. Reference `{inline_id}`.\n"
+                                 "Duration: tied rows never load.", login=CODERABBIT)]
+            return []
+
+        self.api.render = findings
+        self.runner.run("coderabbit", "code_only", ["01"])
+        output = self.root / "artifacts/grading/blind_packet.json"
+        packet = blind_export(self.root, self.ledger.attempts(), self.config.providers, output)
+        self.assertEqual(len(packet["items"]), 1)
+        sources = {source["surface"]: source["text"] for source in packet["items"][0]["sources"]}
+        self.assertIn("The cursor drops tied rows.", sources["inline_comments"])
+        self.assertIn("Duration: tied rows never load.", sources["inline_comments"])
+        self.assertIn("| Tied rows | After the first page |", sources["check_runs"])
+        self.assertNotIn("Duration", sources["check_runs"])
+        for path in (output, self.root / "artifacts/grades/grades_template.json"):
+            text = path.read_text(encoding="utf-8")
+            for identifier in (run_id, inline_id, "Run ID", "Started at", "2026-11-29T15:50:55Z",
+                               "167s", "| Step | Status | Time |", "Prepare repository workspace", "394ms"):
+                with self.subTest(path=path.name, identifier=identifier):
+                    self.assertNotIn(identifier, text)
+
     def test_blind_export_and_end_to_end_report(self):
         identifying = f"Proofline proofline[bot] {self.repo} https://github.com/{self.repo}/pull/1"
 
@@ -673,11 +712,13 @@ class HarnessTests(unittest.TestCase):
                 row["head_sha"] for row in attempts if row["artifact_path"] == item["artifact_path"]
             ))
 
-        for relative in ("protocol/rubric.yaml", "artifacts/probes/verification_results.json"):
+        for relative in ("protocol/rubric.yaml", "protocol/cases_manifest.json",
+                         "artifacts/probes/verification_results.json"):
             path = self.root / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / relative, path)
         report = render_report(self.root, attempts, unblinded_file)
+        self.assertIn(f"[{self.row()['head_sha']}](../protocol/cases_manifest.json)", report)
         for section in ("Denominators", "Operational coverage matrix", "Shared completed-case detection",
                         "Deployment-context shift", "Repeatability agreement", "Replayable evidence index"):
             self.assertIn(f"## {section}", report)

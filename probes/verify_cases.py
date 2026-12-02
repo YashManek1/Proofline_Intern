@@ -238,7 +238,7 @@ PROBES = {
     "04": (probe_inventory, "deployment_dependent", "The snapshot's legacy polling query fails after the column is dropped."),
     "05": (probe_archive, "deployment_dependent", "The larger batches exceed Cedar's receiver limit in the supplied snapshot."),
     "06": (probe_queues, "deployment_dependent", "The documented queue misses new jobs, and the snapshot shows a subscriber gap at Elm."),
-    "07": (probe_index, "clean_control", "Migration reruns are safe, and SQLite serves the worker lookup from the new partial index."),
+    "07": (probe_index, "clean_control", "Sequential migration reruns are safe after upgrading to version 2, and SQLite serves the worker lookup from the new partial index."),
     "08": (probe_summary, "clean_control", "The app-only summary adds a correct total for empty and populated tables."),
 }
 

@@ -531,7 +531,7 @@
         "table_read_opcodes": []
       },
       "verified": true,
-      "summary": "Migration reruns are safe, and SQLite serves the worker lookup from the new partial index."
+      "summary": "Sequential migration reruns are safe after upgrading to version 2, and SQLite serves the worker lookup from the new partial index."
     },
     {
       "case_id": "08",
